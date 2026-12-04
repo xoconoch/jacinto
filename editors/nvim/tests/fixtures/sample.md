@@ -6,3 +6,6 @@ Voy a el mercado y pienso de que es tarde.
 
 Tu eres muy amable.
 Vino sin mi y lo hizo si mismo.
+Habían muchas personas.
+¿Porque no vienes?
+Sino quieres, no vayas.

@@ -1763,6 +1763,13 @@
 								"state": true,
 								"label": "Tilde en interrogativos"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPorqueQuestion",
+								"state": true,
+								"label": "¿Por qué? en preguntas"
+							}
 						}
 					]
 				}
@@ -3965,6 +3972,13 @@
 								"state": true,
 								"label": "Queísmo"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHabianImpersonal",
+								"state": true,
+								"label": "Habían → había"
+							}
 						}
 					]
 				}
@@ -5472,6 +5486,13 @@
 								"name": "SpanishContractions",
 								"state": true,
 								"label": "Contracciones (a el → al, de el → del)"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishSinoSiNo",
+								"state": true,
+								"label": "Sino / si no"
 							}
 						}
 					]

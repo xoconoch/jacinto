@@ -238,8 +238,9 @@ use super::soon_to_be::SoonToBe;
 use super::sought_after::SoughtAfter;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishContractions, SpanishDequeismo, SpanishHubieron, SpanishInterrogativeAccents,
-    SpanishMiAccent, SpanishQueismo, SpanishSiMismo, SpanishTuAccent,
+    SpanishContractions, SpanishDequeismo, SpanishHabianImpersonal, SpanishHubieron,
+    SpanishInterrogativeAccents, SpanishMiAccent, SpanishPorqueQuestion, SpanishQueismo,
+    SpanishSiMismo, SpanishSinoSiNo, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::spelled_numbers::SpelledNumbers;
@@ -1203,9 +1204,15 @@ impl LintGroup {
         if !is_english {
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
+            out.add_chunk_expr_linter(
+                "SpanishHabianImpersonal",
+                SpanishHabianImpersonal::default(),
+            );
             out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
             out.add_chunk_expr_linter("SpanishMiAccent", SpanishMiAccent::default());
+            out.add_chunk_expr_linter("SpanishPorqueQuestion", SpanishPorqueQuestion::default());
             out.add_chunk_expr_linter("SpanishSiMismo", SpanishSiMismo::default());
+            out.add_chunk_expr_linter("SpanishSinoSiNo", SpanishSinoSiNo::default());
             out.add_chunk_expr_linter(
                 "SpanishInterrogativeAccents",
                 SpanishInterrogativeAccents::default(),
@@ -1237,11 +1244,14 @@ impl LintGroup {
             for name in [
                 "SpanishContractions",
                 "SpanishDequeismo",
+                "SpanishHabianImpersonal",
                 "SpanishHubieron",
                 "SpanishInterrogativeAccents",
                 "SpanishMiAccent",
+                "SpanishPorqueQuestion",
                 "SpanishQueismo",
                 "SpanishSiMismo",
+                "SpanishSinoSiNo",
                 "SpanishTuAccent",
             ] {
                 out.config.set_rule_enabled_if_unset(name, true);
