@@ -24,10 +24,11 @@ use super::spanish::{
     SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishClosingMarks,
     SpanishCommonAccents, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
     SpanishEchoHecho, SpanishElAgua, SpanishFeminineExceptions, SpanishHaParticiple,
-    SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHayAhi, SpanishHubieron,
-    SpanishInterrogativeAccents, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
-    SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime,
-    SpanishPronounOrder, SpanishQueismo, SpanishRedundancy, SpanishSeQue, SpanishSiMismo,
+    SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi,
+    SpanishHubieron, SpanishInterrogativeAccents, SpanishIrregularForms, SpanishLanguageCase,
+    SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks,
+    SpanishPorqueQuestion, SpanishPrepositionRegime, SpanishPronounOrder,
+    SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy, SpanishSeQue, SpanishSiMismo,
     SpanishSinoSiNo, SpanishSubjectVerbAgreement, SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
@@ -295,6 +296,7 @@ impl LintGroup {
                 SpanishFeminineExceptions::default(),
             );
             out.add_chunk_expr_linter("SpanishHaParticiple", SpanishHaParticiple::default());
+            out.add_chunk_expr_linter("SpanishHanHabido", SpanishHanHabido::default());
             out.add_chunk_expr_linter("SpanishHayAhi", SpanishHayAhi::default());
             out.add_chunk_expr_linter("SpanishHaberSi", SpanishHaberSi::default());
             out.add_chunk_expr_linter("SpanishHabemos", SpanishHabemos::default());
@@ -307,6 +309,7 @@ impl LintGroup {
                 "SpanishInterrogativeAccents",
                 SpanishInterrogativeAccents::default(),
             );
+            out.add("SpanishIrregularForms", SpanishIrregularForms);
             out.add_chunk_expr_linter(
                 "SpanishMasculineExceptions",
                 SpanishMasculineExceptions::default(),
@@ -321,6 +324,10 @@ impl LintGroup {
                 SpanishPrepositionRegime::default(),
             );
             out.add_chunk_expr_linter("SpanishPronounOrder", SpanishPronounOrder::default());
+            out.add(
+                "SpanishQuantifierAgreement",
+                SpanishQuantifierAgreement::default(),
+            );
             out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
             out.add_chunk_expr_linter("SpanishRedundancy", SpanishRedundancy::default());
             out.add("SpanishSeQue", SpanishSeQue);
@@ -365,6 +372,7 @@ impl LintGroup {
                 "SpanishFeminineExceptions",
                 "SpanishHaParticiple",
                 "SpanishHaberSi",
+                "SpanishHanHabido",
                 "SpanishHayAhi",
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
@@ -378,6 +386,7 @@ impl LintGroup {
                 "SpanishPorqueQuestion",
                 "SpanishPrepositionRegime",
                 "SpanishPronounOrder",
+                "SpanishQuantifierAgreement",
                 "SpanishQueismo",
                 "SpanishRedundancy",
                 "SpanishSeQue",

@@ -297,6 +297,20 @@
 								"state": true,
 								"label": "Formas verbales irregulares"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHanHabido",
+								"state": true,
+								"label": "Han habido → ha habido"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishQuantifierAgreement",
+								"state": true,
+								"label": "Concordancia de cuantificadores"
+							}
 						}
 					]
 				}
