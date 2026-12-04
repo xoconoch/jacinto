@@ -1,4 +1,5 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
+use super::agreement::is_noun;
 use crate::{CharStringExt, Dialect, Document, Punctuation, Span, TokenKind, TokenStringExt};
 
 /// The typographic level of a quotation mark.
@@ -313,7 +314,22 @@ impl Linter for SpanishComplexListSemicolon {
 
             let first = conjunctions[0];
             let last = *conjunctions.last().unwrap();
-            let Some(&comma) = commas.iter().find(|&&comma| first < comma && comma < last) else {
+            let Some(&comma) = commas.iter().find(|&&comma| {
+                if !(first < comma && comma < last) {
+                    return false;
+                }
+                let previous = tokens[..comma]
+                    .iter()
+                    .rev()
+                    .find(|token| token.kind.is_word_like());
+                let next = tokens[comma + 1..]
+                    .iter()
+                    .find(|token| token.kind.is_word_like());
+                matches!(
+                    (previous, next),
+                    (Some(previous), Some(next)) if is_noun(previous) && is_noun(next)
+                )
+            }) else {
                 continue;
             };
 
@@ -531,6 +547,15 @@ mod tests {
     fn no_lint_when_groups_already_separated() {
         assert_lint_count(
             "Compré pan, leche y huevos; arroz, carne y pescado.",
+            SpanishComplexListSemicolon,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_relative_clauses() {
+        assert_lint_count(
+            "Juan, que es alto y fuerte, y María, que es baja, vinieron.",
             SpanishComplexListSemicolon,
             0,
         );
