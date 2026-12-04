@@ -335,6 +335,20 @@
 								"state": true,
 								"label": "Ha + participio"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishEchoHecho",
+								"state": true,
+								"label": "Hecho / echo"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHayAhi",
+								"state": true,
+								"label": "Ahí / hay"
+							}
 						}
 					]
 				}

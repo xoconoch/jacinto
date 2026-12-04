@@ -27,3 +27,5 @@ Aun no ha llegado.
 Lo me dio.
 Depende en ti.
 A llegado tarde.
+Es un echo.
+Hay está el libro.
