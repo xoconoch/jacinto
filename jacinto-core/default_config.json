@@ -534,6 +534,20 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishMisplacedSpaces",
+								"state": true,
+								"label": "Espacios mal colocados"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishMuletillas",
+								"state": true,
+								"label": "Muletillas"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishPronounOrder",
 								"state": true,
 								"label": "Orden se me / me se"

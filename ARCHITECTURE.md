@@ -171,6 +171,12 @@ The verb rules are:
 - `SpanishAnglicisms`, `SpanishWordiness`, `SpanishLightVerb`,
   `SpanishMenteStacking`, and `SpanishLongNounChain` cover style, anglicism,
   wordiness, light-verb, `-mente` stacking, and long-noun-chain issues.
+- `SpanishMuletillas` flags common filler expressions such as `de hecho`,
+  `en plan`, `es que` at the start of a sentence, and `pues`.
+- `SpanishMisplacedSpaces` catches a character that crossed a word boundary,
+  such as `Quieroh acer` → `Quiero hacer` and `N opuede serc ierto` →
+  `No puede ser cierto`. It only fires when the corrected words are known and
+  the joined pair is not a single known word.
 - `SpanishInclusiveStyle` is an optional, disabled-by-default style-policy rule.
 - `SpanishVoseo` and `SpanishLeismo` are dialect-aware: voseo is flagged only in
   the Spain profile, and leísmo only outside Spain. `SpanishLaismoLoismo` flags

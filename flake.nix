@@ -7,6 +7,10 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
+
+    crane = {
+      url = "github:ipetkov/crane";
+    };
   };
 
   outputs =
@@ -21,30 +25,51 @@
 
       perSystem =
         { self', pkgs, ... }:
+        let
+          craneLib = inputs.crane.mkLib pkgs;
+
+          commonArgs = {
+            src = ./.;
+            strictDeps = true;
+            doCheck = false;
+          };
+
+          # Build each package's dependencies once. `buildDepsOnly` replaces the
+          # workspace sources with stubs, so editing Jacinto's own code reuses
+          # the cached dependency artifacts instead of rebuilding them.
+          mkJacintoPackage =
+            {
+              pname,
+              version,
+              package,
+            }:
+            let
+              args = commonArgs // {
+                inherit pname version;
+                cargoExtraArgs = "--locked -p ${package}";
+              };
+
+              cargoArtifacts = craneLib.buildDepsOnly (
+                args
+                // {
+                  src = craneLib.cleanCargoSource ./.;
+                }
+              );
+            in
+            craneLib.buildPackage (args // { inherit cargoArtifacts; });
+        in
         {
           packages = {
-            jacinto-ls = pkgs.rustPlatform.buildRustPackage {
+            jacinto-ls = mkJacintoPackage {
               pname = "jacinto-ls";
               version = "2.6.0";
-              src = ./.;
-              cargoLock.lockFile = ./Cargo.lock;
-              cargoBuildFlags = [
-                "-p"
-                "jacinto-ls"
-              ];
-              doCheck = false;
+              package = "jacinto-ls";
             };
 
-            jacinto-cli = pkgs.rustPlatform.buildRustPackage {
+            jacinto-cli = mkJacintoPackage {
               pname = "jacinto-cli";
               version = "0.1.0";
-              src = ./.;
-              cargoLock.lockFile = ./Cargo.lock;
-              cargoBuildFlags = [
-                "-p"
-                "jacinto-cli"
-              ];
-              doCheck = false;
+              package = "jacinto-cli";
             };
 
             jacinto-nvim = pkgs.stdenvNoCC.mkDerivation {

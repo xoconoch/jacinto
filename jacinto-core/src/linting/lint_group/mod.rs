@@ -36,13 +36,14 @@ use super::spanish::{
     SpanishIndirectInterrogatives, SpanishInterrogativeAccents, SpanishIrregularForms,
     SpanishLaGente, SpanishLaismoLoismo, SpanishLanguageCase, SpanishLeismo, SpanishLightVerb,
     SpanishLongNounChain, SpanishMasTilde, SpanishMasculineExceptions, SpanishMenteStacking,
-    SpanishMiAccent, SpanishMonthDayCase, SpanishNominalRegime, SpanishOpeningMarks,
-    SpanishOrdinalMarks, SpanishParticipleAgreement, SpanishPlacePrepositions, SpanishPorPara,
-    SpanishPorQueFamily, SpanishPredicateAdjectiveAgreement, SpanishPrefixHyphen,
-    SpanishPrepositionRegime, SpanishPrepositionalLocutions, SpanishPreteriteEndings,
-    SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishQuoteHierarchy,
-    SpanishQuoteStyle, SpanishRedundancy, SpanishRegimeQueismo, SpanishSeQue, SpanishSeasonCase,
-    SpanishSerEstar, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo, SpanishStressAccent,
+    SpanishMiAccent, SpanishMisplacedSpaces, SpanishMonthDayCase, SpanishMuletillas,
+    SpanishNominalRegime, SpanishOpeningMarks, SpanishOrdinalMarks, SpanishParticipleAgreement,
+    SpanishPlacePrepositions, SpanishPorPara, SpanishPorQueFamily,
+    SpanishPredicateAdjectiveAgreement, SpanishPrefixHyphen, SpanishPrepositionRegime,
+    SpanishPrepositionalLocutions, SpanishPreteriteEndings, SpanishPronounOrder,
+    SpanishQuantifierAgreement, SpanishQueismo, SpanishQuoteHierarchy, SpanishQuoteStyle,
+    SpanishRedundancy, SpanishRegimeQueismo, SpanishSeQue, SpanishSeasonCase, SpanishSerEstar,
+    SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo, SpanishStressAccent,
     SpanishSubjectVerbAgreement, SpanishSubjunctiveMood, SpanishTeTilde, SpanishTitleCase,
     SpanishTuAccent, SpanishTuboTuvo, SpanishUnitSpacing, SpanishVayaVallaBaya,
     SpanishVerbPeriphrasis, SpanishVocativeComma, SpanishVoseo, SpanishWordiness,
@@ -366,6 +367,11 @@ impl LintGroup {
                 SpanishMasculineExceptions::default(),
             );
             out.add_chunk_expr_linter("SpanishMiAccent", SpanishMiAccent::default());
+            out.add(
+                "SpanishMisplacedSpaces",
+                SpanishMisplacedSpaces::new(dictionary.clone()),
+            );
+            out.add("SpanishMuletillas", SpanishMuletillas);
             out.add("SpanishLaGente", SpanishLaGente::default());
             out.add("SpanishMasTilde", SpanishMasTilde);
             out.add("SpanishLanguageCase", SpanishLanguageCase);
@@ -501,7 +507,9 @@ impl LintGroup {
                 "SpanishMasculineExceptions",
                 "SpanishLanguageCase",
                 "SpanishMiAccent",
+                "SpanishMisplacedSpaces",
                 "SpanishMonthDayCase",
+                "SpanishMuletillas",
                 "SpanishDemonymCase",
                 "SpanishSeasonCase",
                 "SpanishTitleCase",
