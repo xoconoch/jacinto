@@ -1,15 +1,14 @@
 # `jacinto-cli`
 
-## What?
+A developer/debug CLI for Jacinto.
 
-`jacinto-cli` is a small, experimental frontend for Jacinto.
-It can be used in any situation where you might need to check a large number of files automatically (like in continuous integration).
+It is used to inspect tokenization, dictionaries, and lint output while working
+on the engine. It is not a supported end-user surface; Neovim is.
 
-Right now it is quite feature barren, mainly because an external use-case has not been defined yet.
-If you have any thoughts, feel free to reach out.
+```sh
+# Lint text
+cargo run -p jacinto-cli -- lint "Voy a el mercado."
 
-## Possible Future Features
-
-- On-disk caching
-- Custom dictionaries (maybe use the same ones as `jacinto-ls`?)
-- Machine-readable output
+# Dump the curated dictionary
+cargo run -p jacinto-cli -- words
+```

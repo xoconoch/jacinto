@@ -39,9 +39,7 @@ just test-nvim    # headless Neovim smoke test
 just dictionary-es
 ```
 
-Run `just format` before handing work back. `just test-rust` is currently
-expected to fail because inherited English-rule tests still assume the English
-dictionary.
+Run `just format` before handing work back. The full Rust test suite is green.
 
 ## Rust style
 

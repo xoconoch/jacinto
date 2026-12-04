@@ -12,8 +12,7 @@ just format
 just test-nvim
 ```
 
-`just test-rust` exists but is not green yet: the inherited English-rule tests
-still assume the old English dictionary.
+
 
 ## Rules
 

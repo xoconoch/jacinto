@@ -11,7 +11,7 @@ mod private {
 
 pub trait CharExt: private::Sealed {
     fn is_cjk(&self) -> bool;
-    /// Whether a character can be a component of an English word.
+    /// Whether a character can be a component of a Spanish/Latin word.
     fn is_english_lingual(&self) -> bool;
     fn is_emoji(&self) -> bool;
     fn is_punctuation(&self) -> bool;

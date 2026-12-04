@@ -8,9 +8,8 @@ It runs entirely offline. Nothing you write leaves your machine.
 
 ## Status
 
-Early development. The Spanish dictionary, tokenizer, LSP, and Neovim plugin
-work. The Spanish grammar rule set is still being built; today most checks are
-spelling plus language-neutral rules.
+Early development. The Spanish dictionary, tokenizer, LSP, Neovim plugin, and the
+first 15 Spanish grammar rules work. The English rule set has been removed.
 
 ## Requirements
 

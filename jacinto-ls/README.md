@@ -1,3 +1,20 @@
 # `jacinto-ls`
 
-Documentation for `jacinto-ls` has moved to the main [website](https://writewithjacinto.com/docs/integrations/language-server).
+The Jacinto language server. It speaks LSP over stdio and is consumed by the
+`jacinto.nvim` plugin.
+
+```sh
+cargo build --release -p jacinto-ls
+```
+
+Run it with:
+
+```sh
+jacinto-ls --stdio
+```
+
+Neovim setup lives in [`editors/nvim`](../editors/nvim/README.md). The settings
+namespace is `jacinto`.
+
+The server publishes diagnostics and quick-fix code actions for Spanish prose
+in Markdown, plain text, LaTeX, Typst, and Org buffers.

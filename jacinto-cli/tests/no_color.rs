@@ -4,8 +4,8 @@ fn jacinto_cli() -> Command {
     Command::new(env!("CARGO_BIN_EXE_jacinto-cli"))
 }
 
-/// Input that triggers at least one lint ("an test" → AnA rule).
-const BAD_INPUT: &str = "This is an test.";
+/// Input that triggers at least one lint (`a el` → `al`).
+const BAD_INPUT: &str = "Voy a el mercado.";
 
 fn has_ansi(bytes: &[u8]) -> bool {
     bytes.contains(&0x1b)

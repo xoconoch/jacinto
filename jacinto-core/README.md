@@ -1,19 +1,12 @@
 # `jacinto-core`
 
-`jacinto-core` is the fundamental engine behind [Jacinto](https://writewithjacinto.com), the private grammar checker.
+`jacinto-core` is the Spanish checker engine behind Jacinto, a Neovim-focused
+fork of Harper.
 
-`jacinto-core` is [available on `crates.io`](https://crates.io/crates/jacinto-core) to enable Rust engineers to integrate high-quality grammar checking directly into their apps and workflows.
-Feel free to use `jacinto-core` in your projects.
-If you run into problems with the code, open an issue or, even better, create a pull request.
-We are also happy to chat with you on [Discord](https://discord.com/invite/JBqcAaKrzQ).
-
-[The documentation for `jacinto-core` is available online.](https://docs.rs/jacinto-core/latest/jacinto_core/)
-
-If you would prefer to run Jacinto from inside a JavaScript runtime, [we have a package for that as well.](https://www.npmjs.com/package/jacinto.js)
+It provides tokenization, document modeling, spans, edits, dictionaries,
+spellchecking, and lint rules. It is Spanish-only.
 
 ## Example
-
-Here's what a full end-to-end linting pipeline could look like using `jacinto-core`.
 
 ```rust
 use jacinto_core::linting::{LintGroup, Linter};
@@ -21,27 +14,25 @@ use jacinto_core::parsers::PlainEnglish;
 use jacinto_core::spell::FstDictionary;
 use jacinto_core::{Dialect, Document};
 
-let text = "This is an test.";
+let text = "Voy a el mercado.";
 let parser = PlainEnglish;
 
-let document = Document::new_curated(text, &parser);
+let document = Document::new(text, &parser, &FstDictionary::curated());
 
 let dict = FstDictionary::curated();
-let mut linter = LintGroup::new_curated(dict, Dialect::American);
+let mut linter = LintGroup::new_curated(dict, Dialect::Spain);
 
-let lints = linter.lint(&document);
-
-for lint in lints {
+for lint in linter.lint(&document) {
     println!("{:?}", lint);
 }
 ```
 
 ## Features
 
-`concurrent`: Whether to use thread-safe primitives (`Arc` vs `Rc`). Disabled by default.
-It is not recommended unless you need thread safety (i.e. you want to use something like `tokio`).
+`concurrent`: use thread-safe primitives (`Arc` instead of `Rc`). Enabled by
+`jacinto-ls` because the server is async.
 
-## Other Relevant Packages
+## Related packages
 
-- [`jacinto-ls`](https://crates.io/crates/jacinto-ls)
-- [`jacinto-tree-sitter`](https://crates.io/crates/jacinto-tree-sitter)
+- `jacinto-ls` — the language server.
+- `jacinto-cli` — a developer/debug CLI.

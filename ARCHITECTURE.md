@@ -42,7 +42,7 @@ expanding every form into the word list.
 
 ## Design constraints
 
-- Spanish only; English rules and data are being removed.
+- Spanish only; the English rule set and data have been removed.
 - Neovim is the only supported surface.
 - No telemetry and no network access at runtime.
 - Diagnostics are configurable in the client, not forced by the server.

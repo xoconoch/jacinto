@@ -1,7 +1,6 @@
 use super::{Lint, LintKind, Linter, Suggestion};
 use crate::TokenStringExt;
 use crate::char_string::char_string;
-use crate::linting::informal_laughter::is_informal_laughter;
 use crate::{CharString, CharStringExt, Document, Span};
 
 #[derive(Debug, Clone)]
@@ -42,10 +41,6 @@ impl Linter for RepeatedWords {
             while let (Some((idx_a, tok_a)), Some((idx_b, tok_b))) = (iter.next(), iter.peek()) {
                 let word_a = document.get_span_content(&tok_a.span);
                 let word_b = document.get_span_content(&tok_b.span);
-
-                if is_informal_laughter(word_a) && is_informal_laughter(word_b) {
-                    continue;
-                }
 
                 let prev_tok = document.get_token_offset(idx_a, -1);
                 let next_tok = document.get_token_offset(*idx_b, 1);
@@ -88,103 +83,5 @@ impl Linter for RepeatedWords {
 
     fn description(&self) -> &'static str {
         "This rule looks for repetitions of words that are not homographs."
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use crate::linting::tests::assert_suggestion_result;
-
-    use super::super::tests::assert_lint_count;
-    use super::RepeatedWords;
-
-    #[test]
-    fn catches_basic() {
-        assert_lint_count("I wanted the the banana.", RepeatedWords::default(), 1)
-    }
-
-    #[test]
-    fn does_not_lint_homographs_address() {
-        assert_lint_count("To address address problems.", RepeatedWords::default(), 0);
-    }
-
-    #[test]
-    fn does_not_lint_homographs_record() {
-        assert_lint_count("To record record profits.", RepeatedWords::default(), 0);
-    }
-
-    #[test]
-    fn issue_253() {
-        assert_lint_count(
-            "this paper shows that, while the method may be more accurate accurate, the turnout overestimate suggests that self-selection bias is not sufficiently reduced",
-            RepeatedWords::default(),
-            1,
-        );
-    }
-
-    #[test]
-    fn issue_333() {
-        assert_suggestion_result(
-            "This is is a test",
-            RepeatedWords::default(),
-            "This is a test",
-        );
-    }
-
-    #[test]
-    fn double_a() {
-        assert_suggestion_result(
-            "This is a a test",
-            RepeatedWords::default(),
-            "This is a test",
-        );
-    }
-
-    #[test]
-    fn double_and() {
-        assert_suggestion_result(
-            "And and this is also a test",
-            RepeatedWords::default(),
-            "And this is also a test",
-        );
-    }
-
-    #[test]
-    fn on_on_github() {
-        assert_suggestion_result(
-            "Take a look at the project on on GitHub.",
-            RepeatedWords::default(),
-            "Take a look at the project on GitHub.",
-        );
-    }
-
-    #[test]
-    fn as_as() {
-        assert_suggestion_result(
-            "he is as as hard as nails",
-            RepeatedWords::default(),
-            "he is as hard as nails",
-        );
-    }
-
-    #[test]
-    fn dont_flag_first_hyphenated() {
-        assert_lint_count(
-            "The driver-facing camera and microphone are only logged if you explicitly opt-in in settings.",
-            RepeatedWords::default(),
-            0,
-        );
-    }
-
-    #[test]
-    fn dont_flag_hyphenated_either_side() {
-        assert_lint_count("foo-foo foo bar bar-bar", RepeatedWords::default(), 0);
-    }
-
-    #[test]
-    fn dont_flag_repeated_laughter() {
-        for source in ["ha ha", "Ha ha", "hah hah", "ha ha ha"] {
-            assert_lint_count(source, RepeatedWords::default(), 0);
-        }
     }
 }

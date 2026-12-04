@@ -415,7 +415,7 @@ fn main() -> anyhow::Result<()> {
 
                 let (word, annot) = line_to_parts(line);
 
-                let curated_word_list = include_str!("../../jacinto-core/dictionary.dict");
+                let curated_word_list = include_str!("../../jacinto-core/dictionary.es.dict");
                 let dict_lines = curated_word_list.split('\n');
 
                 let mut entry_in_dict = None;
@@ -467,7 +467,7 @@ fn main() -> anyhow::Result<()> {
                     let rune_words = format!("1\n{line}");
                     let dict = MutableDictionary::from_rune_files(
                         &rune_words,
-                        include_str!("../../jacinto-core/annotations.json"),
+                        include_str!("../../jacinto-core/annotations.es.json"),
                     )?;
 
                     println!("New, from you:");

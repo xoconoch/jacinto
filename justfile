@@ -27,6 +27,5 @@ test-nvim:
     JACINTO_LS={{justfile_directory()}}/target/debug/jacinto-ls nvim --headless -u editors/nvim/tests/minimal_init.lua -l editors/nvim/tests/smoke.lua
 
 # Run the Rust test suite.
-# NOTE: existing English-rule tests still assume the old English dictionary.
 test-rust:
     cargo test --workspace

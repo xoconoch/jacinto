@@ -5,8 +5,8 @@ fn jacinto_cli() -> Command {
     Command::new(env!("CARGO_BIN_EXE_jacinto-cli"))
 }
 
-/// Input that triggers at least one lint ("an test" → AnA rule).
-const BAD_INPUT: &str = "This is an test.";
+/// Input that triggers at least one lint (`a el` → `al`).
+const BAD_INPUT: &str = "Voy a el mercado.";
 
 #[test]
 fn json_format_is_valid_json() {
