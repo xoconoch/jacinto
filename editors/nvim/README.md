@@ -90,6 +90,7 @@ vim.diagnostic.config({
 | `:JacintoFix` | Show quickfix suggestions at the cursor |
 | `:JacintoNext` / `:JacintoPrev` | Jump between diagnostics |
 | `:JacintoAddWord` | Add the word under the cursor to the user dictionary |
+| `:JacintoIgnoreLint` | Ignore the diagnostic under the cursor |
 | `:JacintoDiagnostics` | Put diagnostics in the quickfix list |
 | `:JacintoInfo` | Show client information |
 | `:checkhealth jacinto` | Check the server and client setup |

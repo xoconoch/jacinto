@@ -38,6 +38,7 @@ Diagnostics presentation is controlled by `vim.diagnostic.config()`.
 :JacintoNext            Jump to the next diagnostic.
 :JacintoPrev            Jump to the previous diagnostic.
 :JacintoAddWord         Add the word under the cursor to the user dictionary.
+:JacintoIgnoreLint      Ignore the diagnostic under the cursor.
 :JacintoDiagnostics     Put diagnostics in the quickfix list.
 :JacintoInfo            Show Jacinto client information.
 

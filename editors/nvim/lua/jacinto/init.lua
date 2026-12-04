@@ -36,6 +36,19 @@ local function jacinto_client(bufnr)
 	return get_clients({ name = "jacinto", bufnr = bufnr or 0 })[1]
 end
 
+local function diagnostic_at_cursor()
+	local line = vim.fn.line(".") - 1
+	local diagnostics = vim.diagnostic.get(0, { lnum = line })
+
+	for _, diagnostic in ipairs(diagnostics) do
+		if diagnostic.data then
+			return diagnostic
+		end
+	end
+
+	return diagnostics[1]
+end
+
 --- Start (or reconfigure) the Jacinto language client.
 ---
 ---@param opts table|nil Optional overrides merged into the defaults.
@@ -92,6 +105,29 @@ function M._create_commands()
 		}, nil, 0)
 		vim.notify("Added " .. word .. " to the Jacinto dictionary", vim.log.levels.INFO)
 	end, { desc = "Add the word under the cursor to the Jacinto user dictionary" })
+
+	vim.api.nvim_create_user_command("JacintoIgnoreLint", function()
+		local client = jacinto_client(0)
+		if not client then
+			vim.notify("Jacinto is not attached to this buffer", vim.log.levels.WARN)
+			return
+		end
+
+		local diagnostic = diagnostic_at_cursor()
+		if not diagnostic or not diagnostic.data then
+			vim.notify("No Jacinto diagnostic under the cursor", vim.log.levels.WARN)
+			return
+		end
+
+		client:request("workspace/executeCommand", {
+			command = "JacintoIgnoreLint",
+			arguments = { vim.uri_from_bufnr(0), diagnostic.data },
+		}, function(err)
+			if err then
+				vim.notify("Unable to ignore lint: " .. tostring(err), vim.log.levels.ERROR)
+			end
+		end, 0)
+	end, { desc = "Ignore the Jacinto diagnostic under the cursor" })
 
 	vim.api.nvim_create_user_command("JacintoDiagnostics", function()
 		vim.diagnostic.setqflist()

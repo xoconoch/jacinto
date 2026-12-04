@@ -127,6 +127,6 @@ fn lint_to_diagnostic(
         message: lint.message.clone(),
         related_information: None,
         tags: None,
-        data: None,
+        data: serde_json::to_value(lint).ok(),
     }
 }
