@@ -1,6 +1,7 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
 use super::agreement::{
-    inflect_gender_number, is_adverb, is_haber_form, subject_before, word_in, word_is,
+    inflect_gender_number, is_adverb, is_haber_form, subject_after, subject_before, word_in,
+    word_is,
 };
 use crate::{Document, NonFiniteVerbForm, Token, TokenStringExt};
 
@@ -109,7 +110,9 @@ impl Linter for SpanishParticipleAgreement {
                 if !agrees {
                     continue;
                 }
-                let Some(subject) = subject_before(&words, auxiliary, source) else {
+                let Some(subject) = subject_before(&words, auxiliary, source)
+                    .or_else(|| subject_after(&words, auxiliary, source))
+                else {
                     continue;
                 };
 
@@ -188,6 +191,15 @@ mod tests {
             "Las niñas están muy cansado.",
             SpanishParticipleAgreement,
             "Las niñas están muy cansadas.",
+        );
+    }
+
+    #[test]
+    fn corrects_postverbal_passive_subject() {
+        assert_suggestion_result(
+            "Fue escrito una carta.",
+            SpanishParticipleAgreement,
+            "Fue escrita una carta.",
         );
     }
 

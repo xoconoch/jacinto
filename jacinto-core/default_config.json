@@ -377,6 +377,69 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishSubjunctiveMood",
+								"state": true,
+								"label": "Modo subjuntivo"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishConditionalProtasis",
+								"state": true,
+								"label": "Condicional en prótasis"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishVerbPeriphrasis",
+								"state": true,
+								"label": "Perífrasis verbales"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishGerundMisuse",
+								"state": true,
+								"label": "Ser + gerundio"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishSerEstar",
+								"state": true,
+								"label": "Ser / estar"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishCliticPlacement",
+								"state": true,
+								"label": "Colocación de pronombres"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishCliticDuplication",
+								"state": true,
+								"label": "Duplicación de pronombres"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishImperativeClitics",
+								"state": true,
+								"label": "Imperativo con pronombres"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPreteriteEndings",
+								"state": true,
+								"label": "Pretéritos no estándar"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishHanHabido",
 								"state": true,
 								"label": "Han habido → ha habido"

@@ -264,6 +264,14 @@ and test names, not necessarily the final `default_config.json` keys.
 
 #### Verbs
 
+> **Status (2026-12):** implemented in the verb block:
+> `SpanishSubjunctiveMood`, `SpanishConditionalProtasis`,
+> `SpanishVerbPeriphrasis`, `SpanishGerundMisuse`, `SpanishSerEstar`,
+> `SpanishCliticPlacement`, `SpanishCliticDuplication`,
+> `SpanishImperativeClitics`, `SpanishPreteriteEndings`,
+> `SpanishIrregularForms`, and `SpanishHaberImpersonal`. The catalogue entries
+> remain as the detailed specification and long-tail backlog.
+
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
 | `P0-VER-01` | VER | presente irregular (sabo, cabo, haiga) | Yo sabo. Yo cabo. Yo haiga terminado. → Yo sé. Yo quepo. Yo haya terminado. | Media. Común en habla infantil/informal. | Bajo: formas exactas. | Morfología | Weir | New |

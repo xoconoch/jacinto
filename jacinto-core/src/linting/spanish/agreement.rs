@@ -283,6 +283,14 @@ pub(super) fn is_haber_form(token: &Token, source: &[char]) -> bool {
 }
 
 /// The person/number of a finite Spanish verb.
+pub(super) fn verb_mood(token: &Token) -> Option<crate::Mood> {
+    metadata(token)?.verb?.spanish?.mood
+}
+
+pub(super) fn verb_tense(token: &Token) -> Option<crate::Tense> {
+    metadata(token)?.verb?.spanish?.tense
+}
+
 pub(super) fn verb_agreement(token: &Token) -> Option<(Person, GrammaticalNumber)> {
     let meta = metadata(token)?;
     let spanish = meta.verb?.spanish?;

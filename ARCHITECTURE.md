@@ -91,6 +91,34 @@ The agreement rules are:
 - `SpanishGenderSuffix` — productive gender endings such as `-ción`, `-dad`,
   `-tad`, `-umbre`, `-ie`, `-sis`, `-itis`, `-osis`, `-triz`, and Greek `-ma`.
 
+## Verb system
+
+`tools/build_spanish_verb_maps.py` generates compact maps from the Wiktionary
+verb morphology:
+
+- `spanish_subjunctive_map.tsv` — present indicative → present subjunctive.
+- `spanish_conditional_subjunctive.tsv` — conditional → imperfect subjunctive.
+- `spanish_gerund_map.tsv` — infinitive → gerund.
+- `spanish_ser_estar.tsv` — `ser` form → `estar` form for the same features.
+- `spanish_periphrasis.tsv` — finite auxiliary form → lemma.
+
+The verb rules are:
+
+- `SpanishSubjunctiveMood` — triggers such as `quiero que`, `ojalá`, `para que`,
+  `antes de que`, `no creo que`, and impersonal expressions.
+- `SpanishConditionalProtasis` — `Si tendría` → `Si tuviera`.
+- `SpanishVerbPeriphrasis` — `voy comer` → `voy a comer`, `acabo comer` →
+  `acabo de comer`, `estoy comer` → `estoy comiendo`.
+- `SpanishGerundMisuse` — `es estudiando` → `está estudiando`.
+- `SpanishSerEstar` — state adjectives with `ser`, professions with `estar`,
+  and evaluative adverbs.
+- `SpanishCliticPlacement` — `Quiero lo ver` → `Lo quiero ver`.
+- `SpanishCliticDuplication` — `A mí gusta` → `A mí me gusta`.
+- `SpanishImperativeClitics` — `da me lo` → `dámelo`.
+- `SpanishPreteriteEndings` and `SpanishIrregularForms` — nonstandard paradigms.
+- `SpanishHaberImpersonal` — `haber que` → `hay que`; existing rules cover
+  `han habido`, `habían`, `hubieron`, `habemos`, and `a`/`ha` before participles.
+
 ## Design constraints
 
 - Spanish only; the English rule set and data have been removed.

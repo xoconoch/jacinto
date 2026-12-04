@@ -17,10 +17,11 @@ lint:
 build:
     cargo build --release -p jacinto-ls -p jacinto-cli
 
-# Rebuild the curated Spanish dictionary and the derived accent lexicon.
+# Rebuild the curated dictionary, accent lexicon, and verb maps.
 dictionary-es:
     python3 tools/build_spanish_dictionary.py
     python3 tools/build_spanish_accent_lexicon.py
+    python3 tools/build_spanish_verb_maps.py
 
 # Run the headless Neovim smoke test against a locally built jacinto-ls.
 test-nvim:

@@ -22,18 +22,21 @@ use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
     SpanishAdjectiveAgreement, SpanishApocope, SpanishAppositiveAgreement, SpanishAunNo,
-    SpanishCliticOrder, SpanishClosingMarks, SpanishCommonAccents, SpanishContractions,
-    SpanishDeTilde, SpanishDequeismo, SpanishDeterminerAgreement, SpanishEchoHecho,
-    SpanishElAccent, SpanishElAgua, SpanishFeminineExceptions, SpanishGenderSuffix,
-    SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos, SpanishHaberSi,
+    SpanishCliticDuplication, SpanishCliticOrder, SpanishCliticPlacement, SpanishClosingMarks,
+    SpanishCommonAccents, SpanishConditionalProtasis, SpanishContractions, SpanishDeTilde,
+    SpanishDequeismo, SpanishDeterminerAgreement, SpanishEchoHecho, SpanishElAccent, SpanishElAgua,
+    SpanishFeminineExceptions, SpanishGenderSuffix, SpanishGerundMisuse, SpanishGustarAgreement,
+    SpanishHaParticiple, SpanishHabemos, SpanishHaberImpersonal, SpanishHaberSi,
     SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHubieron,
-    SpanishImpersonalSeAgreement, SpanishIndirectInterrogatives, SpanishInterrogativeAccents,
-    SpanishIrregularForms, SpanishLaGente, SpanishLanguageCase, SpanishMasTilde,
-    SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks,
-    SpanishParticipleAgreement, SpanishPorQueFamily, SpanishPredicateAdjectiveAgreement,
-    SpanishPrepositionRegime, SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo,
-    SpanishRedundancy, SpanishSeQue, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo,
-    SpanishStressAccent, SpanishSubjectVerbAgreement, SpanishTeTilde, SpanishTuAccent,
+    SpanishImperativeClitics, SpanishImpersonalSeAgreement, SpanishIndirectInterrogatives,
+    SpanishInterrogativeAccents, SpanishIrregularForms, SpanishLaGente, SpanishLanguageCase,
+    SpanishMasTilde, SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase,
+    SpanishOpeningMarks, SpanishParticipleAgreement, SpanishPorQueFamily,
+    SpanishPredicateAdjectiveAgreement, SpanishPrepositionRegime, SpanishPreteriteEndings,
+    SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy,
+    SpanishSeQue, SpanishSerEstar, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo,
+    SpanishStressAccent, SpanishSubjectVerbAgreement, SpanishSubjunctiveMood, SpanishTeTilde,
+    SpanishTuAccent, SpanishVerbPeriphrasis,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -288,9 +291,14 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishAunNo", SpanishAunNo::default());
             out.add_chunk_expr_linter("SpanishCliticOrder", SpanishCliticOrder::default());
             out.add("SpanishClosingMarks", SpanishClosingMarks);
+            out.add("SpanishCliticDuplication", SpanishCliticDuplication);
+            out.add("SpanishCliticPlacement", SpanishCliticPlacement);
             out.add("SpanishCommonAccents", SpanishCommonAccents);
+            out.add("SpanishConditionalProtasis", SpanishConditionalProtasis);
             out.add("SpanishGenderSuffix", SpanishGenderSuffix);
+            out.add("SpanishGerundMisuse", SpanishGerundMisuse);
             out.add("SpanishStressAccent", SpanishStressAccent);
+            out.add("SpanishSubjunctiveMood", SpanishSubjunctiveMood);
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add("SpanishDeTilde", SpanishDeTilde);
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
@@ -308,6 +316,7 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishHaParticiple", SpanishHaParticiple::default());
             out.add_chunk_expr_linter("SpanishHanHabido", SpanishHanHabido::default());
             out.add_chunk_expr_linter("SpanishHayAhi", SpanishHayAhi::default());
+            out.add("SpanishHaberImpersonal", SpanishHaberImpersonal);
             out.add_chunk_expr_linter("SpanishHaberSi", SpanishHaberSi::default());
             out.add_chunk_expr_linter("SpanishHabemos", SpanishHabemos::default());
             out.add_chunk_expr_linter(
@@ -315,6 +324,7 @@ impl LintGroup {
                 SpanishHabianImpersonal::default(),
             );
             out.add("SpanishGustarAgreement", SpanishGustarAgreement);
+            out.add("SpanishImperativeClitics", SpanishImperativeClitics);
             out.add("SpanishImpersonalSeAgreement", SpanishImpersonalSeAgreement);
             out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
             out.add_chunk_expr_linter(
@@ -337,6 +347,7 @@ impl LintGroup {
             out.add("SpanishMonthDayCase", SpanishMonthDayCase);
             out.add("SpanishOpeningMarks", SpanishOpeningMarks);
             out.add("SpanishParticipleAgreement", SpanishParticipleAgreement);
+            out.add("SpanishPreteriteEndings", SpanishPreteriteEndings);
             out.add(
                 "SpanishPredicateAdjectiveAgreement",
                 SpanishPredicateAdjectiveAgreement,
@@ -354,9 +365,11 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
             out.add_chunk_expr_linter("SpanishRedundancy", SpanishRedundancy::default());
             out.add("SpanishSeQue", SpanishSeQue);
+            out.add("SpanishSerEstar", SpanishSerEstar);
             out.add("SpanishSiTilde", SpanishSiTilde);
             out.add_chunk_expr_linter("SpanishSiMismo", SpanishSiMismo::default());
             out.add("SpanishSubjectVerbAgreement", SpanishSubjectVerbAgreement);
+            out.add("SpanishVerbPeriphrasis", SpanishVerbPeriphrasis);
             out.add_chunk_expr_linter("SpanishSinoSiNo", SpanishSinoSiNo::default());
             out.add_chunk_expr_linter("SpanishTeTilde", SpanishTeTilde::default());
             out.add_chunk_expr_linter("SpanishTuAccent", SpanishTuAccent::default());
@@ -387,11 +400,16 @@ impl LintGroup {
                 "SpanishApocope",
                 "SpanishAppositiveAgreement",
                 "SpanishAunNo",
+                "SpanishCliticDuplication",
                 "SpanishCliticOrder",
+                "SpanishCliticPlacement",
                 "SpanishClosingMarks",
                 "SpanishCommonAccents",
+                "SpanishConditionalProtasis",
                 "SpanishGenderSuffix",
+                "SpanishGerundMisuse",
                 "SpanishStressAccent",
+                "SpanishSubjunctiveMood",
                 "SpanishContractions",
                 "SpanishDeTilde",
                 "SpanishDequeismo",
@@ -401,12 +419,14 @@ impl LintGroup {
                 "SpanishElAgua",
                 "SpanishFeminineExceptions",
                 "SpanishHaParticiple",
+                "SpanishHaberImpersonal",
                 "SpanishHaberSi",
                 "SpanishHanHabido",
                 "SpanishHayAhi",
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
                 "SpanishHubieron",
+                "SpanishImperativeClitics",
                 "SpanishImpersonalSeAgreement",
                 "SpanishIndirectInterrogatives",
                 "SpanishInterrogativeAccents",
@@ -417,6 +437,7 @@ impl LintGroup {
                 "SpanishMonthDayCase",
                 "SpanishOpeningMarks",
                 "SpanishParticipleAgreement",
+                "SpanishPreteriteEndings",
                 "SpanishPorQueFamily",
                 "SpanishPredicateAdjectiveAgreement",
                 "SpanishPrepositionRegime",
@@ -425,10 +446,12 @@ impl LintGroup {
                 "SpanishQueismo",
                 "SpanishRedundancy",
                 "SpanishSeQue",
+                "SpanishSerEstar",
                 "SpanishSiTilde",
                 "SpanishSiMismo",
                 "SpanishSinoSiNo",
                 "SpanishSubjectVerbAgreement",
+                "SpanishVerbPeriphrasis",
                 "SpanishTeTilde",
                 "SpanishTuAccent",
             ] {
@@ -651,6 +674,26 @@ mod spanish_tests {
             group(),
             0,
         );
+    }
+
+    #[test]
+    fn spanish_verb_rules_are_enabled() {
+        let group = group();
+        for name in [
+            "SpanishSubjunctiveMood",
+            "SpanishConditionalProtasis",
+            "SpanishVerbPeriphrasis",
+            "SpanishGerundMisuse",
+            "SpanishSerEstar",
+            "SpanishCliticPlacement",
+            "SpanishCliticDuplication",
+            "SpanishPreteriteEndings",
+            "SpanishImperativeClitics",
+            "SpanishHaberImpersonal",
+        ] {
+            assert!(group.contains_key(name), "{name} is not registered");
+            assert!(group.config.is_rule_enabled(name), "{name} is disabled");
+        }
     }
 
     #[test]
