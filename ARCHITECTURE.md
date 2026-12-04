@@ -141,12 +141,18 @@ The verb rules are:
 - `SpanishUnitSpacing` separates numbers from units and percent signs.
 - `SpanishPrefixHyphen` removes an unnecessary hyphen after productive prefixes
   while preserving uppercase acronyms (`pro-UE`).
+- `SpanishCompoundWords` separates fixed expressions such as `através` and
+  `osea`.
+- Accented `-mente` adverbs are covered by the generated accent lexicon and the
+  common-accent rule.
 
 ## Punctuation style
 
 - `SpanishQuoteHierarchy` switches nested quotes to the next typographic level:
   `«… “…” …»` and `“…” → ‘…’`.
 - `SpanishAngleQuoteSpacing` removes spaces just inside `«»`.
+- `SpanishEllipsisQuoteSpacing` removes spaces between an ellipsis and a
+  quotation or citation bracket.
 - `SpanishDialogueDash` normalizes `--` and spaced hyphens used as dashes to an
   em dash.
 - `SpanishComplexListSemicolon` separates coordinated groups in long lists with

@@ -12,6 +12,7 @@ mod clitic_order;
 mod clitic_placement;
 mod closing_marks;
 mod common_accents;
+mod compound_words;
 mod conditional_protasis;
 mod conque;
 mod contractions;
@@ -102,6 +103,7 @@ pub use clitic_order::SpanishCliticOrder;
 pub use clitic_placement::SpanishCliticPlacement;
 pub use closing_marks::SpanishClosingMarks;
 pub use common_accents::SpanishCommonAccents;
+pub use compound_words::SpanishCompoundWords;
 pub use conditional_protasis::SpanishConditionalProtasis;
 pub use conque::SpanishConque;
 pub use contractions::SpanishContractions;
@@ -158,7 +160,7 @@ pub use preterite_endings::SpanishPreteriteEndings;
 pub use pronoun_order::SpanishPronounOrder;
 pub use punctuation_style::{
     SpanishAngleQuoteSpacing, SpanishComplexListSemicolon, SpanishDialogueDash,
-    SpanishQuoteHierarchy, SpanishQuoteStyle,
+    SpanishEllipsisQuoteSpacing, SpanishQuoteHierarchy, SpanishQuoteStyle,
 };
 pub use quantifier_agreement::SpanishQuantifierAgreement;
 pub use queismo::SpanishQueismo;

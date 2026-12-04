@@ -15,7 +15,7 @@ under the repository's Apache-2.0 license.
 ## Error corpus
 
 `error/cases.tsv` contains `rule`, `wrong`, and `right` columns and currently
-has 79 curated cases. The `error_corpus` test requires every case to be detected
+has 86 curated cases. The `error_corpus` test requires every case to be detected
 by the named rule and, when a correction is provided, the correction to be exact
 and the corrected sentence to produce zero lints.
 

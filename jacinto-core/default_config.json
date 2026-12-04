@@ -206,6 +206,13 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishCompoundWords",
+								"state": true,
+								"label": "Expresiones fijas separadas"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishCommonAccents",
 								"state": true,
 								"label": "Tildes léxicas"
@@ -806,6 +813,13 @@
 								"name": "SpanishAngleQuoteSpacing",
 								"state": true,
 								"label": "Sin espacios dentro de « »"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishEllipsisQuoteSpacing",
+								"state": true,
+								"label": "Puntos suspensivos en citas"
 							}
 						},
 						{

@@ -160,6 +160,59 @@ impl Linter for SpanishAngleQuoteSpacing {
     }
 }
 
+/// Removes inner spaces around an ellipsis in quotations and citations:
+/// `« … »` → `«…»`, `[ … ]` → `[…]`.
+pub struct SpanishEllipsisQuoteSpacing;
+
+impl Linter for SpanishEllipsisQuoteSpacing {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let mut lints = Vec::new();
+        let source = document.get_source();
+
+        for token in document.iter_ellipsiss() {
+            // Space between an opening quote/bracket and the ellipsis.
+            let mut start = token.span.start;
+            while start > 0 && matches!(source[start - 1], ' ' | '\t') {
+                start -= 1;
+            }
+            if start < token.span.start && start > 0 && matches!(source[start - 1], '«' | '“' | '[')
+            {
+                lints.push(Lint {
+                    span: Span::new(start, token.span.start),
+                    lint_kind: LintKind::Formatting,
+                    suggestions: vec![Suggestion::Remove],
+                    message: "No se deja espacio entre la apertura y los puntos suspensivos."
+                        .to_owned(),
+                    ..Default::default()
+                });
+            }
+
+            // Space between the ellipsis and a closing quote/bracket.
+            let mut end = token.span.end;
+            while end < source.len() && matches!(source[end], ' ' | '\t') {
+                end += 1;
+            }
+            if end > token.span.end && end < source.len() && matches!(source[end], '»' | '”' | ']')
+            {
+                lints.push(Lint {
+                    span: Span::new(token.span.end, end),
+                    lint_kind: LintKind::Formatting,
+                    suggestions: vec![Suggestion::Remove],
+                    message: "No se deja espacio entre los puntos suspensivos y el cierre."
+                        .to_owned(),
+                    ..Default::default()
+                });
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &'static str {
+        "Quita espacios interiores junto a puntos suspensivos en citas: `« … »` → `«…»`."
+    }
+}
+
 /// Normalizes dialogue and parenthetical dashes:
 /// `-- Hola` → `— Hola`, `Quiero - dijo - ir` → `Quiero — dijo — ir`.
 pub struct SpanishDialogueDash;
@@ -361,7 +414,7 @@ impl Linter for SpanishQuoteStyle {
 mod tests {
     use super::{
         SpanishAngleQuoteSpacing, SpanishComplexListSemicolon, SpanishDialogueDash,
-        SpanishQuoteHierarchy, SpanishQuoteStyle,
+        SpanishEllipsisQuoteSpacing, SpanishQuoteHierarchy, SpanishQuoteStyle,
     };
     use crate::Dialect;
     use crate::linting::tests::{assert_lint_count, assert_suggestion_result};
@@ -407,6 +460,29 @@ mod tests {
     #[test]
     fn no_lint_for_tight_angle_quotes() {
         assert_lint_count("Dijo «hola».", SpanishAngleQuoteSpacing, 0);
+    }
+
+    #[test]
+    fn removes_space_after_ellipsis_in_quote() {
+        assert_suggestion_result(
+            "Dijo «No sé… ».",
+            SpanishEllipsisQuoteSpacing,
+            "Dijo «No sé…».",
+        );
+    }
+
+    #[test]
+    fn removes_space_around_ellipsis_in_citation() {
+        assert_suggestion_result(
+            "La cita [ … ] sigue.",
+            SpanishEllipsisQuoteSpacing,
+            "La cita […] sigue.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_tight_ellipsis_quote() {
+        assert_lint_count("Dijo «No sé…».", SpanishEllipsisQuoteSpacing, 0);
     }
 
     #[test]

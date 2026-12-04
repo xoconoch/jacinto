@@ -4,8 +4,34 @@ use crate::expr::{Expr, SequenceExpr};
 use crate::{Gender, GrammaticalNumber, Token};
 
 static QUANTIFIERS: &[&str] = &[
-    "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas", "todo", "toda",
-    "todos", "todas",
+    "mucho",
+    "mucha",
+    "muchos",
+    "muchas",
+    "poco",
+    "poca",
+    "pocos",
+    "pocas",
+    "todo",
+    "toda",
+    "todos",
+    "todas",
+    "doscientos",
+    "doscientas",
+    "trescientos",
+    "trescientas",
+    "cuatrocientos",
+    "cuatrocientas",
+    "quinientos",
+    "quinientas",
+    "seiscientos",
+    "seiscientas",
+    "setecientos",
+    "setecientas",
+    "ochocientos",
+    "ochocientas",
+    "novecientos",
+    "novecientas",
 ];
 
 fn target_suffix(gender: Gender, number: GrammaticalNumber) -> &'static str {
@@ -189,5 +215,41 @@ mod tests {
     #[test]
     fn no_lint_for_unknown_noun() {
         assert_lint_count("Mucho xyzzy.", SpanishQuantifierAgreement::default(), 0);
+    }
+
+    #[test]
+    fn corrects_doscientos_personas() {
+        assert_suggestion_result(
+            "Doscientos personas vinieron.",
+            SpanishQuantifierAgreement::default(),
+            "Doscientas personas vinieron.",
+        );
+    }
+
+    #[test]
+    fn corrects_quinientos_casas() {
+        assert_suggestion_result(
+            "Quinientos casas.",
+            SpanishQuantifierAgreement::default(),
+            "Quinientas casas.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_doscientas_personas() {
+        assert_lint_count(
+            "Doscientas personas.",
+            SpanishQuantifierAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_doscientos_libros() {
+        assert_lint_count(
+            "Doscientos libros.",
+            SpanishQuantifierAgreement::default(),
+            0,
+        );
     }
 }

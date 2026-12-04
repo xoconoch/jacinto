@@ -25,12 +25,13 @@ use super::spanish::{
     SpanishAhiHay, SpanishAngleQuoteSpacing, SpanishAnglicisms, SpanishApocope,
     SpanishAppositiveAgreement, SpanishAunNo, SpanishCliticDuplication, SpanishCliticOrder,
     SpanishCliticPlacement, SpanishClosingMarks, SpanishCommonAccents, SpanishComplexListSemicolon,
-    SpanishConditionalProtasis, SpanishConque, SpanishContractions, SpanishDeTilde,
-    SpanishDecimalComma, SpanishDemonymCase, SpanishDequeismo, SpanishDeterminerAgreement,
-    SpanishDialogueDash, SpanishEchoHecho, SpanishElAccent, SpanishElAgua, SpanishEllipsisSpacing,
-    SpanishEnumerationComma, SpanishFeminineExceptions, SpanishGenderSuffix, SpanishGerundMisuse,
-    SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos, SpanishHaberImpersonal,
-    SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHayaHallaAlla,
+    SpanishCompoundWords, SpanishConditionalProtasis, SpanishConque, SpanishContractions,
+    SpanishDeTilde, SpanishDecimalComma, SpanishDemonymCase, SpanishDequeismo,
+    SpanishDeterminerAgreement, SpanishDialogueDash, SpanishEchoHecho, SpanishElAccent,
+    SpanishElAgua, SpanishEllipsisQuoteSpacing, SpanishEllipsisSpacing, SpanishEnumerationComma,
+    SpanishFeminineExceptions, SpanishGenderSuffix, SpanishGerundMisuse, SpanishGustarAgreement,
+    SpanishHaParticiple, SpanishHabemos, SpanishHaberImpersonal, SpanishHaberSi,
+    SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHayaHallaAlla,
     SpanishHubieron, SpanishImperativeClitics, SpanishImpersonalSeAgreement, SpanishInclusiveStyle,
     SpanishIndirectInterrogatives, SpanishInterrogativeAccents, SpanishIrregularForms,
     SpanishLaGente, SpanishLaismoLoismo, SpanishLanguageCase, SpanishLeismo, SpanishLightVerb,
@@ -321,6 +322,7 @@ impl LintGroup {
             out.add("SpanishStressAccent", SpanishStressAccent);
             out.add("SpanishSubjunctiveMood", SpanishSubjunctiveMood);
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
+            out.add("SpanishCompoundWords", SpanishCompoundWords);
             out.add("SpanishDeTilde", SpanishDeTilde);
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
             out.add_chunk_expr_linter(
@@ -377,6 +379,7 @@ impl LintGroup {
             out.add("SpanishPrefixHyphen", SpanishPrefixHyphen);
             out.add("SpanishQuoteHierarchy", SpanishQuoteHierarchy);
             out.add("SpanishAngleQuoteSpacing", SpanishAngleQuoteSpacing);
+            out.add("SpanishEllipsisQuoteSpacing", SpanishEllipsisQuoteSpacing);
             out.add("SpanishDialogueDash", SpanishDialogueDash);
             out.add("SpanishComplexListSemicolon", SpanishComplexListSemicolon);
             out.add("SpanishQuoteStyle", SpanishQuoteStyle::new(dialect));
@@ -470,6 +473,7 @@ impl LintGroup {
                 "SpanishStressAccent",
                 "SpanishSubjunctiveMood",
                 "SpanishContractions",
+                "SpanishCompoundWords",
                 "SpanishDeTilde",
                 "SpanishDequeismo",
                 "SpanishDeterminerAgreement",
@@ -506,6 +510,7 @@ impl LintGroup {
                 "SpanishPrefixHyphen",
                 "SpanishQuoteHierarchy",
                 "SpanishAngleQuoteSpacing",
+                "SpanishEllipsisQuoteSpacing",
                 "SpanishDialogueDash",
                 "SpanishComplexListSemicolon",
                 "SpanishNominalRegime",
@@ -826,6 +831,7 @@ mod spanish_tests {
             "SpanishPrefixHyphen",
             "SpanishQuoteHierarchy",
             "SpanishAngleQuoteSpacing",
+            "SpanishEllipsisQuoteSpacing",
             "SpanishDialogueDash",
             "SpanishComplexListSemicolon",
         ] {

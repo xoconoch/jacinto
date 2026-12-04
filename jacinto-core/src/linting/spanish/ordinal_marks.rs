@@ -22,8 +22,8 @@ impl Linter for SpanishOrdinalMarks {
                 }
                 let suffix_text = suffix.get_ch(source).to_lower();
                 let mark = match suffix_text.as_ref().to_string().as_str() {
-                    "o" | "º" => "º",
-                    "a" | "ª" => "ª",
+                    "o" | "º" | "ro" | "do" | "to" | "mo" | "vo" | "no" => "º",
+                    "a" | "ª" | "ra" | "da" | "ta" | "ma" | "va" | "na" => "ª",
                     _ => continue,
                 };
                 if suffix_text.as_ref().eq_str(mark) {
@@ -77,6 +77,21 @@ mod tests {
     #[test]
     fn corrects_bare_feminine_mark() {
         assert_suggestion_result("4ª planta.", SpanishOrdinalMarks, "4.ª planta.");
+    }
+
+    #[test]
+    fn corrects_1ro() {
+        assert_suggestion_result("1ro lugar.", SpanishOrdinalMarks, "1.º lugar.");
+    }
+
+    #[test]
+    fn corrects_2do() {
+        assert_suggestion_result("2do piso.", SpanishOrdinalMarks, "2.º piso.");
+    }
+
+    #[test]
+    fn corrects_3ra() {
+        assert_suggestion_result("3ra vez.", SpanishOrdinalMarks, "3.ª vez.");
     }
 
     #[test]
