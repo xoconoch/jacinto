@@ -1,6 +1,6 @@
 use super::super::expr_linter::Chunk;
 use super::super::{ExprLinter, Lint, LintKind, Suggestion};
-use crate::expr::{Expr, SequenceExpr};
+use crate::expr::{Expr, ExprMap, SequenceExpr};
 use crate::{CharStringExt, Punctuation, Token, TokenKind};
 
 static INTERROGATIVES: &[&str] = &[
@@ -8,26 +8,34 @@ static INTERROGATIVES: &[&str] = &[
     "cuantos", "cuantas",
 ];
 
+fn after_inverted_mark() -> SequenceExpr {
+    SequenceExpr::default()
+        .then_kind_where(|kind| {
+            matches!(
+                kind,
+                TokenKind::Punctuation(Punctuation::InvertedQuestion | Punctuation::InvertedBang)
+            )
+        })
+        .then_optional_whitespace()
+}
+
 /// Adds the written accent to interrogatives right after `¿` or `¡`.
 pub struct SpanishInterrogativeAccents {
-    expr: SequenceExpr,
+    expr: ExprMap<()>,
 }
 
 impl Default for SpanishInterrogativeAccents {
     fn default() -> Self {
-        Self {
-            expr: SequenceExpr::default()
-                .then_kind_where(|kind| {
-                    matches!(
-                        kind,
-                        TokenKind::Punctuation(
-                            Punctuation::InvertedQuestion | Punctuation::InvertedBang
-                        )
-                    )
-                })
-                .then_optional_whitespace()
-                .then_word_set(INTERROGATIVES),
+        let mut map = ExprMap::default();
+
+        for word in INTERROGATIVES {
+            map.insert(after_inverted_mark().t_aco(word), ());
         }
+
+        // "¿Por que?" / "¡Por que!" -> "por qué".
+        map.insert(after_inverted_mark().t_aco("por").t_ws().t_aco("que"), ());
+
+        Self { expr: map }
     }
 }
 
@@ -39,6 +47,7 @@ impl ExprLinter for SpanishInterrogativeAccents {
     }
 
     fn match_to_lint(&self, matched_tokens: &[Token], source: &[char]) -> Option<Lint> {
+        self.expr.lookup(0, matched_tokens, source)?;
         let token = matched_tokens.last()?;
         let word = token.get_ch(source);
 
@@ -83,7 +92,7 @@ impl ExprLinter for SpanishInterrogativeAccents {
     }
 
     fn description(&self) -> &'static str {
-        "Añade la tilde a `que`, `quien`, `cual`, `donde`, `cuando`, `como` y `cuanto` tras `¿` o `¡`."
+        "Añade la tilde a `que`, `quien`, `cual`, `donde`, `cuando`, `como`, `cuanto` y `por que` tras `¿` o `¡`."
     }
 }
 
@@ -174,6 +183,24 @@ mod tests {
     }
 
     #[test]
+    fn accents_por_que() {
+        assert_suggestion_result(
+            "¿Por que no vienes?",
+            SpanishInterrogativeAccents::default(),
+            "¿Por qué no vienes?",
+        );
+    }
+
+    #[test]
+    fn accents_por_que_exclamation() {
+        assert_suggestion_result(
+            "¡Por que!",
+            SpanishInterrogativeAccents::default(),
+            "¡Por qué!",
+        );
+    }
+
+    #[test]
     fn accents_without_space() {
         assert_suggestion_result("¿Que?", SpanishInterrogativeAccents::default(), "¿Qué?");
     }
@@ -202,8 +229,13 @@ mod tests {
     }
 
     #[test]
-    fn no_lint_for_por_que() {
+    fn no_lint_for_accented_por_que() {
         assert_lint_count("¿Por qué?", SpanishInterrogativeAccents::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_porque() {
+        assert_lint_count("Porque llueve.", SpanishInterrogativeAccents::default(), 0);
     }
 
     #[test]

@@ -2245,6 +2245,13 @@
 								"state": true,
 								"label": "Yourself"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishTuAccent",
+								"state": true,
+								"label": "Tú con tilde"
+							}
 						}
 					]
 				}
