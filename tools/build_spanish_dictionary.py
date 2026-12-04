@@ -28,6 +28,14 @@ MORPHOLOGY = ROOT / "tools" / "spanish_morphology.txt"
 NOMINALS = ROOT / "tools" / "spanish_nominals.tsv"
 VERBS = ROOT / "tools" / "spanish_verbs.tsv.gz"
 
+NOMINAL_STOPWORDS = {
+    "que", "con", "por", "los", "las", "una", "uno", "del", "al", "mas", "muy", "como",
+    "cuando", "donde", "quien", "cual", "este", "esta", "estos", "estas", "ese", "esa",
+    "esos", "esas", "aquel", "aquella", "aquellos", "aquellas", "todo", "toda", "todos",
+    "todas", "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas",
+    "otro", "otra", "otros", "otras", "mismo", "misma", "mismos", "mismas",
+}
+
 
 def fetch(url: str, cache_dir: Path) -> Path:
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -115,6 +123,8 @@ def main() -> int:
 
             if not surface or not surface.isalpha() or surface[0].isupper():
                 continue
+            if len(surface) <= 2 or surface.lower() in NOMINAL_STOPWORDS:
+                continue
             if pos not in {"noun", "adj"} or gender not in {"M", "F"} or number not in {"S", "P"}:
                 continue
 
@@ -144,6 +154,8 @@ def main() -> int:
             surface = row.get("surface", "").strip()
             if not surface or not surface.isalpha() or surface[0].isupper():
                 continue
+            if len(surface) <= 2 or surface.lower() in NOMINAL_STOPWORDS:
+                continue
             if row.get("pos") != "verb":
                 continue
             verb_rows.setdefault(surface.lower(), []).append(row)
@@ -160,11 +172,6 @@ def main() -> int:
 
     for surface, rows in verb_rows.items():
         existing = morphology.get(surface)
-        if existing and any(flag in existing for flag in "MFSPNA"):
-            # Homograph with a nominal reading: keep the nominal metadata and
-            # avoid conflicting top-level number/gender.
-            words.add(surface)
-            continue
 
         form = common([form_flags.get(row.get("verb_form", ""), "") for row in rows])
         mood = common([mood_flags.get(row.get("mood", ""), "") for row in rows])
@@ -177,8 +184,12 @@ def main() -> int:
             top_number = {"S": "S", "P": "P"}.get(common([row.get("number", "") for row in rows]), "")
             gender = {"M": "M", "F": "F"}.get(gender, "")
 
-        flags = "V" + form + mood + tense + person + number + gender + top_number
-        morphology[surface] = flags
+        if existing:
+            # Keep the nominal reading and add the verb reading. Do not add
+            # verb gender/top-level number, which would conflict with the noun.
+            morphology[surface] = existing + "V" + form + mood + tense + person + number
+        else:
+            morphology[surface] = "V" + form + mood + tense + person + number + gender + top_number
         words.add(surface)
 
     for line in read_words(SUPPLEMENT):
