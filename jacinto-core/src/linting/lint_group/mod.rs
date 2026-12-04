@@ -22,11 +22,11 @@ use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
     SpanishAdjectiveAgreement, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
-    SpanishElAgua, SpanishFeminineExceptions, SpanishHabemos, SpanishHabianImpersonal,
-    SpanishHubieron, SpanishInterrogativeAccents, SpanishLanguageCase, SpanishMasculineExceptions,
-    SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion,
-    SpanishPronounOrder, SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde,
-    SpanishTuAccent,
+    SpanishElAgua, SpanishFeminineExceptions, SpanishHabemos, SpanishHaberSi,
+    SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents, SpanishLanguageCase,
+    SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks,
+    SpanishPorqueQuestion, SpanishPronounOrder, SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo,
+    SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -287,6 +287,7 @@ impl LintGroup {
                 "SpanishFeminineExceptions",
                 SpanishFeminineExceptions::default(),
             );
+            out.add_chunk_expr_linter("SpanishHaberSi", SpanishHaberSi::default());
             out.add_chunk_expr_linter("SpanishHabemos", SpanishHabemos::default());
             out.add_chunk_expr_linter(
                 "SpanishHabianImpersonal",
@@ -341,6 +342,7 @@ impl LintGroup {
                 "SpanishDeterminerAgreement",
                 "SpanishElAgua",
                 "SpanishFeminineExceptions",
+                "SpanishHaberSi",
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
                 "SpanishHubieron",

@@ -293,6 +293,13 @@
 								"state": true,
 								"label": "Té con tilde"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHaberSi",
+								"state": true,
+								"label": "A ver / haber"
+							}
 						}
 					]
 				}
