@@ -276,6 +276,13 @@
 								"state": true,
 								"label": "Régimen preposicional"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishSubjectVerbAgreement",
+								"state": true,
+								"label": "Concordancia sujeto-verbo"
+							}
 						}
 					]
 				}

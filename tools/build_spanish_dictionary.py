@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import sys
 import urllib.request
 from pathlib import Path
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SUPPLEMENT = ROOT / "tools" / "spanish_supplement.txt"
 MORPHOLOGY = ROOT / "tools" / "spanish_morphology.txt"
 NOMINALS = ROOT / "tools" / "spanish_nominals.tsv"
+VERBS = ROOT / "tools" / "spanish_verbs.tsv.gz"
 
 
 def fetch(url: str, cache_dir: Path) -> Path:
@@ -131,6 +133,52 @@ def main() -> int:
         if surface in conflicts:
             continue
         morphology.setdefault(surface, gender + number + "".join(sorted(tags)))
+        words.add(surface)
+
+    # Verb morphology from the Wiktionary/kaikki extract. Keep only features
+    # shared by every analysis of a surface; syncretic forms drop ambiguous
+    # fields rather than asserting one reading.
+    verb_rows: dict[str, list[dict[str, str]]] = {}
+    with gzip.open(VERBS, "rt", encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            surface = row.get("surface", "").strip()
+            if not surface or not surface.isalpha() or surface[0].isupper():
+                continue
+            if row.get("pos") != "verb":
+                continue
+            verb_rows.setdefault(surface.lower(), []).append(row)
+
+    form_flags = {"Inf": "n", "Ger": "g", "Part": "d", "Fin": ""}
+    mood_flags = {"Ind": "i", "Sub": "u", "Imp": "m", "Cnd": "c", "": ""}
+    tense_flags = {"Pres": "e", "Preterite": "t", "Imperfect": "f", "Imp": "f", "Future": "w", "Past": "", "": ""}
+    person_flags = {"1": "1", "2": "2", "3": "3", "": ""}
+    number_flags = {"S": "s", "P": "p", "": ""}
+
+    def common(values: list[str]) -> str:
+        unique = {value for value in values if value}
+        return unique.pop() if len(unique) == 1 else ""
+
+    for surface, rows in verb_rows.items():
+        existing = morphology.get(surface)
+        if existing and any(flag in existing for flag in "MFSPNA"):
+            # Homograph with a nominal reading: keep the nominal metadata and
+            # avoid conflicting top-level number/gender.
+            words.add(surface)
+            continue
+
+        form = common([form_flags.get(row.get("verb_form", ""), "") for row in rows])
+        mood = common([mood_flags.get(row.get("mood", ""), "") for row in rows])
+        tense = common([tense_flags.get(row.get("tense", ""), "") for row in rows])
+        person = common([person_flags.get(row.get("person", ""), "") for row in rows])
+        number = common([number_flags.get(row.get("number", ""), "") for row in rows])
+        gender = common([row.get("gender", "").strip() for row in rows])
+        top_number = ""
+        if form == "d":
+            top_number = {"S": "S", "P": "P"}.get(common([row.get("number", "") for row in rows]), "")
+            gender = {"M": "M", "F": "F"}.get(gender, "")
+
+        flags = "V" + form + mood + tense + person + number + gender + top_number
+        morphology[surface] = flags
         words.add(surface)
 
     for line in read_words(SUPPLEMENT):

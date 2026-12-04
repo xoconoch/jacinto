@@ -40,7 +40,8 @@ pub use char_string::{CharString, CharStringExt};
 pub use currency::Currency;
 pub use dict_word_metadata::{
     AdverbData, ConjunctionData, Degree, DeterminerData, Dialect, DialectFlags, DictWordMetadata,
-    Gender, GrammaticalNumber, Language, NounData, PronounData, VerbData, VerbForm, VerbFormFlags,
+    Gender, GrammaticalNumber, Language, Mood, NonFiniteVerbForm, NounData, Person, PronounData,
+    SpanishVerbData, Tense, VerbData, VerbForm, VerbFormFlags,
 };
 pub use dict_word_metadata_orthography::{OrthFlags, Orthography};
 pub use document::Document;

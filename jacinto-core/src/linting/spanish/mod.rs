@@ -28,6 +28,7 @@ mod redundancy;
 mod se_que;
 mod si_mismo;
 mod sino_si_no;
+mod subject_verb_agreement;
 mod te_tilde;
 mod tu_accent;
 
@@ -61,5 +62,6 @@ pub use redundancy::SpanishRedundancy;
 pub use se_que::SpanishSeQue;
 pub use si_mismo::SpanishSiMismo;
 pub use sino_si_no::SpanishSinoSiNo;
+pub use subject_verb_agreement::SpanishSubjectVerbAgreement;
 pub use te_tilde::SpanishTeTilde;
 pub use tu_accent::SpanishTuAccent;

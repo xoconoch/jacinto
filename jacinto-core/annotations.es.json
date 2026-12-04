@@ -30,6 +30,155 @@
 			"metadata": {
 				"adjective": {}
 			}
+		},
+		"V": {
+			"metadata": {
+				"verb": {}
+			}
+		},
+		"n": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"non_finite": "Infinitive"
+					}
+				}
+			}
+		},
+		"g": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"non_finite": "Gerund"
+					}
+				}
+			}
+		},
+		"d": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"non_finite": "PastParticiple"
+					}
+				}
+			}
+		},
+		"i": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"mood": "Indicative"
+					}
+				}
+			}
+		},
+		"u": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"mood": "Subjunctive"
+					}
+				}
+			}
+		},
+		"m": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"mood": "Imperative"
+					}
+				}
+			}
+		},
+		"c": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"mood": "Conditional"
+					}
+				}
+			}
+		},
+		"e": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"tense": "Present"
+					}
+				}
+			}
+		},
+		"t": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"tense": "Preterite"
+					}
+				}
+			}
+		},
+		"f": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"tense": "Imperfect"
+					}
+				}
+			}
+		},
+		"w": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"tense": "Future"
+					}
+				}
+			}
+		},
+		"1": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"person": "First"
+					}
+				}
+			}
+		},
+		"2": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"person": "Second"
+					}
+				}
+			}
+		},
+		"3": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"person": "Third"
+					}
+				}
+			}
+		},
+		"s": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"number": "Singular"
+					}
+				}
+			}
+		},
+		"p": {
+			"metadata": {
+				"verb": {
+					"spanish": {
+						"number": "Plural"
+					}
+				}
+			}
 		}
 	}
 }

@@ -868,6 +868,9 @@ pub struct VerbData {
     pub is_auxiliary: Option<bool>,
     #[serde(rename = "verb_form", default)]
     pub verb_forms: Option<VerbFormFlags>,
+    /// Spanish-specific verb morphology.
+    #[serde(default)]
+    pub spanish: Option<SpanishVerbData>,
 }
 
 impl VerbData {
@@ -882,10 +885,67 @@ impl VerbData {
             (None, None) => None,
         };
 
+        let spanish = match (self.spanish, other.spanish) {
+            (Some(a), Some(b)) => Some(a.or(&b)),
+            (Some(a), None) => Some(a),
+            (None, Some(b)) => Some(b),
+            (None, None) => None,
+        };
+
         Self {
             is_linking: self.is_linking.or(other.is_linking),
             is_auxiliary: self.is_auxiliary.or(other.is_auxiliary),
             verb_forms,
+            spanish,
+        }
+    }
+}
+
+/// Spanish non-finite verb forms.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, PartialOrd, Eq, Hash)]
+pub enum NonFiniteVerbForm {
+    Infinitive,
+    Gerund,
+    PastParticiple,
+}
+
+/// Spanish verb moods.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, PartialOrd, Eq, Hash)]
+pub enum Mood {
+    Indicative,
+    Subjunctive,
+    Imperative,
+    Conditional,
+}
+
+/// Spanish verb tenses used by the morphology data.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, PartialOrd, Eq, Hash)]
+pub enum Tense {
+    Present,
+    Preterite,
+    Imperfect,
+    Future,
+}
+
+/// Spanish verb agreement and tense/mood metadata.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, PartialOrd, Eq, Hash, Default)]
+pub struct SpanishVerbData {
+    pub non_finite: Option<NonFiniteVerbForm>,
+    pub mood: Option<Mood>,
+    pub tense: Option<Tense>,
+    pub person: Option<Person>,
+    pub number: Option<GrammaticalNumber>,
+}
+
+impl SpanishVerbData {
+    /// Produce a copy of `self` with the known properties of `other` set.
+    pub fn or(&self, other: &Self) -> Self {
+        Self {
+            non_finite: self.non_finite.or(other.non_finite),
+            mood: self.mood.or(other.mood),
+            tense: self.tense.or(other.tense),
+            person: self.person.or(other.person),
+            number: self.number.or(other.number),
         }
     }
 }
