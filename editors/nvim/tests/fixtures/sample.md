@@ -23,3 +23,4 @@ Estudio Inglés.
 La blanco casa es grande.
 Haber si vienes.
 Se que es tarde.
+Aun no ha llegado.

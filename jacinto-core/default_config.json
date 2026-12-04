@@ -307,6 +307,13 @@
 								"state": true,
 								"label": "Sé que"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAunNo",
+								"state": true,
+								"label": "Aún no"
+							}
 						}
 					]
 				}

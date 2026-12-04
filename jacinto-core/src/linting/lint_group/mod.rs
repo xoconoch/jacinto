@@ -21,12 +21,12 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishAdjectiveAgreement, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
-    SpanishElAgua, SpanishFeminineExceptions, SpanishHabemos, SpanishHaberSi,
-    SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents, SpanishLanguageCase,
-    SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks,
-    SpanishPorqueQuestion, SpanishPronounOrder, SpanishQueismo, SpanishSeQue, SpanishSiMismo,
-    SpanishSinoSiNo, SpanishTeTilde, SpanishTuAccent,
+    SpanishAdjectiveAgreement, SpanishAunNo, SpanishContractions, SpanishDequeismo,
+    SpanishDeterminerAgreement, SpanishElAgua, SpanishFeminineExceptions, SpanishHabemos,
+    SpanishHaberSi, SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents,
+    SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase,
+    SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPronounOrder, SpanishQueismo, SpanishSeQue,
+    SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -276,6 +276,7 @@ impl LintGroup {
 
         if dialect.language() == Language::Spanish {
             out.add("SpanishAdjectiveAgreement", SpanishAdjectiveAgreement);
+            out.add_chunk_expr_linter("SpanishAunNo", SpanishAunNo::default());
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
             out.add_chunk_expr_linter(
@@ -338,6 +339,7 @@ impl LintGroup {
         if dialect.language() == Language::Spanish {
             for name in [
                 "SpanishAdjectiveAgreement",
+                "SpanishAunNo",
                 "SpanishContractions",
                 "SpanishDequeismo",
                 "SpanishDeterminerAgreement",
