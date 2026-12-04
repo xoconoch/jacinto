@@ -26,3 +26,4 @@ Se que es tarde.
 Aun no ha llegado.
 Lo me dio.
 Depende en ti.
+A llegado tarde.

@@ -23,7 +23,7 @@ use super::spaces::Spaces;
 use super::spanish::{
     SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishContractions,
     SpanishDequeismo, SpanishDeterminerAgreement, SpanishElAgua, SpanishFeminineExceptions,
-    SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHubieron,
+    SpanishHaParticiple, SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHubieron,
     SpanishInterrogativeAccents, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
     SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime,
     SpanishPronounOrder, SpanishQueismo, SpanishSeQue, SpanishSiMismo, SpanishSinoSiNo,
@@ -290,6 +290,7 @@ impl LintGroup {
                 "SpanishFeminineExceptions",
                 SpanishFeminineExceptions::default(),
             );
+            out.add_chunk_expr_linter("SpanishHaParticiple", SpanishHaParticiple::default());
             out.add_chunk_expr_linter("SpanishHaberSi", SpanishHaberSi::default());
             out.add_chunk_expr_linter("SpanishHabemos", SpanishHabemos::default());
             out.add_chunk_expr_linter(
@@ -352,6 +353,7 @@ impl LintGroup {
                 "SpanishDeterminerAgreement",
                 "SpanishElAgua",
                 "SpanishFeminineExceptions",
+                "SpanishHaParticiple",
                 "SpanishHaberSi",
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
