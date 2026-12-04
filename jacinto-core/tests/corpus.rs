@@ -1,42 +1,68 @@
+use std::fs;
+use std::path::{Path, PathBuf};
+
 use jacinto_core::linting::{LintGroup, Linter};
 use jacinto_core::parsers::Markdown;
 use jacinto_core::spell::FstDictionary;
-use jacinto_core::{Dialect, Document};
+use jacinto_core::{Dialect, Document, TokenStringExt};
 
-/// Clean Spanish prose should not produce any lints.
-///
-/// This is the false-positive gate for the rule set. Add new clean samples
-/// here when adding rules, and keep the budget at zero unless there is a
-/// documented, deliberate exception.
-const MAX_LINTS: usize = 0;
+/// Zero-lint gate for hand-vetted clean Spanish prose.
+const MAX_GOLD_LINTS: usize = 0;
+
+fn markdown_files(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+
+    let Ok(entries) = fs::read_dir(dir) else {
+        return files;
+    };
+
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            files.extend(markdown_files(&path));
+        } else if path.extension().and_then(|ext| ext.to_str()) == Some("md") {
+            files.push(path);
+        }
+    }
+
+    files.sort();
+    files
+}
 
 #[test]
-fn clean_spanish_corpus_has_no_lints() {
+fn gold_corpus_has_no_lints() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/corpus/gold");
+    let files = markdown_files(&root);
+    assert!(!files.is_empty(), "no corpus files found under {root:?}");
+
     let dictionary = FstDictionary::curated();
     let mut linter = LintGroup::new_curated(dictionary.clone(), Dialect::Spain);
     let mut total = 0;
+    let mut words = 0;
 
-    for (name, source) in [
-        ("manana", include_str!("corpus/manana.md")),
-        ("viaje", include_str!("corpus/viaje.md")),
-        ("tecnologia", include_str!("corpus/tecnologia.md")),
-        ("receta", include_str!("corpus/receta.md")),
-    ] {
-        let document = Document::new(source, &Markdown::default(), &dictionary);
-        let lints = linter.lint(&document);
+    for path in &files {
+        let source = fs::read_to_string(path).unwrap_or_else(|e| panic!("{path:?}: {e}"));
+        let document = Document::new(&source, &Markdown::default(), &dictionary);
+        words += document.iter_words().count();
 
-        if !lints.is_empty() {
-            eprintln!("{name}: {} lint(s)", lints.len());
-            for lint in &lints {
-                eprintln!("  {lint:?}");
+        let lints = linter.organized_lints(&document);
+        let count: usize = lints.values().map(Vec::len).sum();
+        if count > 0 {
+            eprintln!(
+                "{}: {count} lint(s)",
+                path.file_name().unwrap().to_string_lossy()
+            );
+            for (rule, rule_lints) in &lints {
+                for lint in rule_lints {
+                    eprintln!("  {rule}: {lint:?}");
+                }
             }
         }
-
-        total += lints.len();
+        total += count;
     }
 
     assert!(
-        total <= MAX_LINTS,
-        "clean corpus produced {total} lint(s), budget is {MAX_LINTS}"
+        total <= MAX_GOLD_LINTS,
+        "gold corpus produced {total} lint(s) across {words} words; budget is {MAX_GOLD_LINTS}"
     );
 }
