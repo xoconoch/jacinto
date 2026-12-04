@@ -73,10 +73,17 @@ function M.setup(opts)
 	M._create_commands()
 end
 
-function M._create_commands()
-	vim.api.nvim_create_user_command("JacintoFix", function()
+local function code_action()
+	local ok, fzf = pcall(require, "fzf-lua")
+	if ok and fzf.lsp_code_actions then
+		fzf.lsp_code_actions()
+	else
 		vim.lsp.buf.code_action({ context = { only = { "quickfix" } } })
-	end, { desc = "Apply a Jacinto suggestion" })
+	end
+end
+
+function M._create_commands()
+	vim.api.nvim_create_user_command("JacintoFix", code_action, { desc = "Apply a Jacinto suggestion" })
 
 	vim.api.nvim_create_user_command("JacintoNext", function()
 		goto_diagnostic(1)
