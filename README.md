@@ -8,8 +8,11 @@ It runs entirely offline. Nothing you write leaves your machine.
 
 ## Status
 
-Early development. The Spanish dictionary, tokenizer, LSP, Neovim plugin, and the
-first 15 Spanish grammar rules work. The English rule set has been removed.
+Early development. The Spanish dictionary, tokenizer, morphology/POS layer, LSP,
+Neovim plugin, and 45 Spanish rules work. The engine includes a syllabifier and
+stress engine, a generated lexical accent table, and the core `dé/de`, `sí/si`,
+`más/mas`, and `por qué`/`porque`/`porqué`/`por que` rules. The English rule set
+has been removed.
 
 ## Requirements
 
@@ -50,7 +53,7 @@ just check        # cargo check --workspace
 just format       # cargo fmt --all
 just test-nvim    # headless Neovim smoke test
 just build        # release binaries
-just dictionary-es # regenerate the Spanish dictionary
+just dictionary-es # regenerate the dictionary and derived accent lexicon
 ```
 
 The Nix shell provides Rust and the rest of the toolchain:

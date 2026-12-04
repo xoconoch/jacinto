@@ -4,6 +4,14 @@ Scope: orthographic syllabification and accentuation for Jacinto's Spanish-only
 engine. Target RAE 2010 practice, not phonetic transcription. Pure Rust, no NLP
 dependency.
 
+> **Implementation status (2026-12):** implemented in
+> `jacinto-core/src/syllables.rs`. All 570 vectors in
+> `jacinto-core/tests/syllables/vectors.json` pass, and the exhaustive
+> hiatus/diphthong/triphthong tests in that module are green. The accentuation
+> rules built on it are `SpanishStressAccent`, `SpanishCommonAccents`,
+> `SpanishDeTilde`, `SpanishSiTilde`, `SpanishMasTilde`, and
+> `SpanishPorQueFamily`.
+
 ## 1. Normalization and units
 
 Operate on a word token (`TokenKind::Word`) as `&[char]`. Lowercase for lookup

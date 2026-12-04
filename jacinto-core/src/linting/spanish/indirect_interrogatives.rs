@@ -71,7 +71,7 @@ impl Default for SpanishIndirectInterrogatives {
 
         for trigger in TRIGGERS {
             map.insert(
-                SequenceExpr::word_seq(*trigger)
+                SequenceExpr::word_seq(trigger)
                     .t_ws()
                     .then_word_set(INTERROGATIVES),
                 (),

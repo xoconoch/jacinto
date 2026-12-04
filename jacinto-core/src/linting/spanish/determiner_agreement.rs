@@ -98,9 +98,7 @@ impl ExprLinter for SpanishDeterminerAgreement {
         let noun = matched_tokens.last()?;
 
         let metadata = noun.kind.as_word()?.as_ref()?;
-        if metadata.noun.is_none() {
-            return None;
-        }
+        metadata.noun?;
         let noun_text = noun.get_ch(source);
         if EL_SINGULAR_EXCEPTIONS
             .iter()

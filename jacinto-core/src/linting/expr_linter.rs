@@ -284,12 +284,12 @@ mod tests_context {
                     ("dunno".to_owned(), vec![Suggestion::ReplaceWith(vec!['?'])])
                 };
 
-                return Some(Lint {
+                Some(Lint {
                     span: toks.span()?,
                     message,
                     suggestions,
                     ..Default::default()
-                });
+                })
             } else {
                 None
             }

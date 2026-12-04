@@ -19,17 +19,12 @@ fn target_suffix(gender: Gender, number: GrammaticalNumber) -> &'static str {
 
 fn with_suffix(word: &[char], suffix: &str) -> Option<Vec<char>> {
     let text: String = word.iter().collect();
-    let (stem, current) = if let Some(stem) = text.strip_suffix("os") {
-        (stem, "os")
-    } else if let Some(stem) = text.strip_suffix("as") {
-        (stem, "as")
-    } else if let Some(stem) = text.strip_suffix('o') {
-        (stem, "o")
-    } else if let Some(stem) = text.strip_suffix('a') {
-        (stem, "a")
-    } else {
-        return None;
-    };
+    let (stem, current) = text
+        .strip_suffix("os")
+        .map(|stem| (stem, "os"))
+        .or_else(|| text.strip_suffix("as").map(|stem| (stem, "as")))
+        .or_else(|| text.strip_suffix('o').map(|stem| (stem, "o")))
+        .or_else(|| text.strip_suffix('a').map(|stem| (stem, "a")))?;
 
     if current == suffix {
         return None;
@@ -63,9 +58,7 @@ impl ExprLinter for SpanishQuantifierAgreement {
         let noun = matched_tokens.last()?;
 
         let metadata = noun.kind.as_word()?.as_ref()?;
-        if metadata.noun.is_none() {
-            return None;
-        }
+        metadata.noun?;
         let (Some(gender), Some(number)) = (metadata.gender, metadata.grammatical_number) else {
             return None;
         };

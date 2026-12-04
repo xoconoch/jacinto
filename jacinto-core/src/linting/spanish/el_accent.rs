@@ -31,6 +31,13 @@ impl ExprLinter for SpanishElAccent {
         let lower = lower.as_ref();
         let metadata = next.kind.as_word()?.as_ref()?;
 
+        // The following word may itself be an unaccented spelling
+        // (`medico`, `tambien`). In that case the accent linter owns the
+        // correction and `el` must stay an article.
+        if super::common_accents::has_accent_suggestion(next.get_ch(source)) {
+            return None;
+        }
+
         let replacement = if lower.eq_str("él") {
             if metadata.noun.is_some() {
                 let third_person_verb = metadata

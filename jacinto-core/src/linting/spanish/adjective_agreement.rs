@@ -16,17 +16,12 @@ fn target_suffix(gender: Gender, number: GrammaticalNumber) -> &'static str {
 fn with_suffix(adjective: &[char], suffix: &str) -> Option<Vec<char>> {
     let text: String = adjective.iter().collect();
 
-    let (stem, current_suffix) = if let Some(stem) = text.strip_suffix("os") {
-        (stem, "os")
-    } else if let Some(stem) = text.strip_suffix("as") {
-        (stem, "as")
-    } else if let Some(stem) = text.strip_suffix('o') {
-        (stem, "o")
-    } else if let Some(stem) = text.strip_suffix('a') {
-        (stem, "a")
-    } else {
-        return None;
-    };
+    let (stem, current_suffix) = text
+        .strip_suffix("os")
+        .map(|stem| (stem, "os"))
+        .or_else(|| text.strip_suffix("as").map(|stem| (stem, "as")))
+        .or_else(|| text.strip_suffix('o').map(|stem| (stem, "o")))
+        .or_else(|| text.strip_suffix('a').map(|stem| (stem, "a")))?;
 
     if current_suffix == suffix {
         return None;
@@ -58,10 +53,7 @@ fn check_pair(noun: &Token, adjective: &Token, source: &[char]) -> Option<Lint> 
     }
 
     let adjective_text = adjective.get_ch(source);
-    let Some(replacement) = with_suffix(adjective_text, target_suffix(noun_gender, noun_number))
-    else {
-        return None;
-    };
+    let replacement = with_suffix(adjective_text, target_suffix(noun_gender, noun_number))?;
 
     Some(Lint {
         span: adjective.span,

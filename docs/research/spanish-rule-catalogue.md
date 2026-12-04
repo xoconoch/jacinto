@@ -213,6 +213,12 @@ and test names, not necessarily the final `default_config.json` keys.
 
 #### Accentuation
 
+> **Status (2026-12):** P0-ACC-01 through P0-ACC-19 and P1-ACC-01 through
+> P1-ACC-06 are implemented. The general engine lives in
+> `jacinto-core/src/syllables.rs`; lexical accents come from the generated
+> `jacinto-core/data/spanish_accent_lexicon.tsv`. `guion`/`guión` is treated as
+> an accepted variant rather than an error.
+
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
 | `P0-ACC-01` | ACC | él vs el (pronombre vs artículo) | Él libro es nuevo. → El libro es nuevo. | Alta. Un acento de más o de menos en un monosílabo es muy visible. | Bajo: exige un sustantivo tras el artículo o un verbo tras el pronombre. | — | Expr | New |

@@ -36,7 +36,7 @@ impl Default for SpanishRedundancy {
         let mut map = ExprMap::default();
 
         for (phrase, replacement) in REDUNDANCIES {
-            map.insert(SequenceExpr::word_seq(*phrase), *replacement);
+            map.insert(SequenceExpr::word_seq(phrase), *replacement);
         }
 
         Self { expr: map }

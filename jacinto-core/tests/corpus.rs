@@ -61,8 +61,8 @@ fn gold_corpus_has_no_lints() {
         total += count;
     }
 
-    assert!(
-        total <= MAX_GOLD_LINTS,
+    assert_eq!(
+        total, MAX_GOLD_LINTS,
         "gold corpus produced {total} lint(s) across {words} words; budget is {MAX_GOLD_LINTS}"
     );
 }

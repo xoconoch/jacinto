@@ -64,9 +64,9 @@
 						},
 						{
 							"Bool": {
-								"name": "SpanishPorqueQuestion",
+								"name": "SpanishPorQueFamily",
 								"state": true,
-								"label": "¿Por qué? en preguntas"
+								"label": "Por qué / porque / porqué / por que"
 							}
 						},
 						{
@@ -180,7 +180,35 @@
 							"Bool": {
 								"name": "SpanishCommonAccents",
 								"state": true,
-								"label": "Tildes frecuentes"
+								"label": "Tildes léxicas"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishStressAccent",
+								"state": true,
+								"label": "Tildes innecesarias"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishDeTilde",
+								"state": true,
+								"label": "Dé / de"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishSiTilde",
+								"state": true,
+								"label": "Sí / si"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishMasTilde",
+								"state": true,
+								"label": "Más / mas"
 							}
 						}
 					]

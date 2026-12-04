@@ -22,16 +22,16 @@ use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
     SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishClosingMarks,
-    SpanishCommonAccents, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
-    SpanishEchoHecho, SpanishElAccent, SpanishElAgua, SpanishFeminineExceptions,
-    SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos, SpanishHaberSi,
-    SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHubieron,
+    SpanishCommonAccents, SpanishContractions, SpanishDeTilde, SpanishDequeismo,
+    SpanishDeterminerAgreement, SpanishEchoHecho, SpanishElAccent, SpanishElAgua,
+    SpanishFeminineExceptions, SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos,
+    SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHubieron,
     SpanishIndirectInterrogatives, SpanishInterrogativeAccents, SpanishIrregularForms,
-    SpanishLaGente, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
-    SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime,
-    SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy,
-    SpanishSeQue, SpanishSiMismo, SpanishSinoSiNo, SpanishSubjectVerbAgreement, SpanishTeTilde,
-    SpanishTuAccent,
+    SpanishLaGente, SpanishLanguageCase, SpanishMasTilde, SpanishMasculineExceptions,
+    SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorQueFamily,
+    SpanishPrepositionRegime, SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo,
+    SpanishRedundancy, SpanishSeQue, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo,
+    SpanishStressAccent, SpanishSubjectVerbAgreement, SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -264,14 +264,14 @@ impl LintGroup {
         let mut out = Self::empty();
 
         out.add("Dashes", Dashes::default());
-        out.add("EllipsisLength", EllipsisLength::default());
-        out.add("LongSentences", LongSentences::default());
-        out.add("NoFrenchSpaces", NoFrenchSpaces::default());
+        out.add("EllipsisLength", EllipsisLength);
+        out.add("LongSentences", LongSentences);
+        out.add("NoFrenchSpaces", NoFrenchSpaces);
         out.add("QuoteSpacing", QuoteSpacing::default());
         out.add("RepeatedWords", RepeatedWords::default());
-        out.add("Spaces", Spaces::default());
-        out.add("UnclosedQuotes", UnclosedQuotes::default());
-        out.add("WordPressDotcom", WordPressDotcom::default());
+        out.add("Spaces", Spaces);
+        out.add("UnclosedQuotes", UnclosedQuotes);
+        out.add("WordPressDotcom", WordPressDotcom);
         out.add(
             "SentenceCapitalization",
             SentenceCapitalization::new(dictionary.clone()),
@@ -285,7 +285,9 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishCliticOrder", SpanishCliticOrder::default());
             out.add("SpanishClosingMarks", SpanishClosingMarks);
             out.add("SpanishCommonAccents", SpanishCommonAccents);
+            out.add("SpanishStressAccent", SpanishStressAccent);
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
+            out.add("SpanishDeTilde", SpanishDeTilde);
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
             out.add_chunk_expr_linter(
                 "SpanishDeterminerAgreement",
@@ -324,10 +326,11 @@ impl LintGroup {
             );
             out.add_chunk_expr_linter("SpanishMiAccent", SpanishMiAccent::default());
             out.add("SpanishLaGente", SpanishLaGente::default());
+            out.add("SpanishMasTilde", SpanishMasTilde);
             out.add("SpanishLanguageCase", SpanishLanguageCase);
             out.add("SpanishMonthDayCase", SpanishMonthDayCase);
             out.add("SpanishOpeningMarks", SpanishOpeningMarks);
-            out.add_chunk_expr_linter("SpanishPorqueQuestion", SpanishPorqueQuestion::default());
+            out.add("SpanishPorQueFamily", SpanishPorQueFamily);
             out.add_chunk_expr_linter(
                 "SpanishPrepositionRegime",
                 SpanishPrepositionRegime::default(),
@@ -340,6 +343,7 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
             out.add_chunk_expr_linter("SpanishRedundancy", SpanishRedundancy::default());
             out.add("SpanishSeQue", SpanishSeQue);
+            out.add("SpanishSiTilde", SpanishSiTilde);
             out.add_chunk_expr_linter("SpanishSiMismo", SpanishSiMismo::default());
             out.add("SpanishSubjectVerbAgreement", SpanishSubjectVerbAgreement);
             out.add_chunk_expr_linter("SpanishSinoSiNo", SpanishSinoSiNo::default());
@@ -373,7 +377,9 @@ impl LintGroup {
                 "SpanishCliticOrder",
                 "SpanishClosingMarks",
                 "SpanishCommonAccents",
+                "SpanishStressAccent",
                 "SpanishContractions",
+                "SpanishDeTilde",
                 "SpanishDequeismo",
                 "SpanishDeterminerAgreement",
                 "SpanishEchoHecho",
@@ -388,18 +394,20 @@ impl LintGroup {
                 "SpanishHabianImpersonal",
                 "SpanishHubieron",
                 "SpanishInterrogativeAccents",
+                "SpanishMasTilde",
                 "SpanishMasculineExceptions",
                 "SpanishLanguageCase",
                 "SpanishMiAccent",
                 "SpanishMonthDayCase",
                 "SpanishOpeningMarks",
-                "SpanishPorqueQuestion",
+                "SpanishPorQueFamily",
                 "SpanishPrepositionRegime",
                 "SpanishPronounOrder",
                 "SpanishQuantifierAgreement",
                 "SpanishQueismo",
                 "SpanishRedundancy",
                 "SpanishSeQue",
+                "SpanishSiTilde",
                 "SpanishSiMismo",
                 "SpanishSinoSiNo",
                 "SpanishSubjectVerbAgreement",
@@ -578,6 +586,22 @@ mod spanish_tests {
     #[test]
     fn lints_article_gender_exception() {
         assert_lint_count("La libro es bueno.", group(), 1);
+    }
+
+    #[test]
+    fn spanish_accent_rules_are_enabled() {
+        let group = group();
+        for name in [
+            "SpanishCommonAccents",
+            "SpanishStressAccent",
+            "SpanishDeTilde",
+            "SpanishSiTilde",
+            "SpanishMasTilde",
+            "SpanishPorQueFamily",
+        ] {
+            assert!(group.contains_key(name), "{name} is not registered");
+            assert!(group.config.is_rule_enabled(name), "{name} is disabled");
+        }
     }
 
     #[test]
