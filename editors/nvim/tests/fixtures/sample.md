@@ -32,3 +32,5 @@ Hay está el libro.
 ¿Qué es esto.
 Vamos a subir arriba.
 Yo hablan.
+Yo sabo.
+Yo tambien voy.

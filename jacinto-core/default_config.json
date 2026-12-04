@@ -168,6 +168,13 @@
 								"state": true,
 								"label": "Corrector ortográfico"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishCommonAccents",
+								"state": true,
+								"label": "Tildes frecuentes"
+							}
 						}
 					]
 				}
@@ -282,6 +289,13 @@
 								"name": "SpanishSubjectVerbAgreement",
 								"state": true,
 								"label": "Concordancia sujeto-verbo"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishIrregularForms",
+								"state": true,
+								"label": "Formas verbales irregulares"
 							}
 						}
 					]
