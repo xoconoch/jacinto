@@ -3986,6 +3986,20 @@
 								"state": true,
 								"label": "Habemos → hemos"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishMasculineExceptions",
+								"state": true,
+								"label": "Masculinos en -a"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishFeminineExceptions",
+								"state": true,
+								"label": "Femeninos en -o"
+							}
 						}
 					]
 				}

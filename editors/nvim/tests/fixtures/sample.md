@@ -11,3 +11,5 @@ Habían muchas personas.
 Sino quieres, no vayas.
 Me se olvidó.
 Habemos terminado.
+La problema es grave.
+El mano está sucio.

@@ -1,9 +1,11 @@
 mod contractions;
 mod dequeismo;
+mod feminine_exceptions;
 mod habemos;
 mod habian_impersonal;
 mod hubieron;
 mod interrogative_accents;
+mod masculine_exceptions;
 mod mi_accent;
 mod porque_question;
 mod pronoun_order;
@@ -14,10 +16,12 @@ mod tu_accent;
 
 pub use contractions::SpanishContractions;
 pub use dequeismo::SpanishDequeismo;
+pub use feminine_exceptions::SpanishFeminineExceptions;
 pub use habemos::SpanishHabemos;
 pub use habian_impersonal::SpanishHabianImpersonal;
 pub use hubieron::SpanishHubieron;
 pub use interrogative_accents::SpanishInterrogativeAccents;
+pub use masculine_exceptions::SpanishMasculineExceptions;
 pub use mi_accent::SpanishMiAccent;
 pub use porque_question::SpanishPorqueQuestion;
 pub use pronoun_order::SpanishPronounOrder;

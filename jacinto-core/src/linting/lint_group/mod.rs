@@ -238,9 +238,10 @@ use super::soon_to_be::SoonToBe;
 use super::sought_after::SoughtAfter;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishContractions, SpanishDequeismo, SpanishHabemos, SpanishHabianImpersonal,
-    SpanishHubieron, SpanishInterrogativeAccents, SpanishMiAccent, SpanishPorqueQuestion,
-    SpanishPronounOrder, SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTuAccent,
+    SpanishContractions, SpanishDequeismo, SpanishFeminineExceptions, SpanishHabemos,
+    SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents,
+    SpanishMasculineExceptions, SpanishMiAccent, SpanishPorqueQuestion, SpanishPronounOrder,
+    SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::spelled_numbers::SpelledNumbers;
@@ -1204,7 +1205,15 @@ impl LintGroup {
         if !is_english {
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
+            out.add_chunk_expr_linter(
+                "SpanishFeminineExceptions",
+                SpanishFeminineExceptions::default(),
+            );
             out.add_chunk_expr_linter("SpanishHabemos", SpanishHabemos::default());
+            out.add_chunk_expr_linter(
+                "SpanishMasculineExceptions",
+                SpanishMasculineExceptions::default(),
+            );
             out.add_chunk_expr_linter(
                 "SpanishHabianImpersonal",
                 SpanishHabianImpersonal::default(),
@@ -1246,10 +1255,12 @@ impl LintGroup {
             for name in [
                 "SpanishContractions",
                 "SpanishDequeismo",
+                "SpanishFeminineExceptions",
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
                 "SpanishHubieron",
                 "SpanishInterrogativeAccents",
+                "SpanishMasculineExceptions",
                 "SpanishMiAccent",
                 "SpanishPorqueQuestion",
                 "SpanishPronounOrder",
