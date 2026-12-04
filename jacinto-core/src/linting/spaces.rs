@@ -26,9 +26,7 @@ impl Linter for Spaces {
                         span: space.span,
                         lint_kind: LintKind::Formatting,
                         suggestions: vec![Suggestion::ReplaceWith(vec![' '])],
-                        message: format!(
-                            "There are {count} spaces where there should be only one."
-                        ),
+                        message: format!("Hay {count} espacios donde debería haber solo uno."),
                         priority: 15,
                     })
                 }
@@ -57,7 +55,7 @@ impl Linter for Spaces {
                     span: space.span,
                     lint_kind: LintKind::Formatting,
                     suggestions: vec![Suggestion::Remove],
-                    message: "Unnecessary space at the end of the sentence.".to_owned(),
+                    message: "Espacio innecesario al final de la oración.".to_owned(),
                     priority: 63,
                 })
             }
@@ -67,7 +65,7 @@ impl Linter for Spaces {
     }
 
     fn description(&self) -> &'static str {
-        "Words should be separated by at most one space."
+        "Las palabras deben separarse con un solo espacio como máximo."
     }
 }
 

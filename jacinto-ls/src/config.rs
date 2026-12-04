@@ -3,7 +3,11 @@ use std::path::{Path, PathBuf};
 use anyhow::{Result, bail};
 use dirs::{config_dir, data_local_dir};
 use globset::{Glob, GlobSet};
-use jacinto_core::{Dialect, linting::FlatConfig, parsers::MarkdownOptions};
+use jacinto_core::{
+    Dialect,
+    linting::{DEFAULT_MAX_SENTENCE_WORDS, FlatConfig},
+    parsers::MarkdownOptions,
+};
 use resolve_path::PathResolveExt;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -69,6 +73,8 @@ pub struct Config {
     pub workspace_dict_path: PathBuf,
     pub ignored_lints_path: PathBuf,
     pub lint_config: FlatConfig,
+    /// Word count above which the `LongSentences` rule warns.
+    pub max_sentence_words: usize,
     pub diagnostic_severity: DiagnosticSeverity,
     pub code_action_config: CodeActionConfig,
     pub markdown_options: MarkdownOptions,
@@ -147,6 +153,13 @@ impl Config {
             base.lint_config = serde_json::from_value(v.clone())?;
         }
 
+        if let Some(v) = value.get("maxSentenceWords") {
+            let Some(max_words) = v.as_u64().filter(|&n| n > 0) else {
+                bail!("maxSentenceWords must be a positive integer.");
+            };
+            base.max_sentence_words = max_words as usize;
+        }
+
         if let Some(v) = value.get("diagnosticSeverity") {
             base.diagnostic_severity = serde_json::from_value(v.clone())?;
         }
@@ -198,6 +211,7 @@ impl Default for Config {
             workspace_dict_path: ".jacinto-dictionary.txt".into(),
             ignored_lints_path: data_local_dir().unwrap().join("jacinto/ignored_lints/"),
             lint_config: FlatConfig::default(),
+            max_sentence_words: DEFAULT_MAX_SENTENCE_WORDS,
             diagnostic_severity: DiagnosticSeverity::Hint,
             code_action_config: CodeActionConfig::default(),
             markdown_options: MarkdownOptions::default(),

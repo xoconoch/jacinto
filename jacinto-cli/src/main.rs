@@ -13,7 +13,7 @@ use ariadne::{Color, Label, Report, ReportKind, Source};
 use clap::{CommandFactory, Parser, ValueHint};
 use clap_complete::{Shell, generate};
 use dirs::{config_dir, data_local_dir};
-use jacinto_core::linting::LintGroup;
+use jacinto_core::linting::{DEFAULT_MAX_SENTENCE_WORDS, LintGroup};
 use jacinto_core::parsers::MarkdownOptions;
 use jacinto_core::weir::WeirLinter;
 use jacinto_core::{
@@ -75,6 +75,9 @@ enum Args {
         /// Specify the dialect. Common synonyms, abbreviations, and codes are supported.
         #[arg(short, long, default_value = "es")]
         dialect: String,
+        /// Word count above which the LongSentences rule warns.
+        #[arg(long, default_value_t = DEFAULT_MAX_SENTENCE_WORDS)]
+        max_sentence_words: usize,
         /// Path to the user dictionary.
         #[arg(short, long, default_value = config_dir().unwrap().join("jacinto/dictionary.txt").into_os_string(), value_hint = ValueHint::FilePath)]
         user_dict_path: PathBuf,
@@ -243,6 +246,7 @@ fn main() -> anyhow::Result<()> {
             only,
             keep_overlapping_lints,
             dialect: dialect_str,
+            max_sentence_words,
             user_dict_path,
             file_dict_path,
             weirpacks,
@@ -262,6 +266,7 @@ fn main() -> anyhow::Result<()> {
                     only,
                     keep_overlapping_lints,
                     dialect,
+                    max_sentence_words,
                     weirpack_inputs: weirpacks,
                     color,
                     format,

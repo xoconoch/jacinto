@@ -224,12 +224,20 @@ impl Backend {
         refresh_dictionaries: bool,
     ) -> Result<()> {
         // Copy necessary configuration to avoid holding lock.
-        let (lint_config, markdown_options, dialect, max_file_length, exclude_patterns) = {
+        let (
+            lint_config,
+            markdown_options,
+            dialect,
+            max_sentence_words,
+            max_file_length,
+            exclude_patterns,
+        ) = {
             let config = self.config.read().await;
             (
                 config.lint_config.clone(),
                 config.markdown_options,
                 config.dialect,
+                config.max_sentence_words,
                 config.max_file_length,
                 config.exclude_patterns.clone(),
             )
@@ -282,7 +290,8 @@ impl Backend {
             DocumentState {
                 ignored_lints: ignored_lints.clone(),
                 linter: LintGroup::new_curated(dict.clone(), dialect)
-                    .with_lint_config(lint_config.clone()),
+                    .with_lint_config(lint_config.clone())
+                    .with_max_sentence_words(max_sentence_words),
                 language_id: language_id.map(|v| v.to_string()),
                 dict: dict.clone(),
                 uri: uri.clone(),
@@ -294,8 +303,9 @@ impl Backend {
             doc_state.dict = dict.clone();
             doc_state.ignored_lints = ignored_lints;
             info!("Constructing new linter because of modified dictionary.");
-            doc_state.linter =
-                LintGroup::new_curated(dict.clone(), dialect).with_lint_config(lint_config.clone());
+            doc_state.linter = LintGroup::new_curated(dict.clone(), dialect)
+                .with_lint_config(lint_config.clone())
+                .with_max_sentence_words(max_sentence_words);
         }
 
         if let Some(language_id) = &doc_state.language_id {
@@ -445,7 +455,7 @@ impl LanguageServer for Backend {
 
     async fn initialized(&self, _: InitializedParams) {
         self.client
-            .log_message(MessageType::INFO, "Server initialized!")
+            .log_message(MessageType::INFO, "¡Servidor iniciado!")
             .await;
 
         self.pull_config().await;
@@ -635,7 +645,7 @@ impl LanguageServer for Backend {
             }
             "JacintoOpen" => match open::that(&first) {
                 Ok(()) => {
-                    let message = format!(r#"Opened "{first}""#);
+                    let message = format!(r#"Se abrió "{first}""#);
 
                     self.client.log_message(MessageType::INFO, &message).await;
 
@@ -643,7 +653,7 @@ impl LanguageServer for Backend {
                 }
                 Err(err) => {
                     self.client
-                        .log_message(MessageType::ERROR, "Unable to open URL")
+                        .log_message(MessageType::ERROR, "No se pudo abrir la URL")
                         .await;
                     error!("Unable to open URL: {}", err);
                 }
@@ -699,7 +709,8 @@ impl LanguageServer for Backend {
             for doc in doc_lock.values_mut() {
                 info!("Constructing new LintGroup for updated configuration.");
                 doc.linter = LintGroup::new_curated(doc.dict.clone(), config_lock.dialect)
-                    .with_lint_config(config_lock.lint_config.clone());
+                    .with_lint_config(config_lock.lint_config.clone())
+                    .with_max_sentence_words(config_lock.max_sentence_words);
             }
 
             doc_lock.keys().cloned().collect()

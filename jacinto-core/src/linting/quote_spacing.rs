@@ -37,7 +37,7 @@ impl Linter for QuoteSpacing {
                 span,
                 lint_kind: LintKind::Formatting,
                 suggestions: vec![],
-                message: "A quote must be preceded or succeeded by a space.".to_owned(),
+                message: "Las comillas deben ir precedidas o seguidas de un espacio.".to_owned(),
                 priority: 31,
             })
         }
@@ -46,7 +46,7 @@ impl Linter for QuoteSpacing {
     }
 
     fn description(&self) -> &str {
-        "Checks that quotation marks are preceded or succeeded by whitespace."
+        "Comprueba que las comillas vayan precedidas o seguidas de un espacio."
     }
 }
 

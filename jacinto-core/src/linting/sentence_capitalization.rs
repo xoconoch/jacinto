@@ -82,8 +82,7 @@ impl<T: Dictionary> Linter for SentenceCapitalization<T> {
                             lint_kind: LintKind::Capitalization,
                             suggestions: vec![Suggestion::ReplaceWith(replacement_chars)],
                             priority: 31,
-                            message: "This sentence does not start with a capital letter"
-                                .to_owned(),
+                            message: "La oración no empieza con mayúscula.".to_owned(),
                         });
                     }
                 }
@@ -94,7 +93,7 @@ impl<T: Dictionary> Linter for SentenceCapitalization<T> {
     }
 
     fn description(&self) -> &'static str {
-        "The opening word of a sentence should almost always be capitalized."
+        "La primera palabra de una oración casi siempre debe escribirse con mayúscula."
     }
 }
 

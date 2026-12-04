@@ -43,14 +43,14 @@ impl ExprLinter for Dashes {
                 span,
                 lint_kind,
                 suggestions: vec![Suggestion::ReplaceWith(vec![EN_DASH])],
-                message: "Replace these two hyphens with an en dash (–).".to_owned(),
+                message: "Sustituye estos dos guiones por un guion medio (–).".to_owned(),
                 priority: 63,
             }),
             3 => Some(Lint {
                 span,
                 lint_kind,
                 suggestions: vec![Suggestion::ReplaceWith(vec![EM_DASH])],
-                message: "Replace these three hyphens with an em dash (—).".to_owned(),
+                message: "Sustituye estos tres guiones por una raya (—).".to_owned(),
                 priority: 63,
             }),
             4.. => None, // Ignore longer hyphen sequences.
@@ -59,7 +59,7 @@ impl ExprLinter for Dashes {
     }
 
     fn description(&self) -> &'static str {
-        "Writers often type `--` or `---` expecting their editor to convert them into proper dashes. Replace these sequences with the correct characters: use an en dash (–) for ranges or connections and an em dash (—) for a break in thought."
+        "A menudo se escribe `--` o `---` esperando que el editor lo convierta en una raya. Sustituye estas secuencias por los caracteres correctos: usa el guion medio (–) en rangos o conexiones y la raya (—) para un inciso."
     }
 }
 

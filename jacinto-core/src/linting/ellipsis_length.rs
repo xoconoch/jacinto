@@ -27,7 +27,7 @@ impl Linter for EllipsisLength {
                     span: tok.span,
                     lint_kind: LintKind::Formatting,
                     suggestions: vec![Suggestion::ReplaceWith(vec!['.', '.', '.'])],
-                    message: "Horizontal ellipsis must have 3 dots.".to_owned(),
+                    message: "Los puntos suspensivos deben tener tres puntos.".to_owned(),
                     priority: 31,
                 })
             }
@@ -37,7 +37,7 @@ impl Linter for EllipsisLength {
     }
 
     fn description(&self) -> &'static str {
-        "Make sure you have the correct number of dots in your ellipsis."
+        "Comprueba que los puntos suspensivos tengan la cantidad correcta de puntos."
     }
 }
 

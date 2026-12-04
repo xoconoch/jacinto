@@ -90,6 +90,7 @@ pub struct LintOptions {
     pub only: Option<Vec<String>>,
     pub keep_overlapping_lints: bool,
     pub dialect: Dialect,
+    pub max_sentence_words: usize,
     pub weirpack_inputs: Vec<SingleInput>,
     pub color: bool,
     pub format: OutputFormat,
@@ -405,6 +406,7 @@ fn lint_one_input(
         only,
         keep_overlapping_lints,
         dialect,
+        max_sentence_words,
         weirpack_inputs: _,
         color: _,
         format: _,
@@ -448,7 +450,8 @@ fn lint_one_input(
             }
             Ok((doc, source)) => {
                 // Create the Lint Group from which we will lint this input, using the combined dictionary and the specified dialect
-                let mut lint_group = LintGroup::new_curated(merged_dictionary.into(), *dialect);
+                let mut lint_group = LintGroup::new_curated(merged_dictionary.into(), *dialect)
+                    .with_max_sentence_words(*max_sentence_words);
 
                 for pack in weirpacks {
                     let pack_group = pack.to_lint_group()?;

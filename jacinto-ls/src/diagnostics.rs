@@ -73,7 +73,7 @@ pub fn lint_to_code_actions<'a>(
     );
 
     results.push(CodeActionOrCommand::Command(Command {
-        title: "Ignore Jacinto error.".to_owned(),
+        title: "Ignorar el aviso de Jacinto.".to_owned(),
         command: "JacintoIgnoreLint".to_owned(),
         arguments: Some(vec![
             serde_json::Value::String(uri.to_string()),
@@ -85,19 +85,19 @@ pub fn lint_to_code_actions<'a>(
         let orig = lint.get_str(source);
 
         results.push(CodeActionOrCommand::Command(Command::new(
-            format!("Add \"{orig}\" to the user dictionary."),
+            format!("Añadir «{orig}» al diccionario de usuario."),
             "JacintoAddToUserDict".to_string(),
             Some(vec![orig.clone().into(), uri.to_string().into()]),
         )));
 
         results.push(CodeActionOrCommand::Command(Command::new(
-            format!("Add \"{orig}\" to the workspace dictionary."),
+            format!("Añadir «{orig}» al diccionario del espacio de trabajo."),
             "JacintoAddToWSDict".to_string(),
             Some(vec![orig.clone().into(), uri.to_string().into()]),
         )));
 
         results.push(CodeActionOrCommand::Command(Command::new(
-            format!("Add \"{orig}\" to the file dictionary."),
+            format!("Añadir «{orig}» al diccionario del archivo."),
             "JacintoAddToFileDict".to_string(),
             Some(vec![orig.into(), uri.to_string().into()]),
         )));

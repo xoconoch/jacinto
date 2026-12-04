@@ -158,12 +158,12 @@ impl<T: Dictionary> Linter for SpellCheck<T> {
             // If there's only one suggestion, save the user a step in the GUI
             let message = if suggestions.len() == 1 {
                 format!(
-                    "Did you mean `{}`?",
+                    "¿Querías decir `{}`?",
                     possibilities.first().unwrap().iter().collect::<String>()
                 )
             } else {
                 format!(
-                    "Did you mean to spell `{}` this way?",
+                    "¿Seguro que `{}` se escribe así?",
                     document.get_span_content_str(&word.span)
                 )
             };
@@ -181,7 +181,7 @@ impl<T: Dictionary> Linter for SpellCheck<T> {
     }
 
     fn description(&self) -> &'static str {
-        "Looks and provides corrections for misspelled words."
+        "Busca palabras mal escritas y ofrece correcciones."
     }
 }
 

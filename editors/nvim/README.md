@@ -71,10 +71,15 @@ require("jacinto").setup({
   settings = {
     jacinto = {
       diagnosticDelayMs = 400,
+      maxSentenceWords = 60,
     },
   },
 })
 ```
+
+`maxSentenceWords` is the word count above which the `LongSentences` rule
+warns. It defaults to 60. To disable that rule entirely, set
+`linters = { LongSentences = false }`.
 
 Diagnostics presentation is left to your own `vim.diagnostic.config`:
 

@@ -74,13 +74,13 @@ impl ExprLinter for InitialismLinter {
             span: tok.span,
             lint_kind: LintKind::Miscellaneous,
             suggestions,
-            message: "Try expanding this initialism.".to_owned(),
+            message: "Prueba a desarrollar esta sigla.".to_owned(),
             priority: 127,
         })
     }
 
     fn description(&self) -> &'static str {
-        "Expands an initialism."
+        "Desarrolla una sigla."
     }
 }
 

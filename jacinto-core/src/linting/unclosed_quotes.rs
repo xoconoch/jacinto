@@ -17,7 +17,7 @@ impl Linter for UnclosedQuotes {
                     span: token.span,
                     lint_kind: LintKind::Formatting,
                     suggestions: vec![],
-                    message: "This quote has no termination.".to_owned(),
+                    message: "Esta comilla no tiene cierre.".to_owned(),
                     priority: 255,
                 })
             }
@@ -27,7 +27,7 @@ impl Linter for UnclosedQuotes {
     }
 
     fn description(&self) -> &'static str {
-        "Quotation marks should always be closed. Unpaired quotation marks are a hallmark of sloppy work."
+        "Las comillas siempre deben cerrarse. Una comilla sin pareja es señal de descuido."
     }
 }
 

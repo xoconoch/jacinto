@@ -31,6 +31,7 @@ pub use lint_group::{
     FlatConfig, HumanReadableSetting, HumanReadableStructuredConfig, LintGroup, StructuredConfig,
 };
 pub use lint_kind::LintKind;
+pub use long_sentences::{DEFAULT_MAX_SENTENCE_WORDS, LongSentences};
 pub use map_phrase_linter::MapPhraseLinter;
 pub use map_phrase_set_linter::MapPhraseSetLinter;
 pub use suggestion::{Suggestion, SuggestionCollectionExt};

@@ -82,7 +82,7 @@ impl DocumentState {
         }) = self.document.get_token_at_char_index(span.start)
         {
             actions.push(CodeActionOrCommand::Command(Command::new(
-                "Open URL".to_string(),
+                "Abrir URL".to_string(),
                 "JacintoOpen".to_string(),
                 Some(vec![self.document.get_span_content_str(span).into()]),
             )))

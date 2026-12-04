@@ -275,12 +275,26 @@ impl LintGroup {
         self
     }
 
+    /// Set the word count above which the `LongSentences` rule warns.
+    pub fn with_max_sentence_words(mut self, max_words: usize) -> Self {
+        self.set_max_sentence_words(max_words);
+        self
+    }
+
+    /// Set the word count above which the `LongSentences` rule warns.
+    pub fn set_max_sentence_words(&mut self, max_words: usize) {
+        self.linters.insert(
+            "LongSentences".to_owned(),
+            Box::new(LongSentences::new(max_words)),
+        );
+    }
+
     pub fn new_curated(dictionary: Arc<impl Dictionary + 'static>, dialect: Dialect) -> Self {
         let mut out = Self::empty();
 
         out.add("Dashes", Dashes::default());
         out.add("EllipsisLength", EllipsisLength);
-        out.add("LongSentences", LongSentences);
+        out.add("LongSentences", LongSentences::default());
         out.add("NoFrenchSpaces", NoFrenchSpaces);
         out.add("QuoteSpacing", QuoteSpacing::default());
         out.add("RepeatedWords", RepeatedWords::default());

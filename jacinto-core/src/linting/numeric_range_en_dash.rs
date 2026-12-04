@@ -91,14 +91,14 @@ impl ExprLinter for NumericRangeEnDash {
             span: matched_tokens[1].span,
             lint_kind: LintKind::Formatting,
             suggestions: vec![Suggestion::ReplaceWith(vec![EN_DASH])],
-            message: "Use an en dash (–) in ranges of numbers. Ignore this if it is math."
+            message: "Usa un guion medio (–) en los rangos numéricos. Ignora este aviso si se trata de matemáticas."
                 .to_owned(),
             priority: 63,
         })
     }
 
     fn description(&self) -> &'static str {
-        "Replaces hyphens and em dashes with en dashes in isolated numeric ranges such as `12–14`."
+        "Sustituye guiones y rayas por guiones medios en rangos numéricos aislados como `12–14`."
     }
 }
 

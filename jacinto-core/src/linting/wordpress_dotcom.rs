@@ -20,7 +20,7 @@ impl Linter for WordPressDotcom {
                     span: hostname.span,
                     lint_kind: LintKind::Style,
                     suggestions: vec![Suggestion::ReplaceWith(correct.to_vec())],
-                    message: "The WordPress hosting provider should be stylized as `WordPress.com`"
+                    message: "El proveedor de alojamiento WordPress se escribe `WordPress.com`."
                         .to_owned(),
                     priority: 31,
                 });
@@ -31,7 +31,7 @@ impl Linter for WordPressDotcom {
     }
 
     fn description(&self) -> &str {
-        "Ensures correct capitalization of WordPress.com. This rule verifies that the official stylization of WordPress.com is used when referring to the hosting provider."
+        "Garantiza el uso correcto de mayúsculas en WordPress.com. Esta regla verifica que se use la forma oficial `WordPress.com` al referirse al proveedor de alojamiento."
     }
 }
 

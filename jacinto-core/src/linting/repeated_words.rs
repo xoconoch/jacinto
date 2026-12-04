@@ -71,7 +71,7 @@ impl Linter for RepeatedWords {
                         suggestions: vec![Suggestion::ReplaceWith(
                             document.get_span_content(&tok_a.span).to_vec(),
                         )],
-                        message: "Did you mean to repeat this word?".to_owned(),
+                        message: "¿Querías repetir esta palabra?".to_owned(),
                         priority: 128, // Lower priority than `TheTheToThatThe`
                     })
                 }
@@ -82,6 +82,6 @@ impl Linter for RepeatedWords {
     }
 
     fn description(&self) -> &'static str {
-        "This rule looks for repetitions of words that are not homographs."
+        "Busca repeticiones de palabras que no son homógrafas."
     }
 }

@@ -21,7 +21,7 @@ impl Linter for NoFrenchSpaces {
                         span: space.span,
                         lint_kind: LintKind::Formatting,
                         suggestions: vec![Suggestion::ReplaceWith(vec![' '])],
-                        message: "French spaces are generally not recommended.".to_owned(),
+                        message: "No se recomienda usar espacios a la francesa.".to_owned(),
                         priority: 15,
                     })
                 }
@@ -32,7 +32,7 @@ impl Linter for NoFrenchSpaces {
     }
 
     fn description(&self) -> &str {
-        "Stops users from accidentally inserting French spaces."
+        "Evita insertar espacios a la francesa por accidente."
     }
 }
 

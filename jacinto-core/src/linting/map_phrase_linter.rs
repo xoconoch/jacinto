@@ -37,8 +37,8 @@ impl MapPhraseLinter {
         Self::new(
             Box::new(SimilarToPhrase::from_phrase(phrase, detectable_distance)),
             [phrase],
-            format!("Did you mean the phrase `{phrase}`?"),
-            format!("Looks for slight improper modifications to the phrase `{phrase}`."),
+            format!("¿Querías decir la frase `{phrase}`?"),
+            format!("Busca pequeñas modificaciones incorrectas de la frase `{phrase}`."),
             None,
         )
     }
@@ -85,12 +85,12 @@ impl MapPhraseLinter {
         correct_form: impl ToString,
     ) -> Self {
         let message = format!(
-            "Did you mean the closed compound `{}`?",
+            "¿Querías decir la palabra compuesta `{}`?",
             correct_form.to_string()
         );
 
         let description = format!(
-            "Looks for incorrect spacing inside the closed compound `{}`.",
+            "Busca espaciado incorrecto dentro de la palabra compuesta `{}`.",
             correct_form.to_string()
         );
 
