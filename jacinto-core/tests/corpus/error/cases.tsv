@@ -1,0 +1,69 @@
+# rule	wrong	right
+SpanishCommonAccents	Yo tambien voy.	Yo también voy.
+SpanishCommonAccents	El medico vino.	El médico vino.
+SpanishCommonAccents	Es un pais grande.	Es un país grande.
+SpanishDeTilde	Espero que me de el libro.	Espero que me dé el libro.
+SpanishSiTilde	Dijo que si.	Dijo que sí.
+SpanishMasTilde	Quiero mas café.	Quiero más café.
+SpanishPorQueFamily	¿Porque no vienes?	¿Por qué no vienes?
+SpanishPorQueFamily	No se el porque.	No se el porqué.
+SpanishSubjectVerbAgreement	Los niños juega.	Los niños juegan.
+SpanishSubjectVerbAgreement	Ayer llegó los niños.	Ayer llegaron los niños.
+SpanishSubjectVerbAgreement	El equipo ganaron.	El equipo ganó.
+SpanishPredicateAdjectiveAgreement	Las casas son grande.	Las casas son grandes.
+SpanishPredicateAdjectiveAgreement	La casa es bonito.	La casa es bonita.
+SpanishParticipleAgreement	Las cartas fueron escrito.	Las cartas fueron escritas.
+SpanishParticipleAgreement	Fue escrito una carta.	Fue escrita una carta.
+SpanishImpersonalSeAgreement	Se vende casas.	Se venden casas.
+SpanishImpersonalSeAgreement	Se venden casa.	Se vende casa.
+SpanishApocope	Veintiuno libros.	Veintiún libros.
+SpanishApocope	Ciento libros.	Cien libros.
+SpanishGenderSuffix	El crisis es grave.	La crisis es grave.
+SpanishSubjunctiveMood	Espero que vienes.	Espero que vengas.
+SpanishSubjunctiveMood	Ojalá llueve.	Ojalá llueva.
+SpanishSubjunctiveMood	Esperaba que venías.	Esperaba que vinieras.
+SpanishConditionalProtasis	Si tendría dinero, iría.	Si tuviera dinero, iría.
+SpanishVerbPeriphrasis	Voy comer.	Voy a comer.
+SpanishVerbPeriphrasis	Acabo comer.	Acabo de comer.
+SpanishVerbPeriphrasis	Estoy comer.	Estoy comiendo.
+SpanishGerundMisuse	Es estudiando.	Está estudiando.
+SpanishSerEstar	Él es cansado.	Él está cansado.
+SpanishSerEstar	Estoy médico.	Soy médico.
+SpanishCliticPlacement	Quiero lo ver.	Lo quiero ver.
+SpanishCliticPlacement	Voy a lo ver.	Lo voy a ver.
+SpanishCliticDuplication	A mí gusta el café.	A mí me gusta el café.
+SpanishImperativeClitics	Da me lo.	Dámelo.
+SpanishImperativeClitics	Compra lo.	Cómpralo.
+SpanishImperativeClitics	Vamos nos.	Vámonos.
+SpanishIrregularForms	Dijieron eso.	Dijeron eso.
+SpanishHaberImpersonal	Haber que estudiar.	Hay que estudiar.
+SpanishPrepositionRegime	Depende en ti.	Depende de ti.
+SpanishNominalRegime	Es capaz en hacerlo.	Es capaz de hacerlo.
+SpanishPorPara	Gracias para venir.	Gracias por venir.
+SpanishPlacePrepositions	Voy en Madrid.	Voy a Madrid.
+SpanishPlacePrepositions	Vivo a Madrid.	Vivo en Madrid.
+SpanishPrepositionalLocutions	Antes que llegues, avísame.	Antes de que llegues, avísame.
+SpanishPrepositionalLocutions	A menos de que llueva.	A menos que llueva.
+SpanishRegimeQueismo	Insiste que vayamos.	Insiste en que vayamos.
+SpanishHayaHallaAlla	Más halla.	Más allá.
+SpanishHayaHallaAlla	Espero que halla llegado.	Espero que haya llegado.
+SpanishVayaVallaBaya	Espero que valla.	Espero que vaya.
+SpanishTuboTuvo	Tubo que irse.	Tuvo que irse.
+SpanishAbriaHabria	Abría que estudiar.	Habría que estudiar.
+SpanishConque	Con que no vienes.	Conque no vienes.
+SpanishAhiHay	Ahí muchos libros.	Hay muchos libros.
+SpanishEchoHecho	Es un echo.	Es un hecho.
+SpanishVocativeComma	Hola Juan.	Hola, Juan.
+SpanishEnumerationComma	Compré pan fruta y verduras.	Compré pan, fruta y verduras.
+SpanishOrdinalMarks	1o lugar.	1.º lugar.
+SpanishDecimalComma	El valor es 3.14.	El valor es 3,14.
+SpanishEllipsisSpacing	Hola ...	Hola...
+SpanishVoseo	Vos tenés razón.	Tú tienes razón.
+SpanishLaismoLoismo	La dije que viniera.	Le dije que viniera.
+SpanishLaismoLoismo	Lo dije a Juan.	Le dije a Juan.
+SpanishAnglicisms	Asumo que es verdad.	Supongo que es verdad.
+SpanishAnglicisms	En adición, llueve.	Además, llueve.
+SpanishWordiness	En el día de hoy, llueve.	Hoy, llueve.
+SpanishLightVerb	Voy a hacer una pregunta.	Voy a preguntar.
+SpanishLongNounChain	La gestión recursos humanos es buena.	La gestión de recursos humanos es buena.
+SpanishMenteStacking	Habló lentamente y claramente.	

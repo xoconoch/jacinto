@@ -34,3 +34,20 @@ vuestros
 ajusto
 complicarnos
 remuevo
+# Regional vocabulary accepted alongside the neutral default.
+piba
+pibas
+plata
+computadora
+computadoras
+compu
+celu
+laburante
+laburantes
+quilombo
+macanudo
+mina
+minas
+che
+pibes
+pibas

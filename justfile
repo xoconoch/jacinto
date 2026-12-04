@@ -35,3 +35,4 @@ test-rust:
 # Run the clean-prose false-positive gate.
 test-corpus:
     cargo test -p jacinto-core --test corpus
+    cargo test -p jacinto-core --test error_corpus

@@ -419,6 +419,8 @@ and test names, not necessarily the final `default_config.json` keys.
 
 #### Style
 
+> **Status (2026-12):** style, anglicism, wordiness, light-verb, `-mente` stacking, and long-noun-chain rules are implemented. Inclusive-language suggestions are available but disabled by default.
+
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
 | `P1-STY-01` | STY | intensificar adjetivos absolutos (muy óptimo, muy perfecto, muy único) | Muy óptimo. Muy perfecto. Muy único. Muy excelente. → Óptimo. Perfecto. Único. Excelente. | Alta. Redundancia muy común. | Medio: «muy» puede ser enfático en algunos contextos. | POS | Expr | Extend |
@@ -426,6 +428,8 @@ and test names, not necessarily the final `default_config.json` keys.
 | `P1-STY-03` | STY | subir arriba / bajar abajo | Sube arriba. Baja abajo. → Sube. Baja. | Alta. | Bajo. | POS | Expr | Exists |
 
 #### Regional
+
+> **Status (2026-12):** voseo and leísmo are dialect-aware; laísmo/loísmo are flagged in all variants. Regional vocabulary acceptance still needs corpus expansion.
 
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|

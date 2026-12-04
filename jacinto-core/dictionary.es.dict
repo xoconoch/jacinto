@@ -1,4 +1,4 @@
-163646
+163652
 # Spanish word list derived from the public-domain olea/lemarios project.
 # Common inflected forms selected using a build-time frequency list.
 # https://github.com/olea/lemarios
@@ -32617,6 +32617,7 @@ celtohispánico
 celtolatino
 celtíbero
 celtídeo
+celu
 celulado
 celular
 celulares
@@ -39617,6 +39618,7 @@ compréndelo
 compró/Vi3s
 compto
 compton
+compu
 compueblano
 compuerta
 compuertas
@@ -96921,6 +96923,7 @@ labro
 labrusca
 laburador
 laburante
+laburantes
 laburar
 laburo
 laca
@@ -120873,8 +120876,11 @@ piariego
 piaroa
 piastra
 piazza
+piba
+pibas
 pibe
 piberío
+pibes
 pibil
 pica/FSNVes
 picaba/Vifs

@@ -607,6 +607,69 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishAnglicisms",
+								"state": true,
+								"label": "Anglicismos"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishWordiness",
+								"state": true,
+								"label": "Expresiones recargadas"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishLightVerb",
+								"state": true,
+								"label": "Verbos ligeros"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishMenteStacking",
+								"state": true,
+								"label": "Acumulación de -mente"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishLongNounChain",
+								"state": true,
+								"label": "Cadenas nominales"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishInclusiveStyle",
+								"state": false,
+								"label": "Lenguaje inclusivo (opcional)"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishVoseo",
+								"state": true,
+								"label": "Voseo según variante"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishLeismo",
+								"state": true,
+								"label": "Leísmo según variante"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishLaismoLoismo",
+								"state": true,
+								"label": "Laísmo y loísmo"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishHayaHallaAlla",
 								"state": true,
 								"label": "Haya / halla / allá"

@@ -8,6 +8,8 @@ use jacinto_core::{Dialect, Document, TokenStringExt};
 
 /// Zero-lint gate for hand-vetted clean Spanish prose.
 const MAX_GOLD_LINTS: usize = 0;
+/// Minimum size of the clean-prose regression corpus.
+const MIN_GOLD_WORDS: usize = 10_000;
 
 fn markdown_files(dir: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
@@ -61,6 +63,10 @@ fn gold_corpus_has_no_lints() {
         total += count;
     }
 
+    assert!(
+        words >= MIN_GOLD_WORDS,
+        "gold corpus is too small: {words} words; minimum is {MIN_GOLD_WORDS}"
+    );
     assert_eq!(
         total, MAX_GOLD_LINTS,
         "gold corpus produced {total} lint(s) across {words} words; budget is {MAX_GOLD_LINTS}"

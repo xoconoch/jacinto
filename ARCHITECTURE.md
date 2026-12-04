@@ -131,6 +131,26 @@ The verb rules are:
 - Punctuation rules cover vocative commas, enumeration commas, decimal commas,
   ordinal marks (`1.º`, `2.ª`), and ellipsis spacing.
 
+## Style and dialect
+
+- `SpanishAnglicisms`, `SpanishWordiness`, `SpanishLightVerb`,
+  `SpanishMenteStacking`, and `SpanishLongNounChain` cover style, anglicism,
+  wordiness, light-verb, `-mente` stacking, and long-noun-chain issues.
+- `SpanishInclusiveStyle` is an optional, disabled-by-default style-policy rule.
+- `SpanishVoseo` and `SpanishLeismo` are dialect-aware: voseo is flagged only in
+  the Spain profile, and leísmo only outside Spain. `SpanishLaismoLoismo` flags
+  laísmo/loísmo in all variants.
+- Accepted variants such as `guion/guión` and `periodo/período` are left alone.
+
+## Regression corpus
+
+- `jacinto-core/tests/corpus/gold/` is the zero-lint false-positive gate with a
+  minimum of 10,000 words.
+- `jacinto-core/tests/corpus/error/cases.tsv` drives the error corpus. Each case
+  must be detected by the named rule, the correction must match exactly, and the
+  corrected sentence must produce zero lints.
+- `just test-corpus` runs both gates.
+
 ## Design constraints
 
 - Spanish only; the English rule set and data have been removed.
