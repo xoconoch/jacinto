@@ -1,0 +1,12 @@
+# Research notes
+
+These documents capture the research that drives the Spanish rule set and data
+pipeline. They are reference material, not user documentation.
+
+- `spanish-rule-catalogue.md` — 173 prioritized Spanish rules with examples,
+  false-positive risk, and implementation lane.
+- `morphology-pipeline.md` — sources and conversion plan for gender/number and
+  verb morphology.
+- `syllables-spec.md` — Spanish syllabification, stress, and accentuation spec.
+- `corpus-strategy.md` — Spanish QA corpus sources, layout, and gates.
+- `../harper` upstream attribution remains in `LICENSE` and `README.md`.

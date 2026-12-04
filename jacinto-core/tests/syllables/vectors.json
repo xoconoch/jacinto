@@ -1,0 +1,11214 @@
+[
+  {
+    "word": "casa",
+    "split": "ca-sa",
+    "syllables": [
+      "ca",
+      "sa"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "llana ending in vowel",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "cama",
+    "split": "ca-ma",
+    "syllables": [
+      "ca",
+      "ma"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "mesa",
+    "split": "me-sa",
+    "syllables": [
+      "me",
+      "sa"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "libro",
+    "split": "li-bro",
+    "syllables": [
+      "li",
+      "bro"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "perro",
+    "split": "pe-rro",
+    "syllables": [
+      "pe",
+      "rro"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "gato",
+    "split": "ga-to",
+    "syllables": [
+      "ga",
+      "to"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "verde",
+    "split": "ver-de",
+    "syllables": [
+      "ver",
+      "de"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "calle",
+    "split": "ca-lle",
+    "syllables": [
+      "ca",
+      "lle"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "coche",
+    "split": "co-che",
+    "syllables": [
+      "co",
+      "che"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "llave",
+    "split": "lla-ve",
+    "syllables": [
+      "lla",
+      "ve"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "árbol",
+    "split": "ár-bol",
+    "syllables": [
+      "ár",
+      "bol"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "llana ending in -l takes accent",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "cárcel",
+    "split": "cár-cel",
+    "syllables": [
+      "cár",
+      "cel"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "lápiz",
+    "split": "lá-piz",
+    "syllables": [
+      "lá",
+      "piz"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "difícil",
+    "split": "di-fí-cil",
+    "syllables": [
+      "di",
+      "fí",
+      "cil"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "fácil",
+    "split": "fá-cil",
+    "syllables": [
+      "fá",
+      "cil"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "azul",
+    "split": "a-zul",
+    "syllables": [
+      "a",
+      "zul"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "aguda ending in -l: no accent",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "papel",
+    "split": "pa-pel",
+    "syllables": [
+      "pa",
+      "pel"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "reloj",
+    "split": "re-loj",
+    "syllables": [
+      "re",
+      "loj"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "pared",
+    "split": "pa-red",
+    "syllables": [
+      "pa",
+      "red"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "verdad",
+    "split": "ver-dad",
+    "syllables": [
+      "ver",
+      "dad"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "compás",
+    "split": "com-pás",
+    "syllables": [
+      "com",
+      "pás"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "café",
+    "split": "ca-fé",
+    "syllables": [
+      "ca",
+      "fé"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "camión",
+    "split": "ca-mión",
+    "syllables": [
+      "ca",
+      "mión"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "canción",
+    "split": "can-ción",
+    "syllables": [
+      "can",
+      "ción"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "corazón",
+    "split": "co-ra-zón",
+    "syllables": [
+      "co",
+      "ra",
+      "zón"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "inglés",
+    "split": "in-glés",
+    "syllables": [
+      "in",
+      "glés"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "francés",
+    "split": "fran-cés",
+    "syllables": [
+      "fran",
+      "cés"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "bebé",
+    "split": "be-bé",
+    "syllables": [
+      "be",
+      "bé"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "menú",
+    "split": "me-nú",
+    "syllables": [
+      "me",
+      "nú"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "rubí",
+    "split": "ru-bí",
+    "syllables": [
+      "ru",
+      "bí"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "sofá",
+    "split": "so-fá",
+    "syllables": [
+      "so",
+      "fá"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "dominó",
+    "split": "do-mi-nó",
+    "syllables": [
+      "do",
+      "mi",
+      "nó"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "salud",
+    "split": "sa-lud",
+    "syllables": [
+      "sa",
+      "lud"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "mujer",
+    "split": "mu-jer",
+    "syllables": [
+      "mu",
+      "jer"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "motor",
+    "split": "mo-tor",
+    "syllables": [
+      "mo",
+      "tor"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "cantar",
+    "split": "can-tar",
+    "syllables": [
+      "can",
+      "tar"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "comer",
+    "split": "co-mer",
+    "syllables": [
+      "co",
+      "mer"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "vivir",
+    "split": "vi-vir",
+    "syllables": [
+      "vi",
+      "vir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "también",
+    "split": "tam-bién",
+    "syllables": [
+      "tam",
+      "bién"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "algún",
+    "split": "al-gún",
+    "syllables": [
+      "al",
+      "gún"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "ningún",
+    "split": "nin-gún",
+    "syllables": [
+      "nin",
+      "gún"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "según",
+    "split": "se-gún",
+    "syllables": [
+      "se",
+      "gún"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "común",
+    "split": "co-mún",
+    "syllables": [
+      "co",
+      "mún"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "jardín",
+    "split": "jar-dín",
+    "syllables": [
+      "jar",
+      "dín"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "adiós",
+    "split": "a-diós",
+    "syllables": [
+      "a",
+      "diós"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "ojalá",
+    "split": "o-ja-lá",
+    "syllables": [
+      "o",
+      "ja",
+      "lá"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "papá",
+    "split": "pa-pá",
+    "syllables": [
+      "pa",
+      "pá"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "mamá",
+    "split": "ma-má",
+    "syllables": [
+      "ma",
+      "má"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "taxi",
+    "split": "ta-xi",
+    "syllables": [
+      "ta",
+      "xi"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "examen",
+    "split": "e-xa-men",
+    "syllables": [
+      "e",
+      "xa",
+      "men"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "joven",
+    "split": "jo-ven",
+    "syllables": [
+      "jo",
+      "ven"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "imagen",
+    "split": "i-ma-gen",
+    "syllables": [
+      "i",
+      "ma",
+      "gen"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "virgen",
+    "split": "vir-gen",
+    "syllables": [
+      "vir",
+      "gen"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "margen",
+    "split": "mar-gen",
+    "syllables": [
+      "mar",
+      "gen"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "origen",
+    "split": "o-ri-gen",
+    "syllables": [
+      "o",
+      "ri",
+      "gen"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "volumen",
+    "split": "vo-lu-men",
+    "syllables": [
+      "vo",
+      "lu",
+      "men"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "dictamen",
+    "split": "dic-ta-men",
+    "syllables": [
+      "dic",
+      "ta",
+      "men"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "certamen",
+    "split": "cer-ta-men",
+    "syllables": [
+      "cer",
+      "ta",
+      "men"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "carácter",
+    "split": "ca-rác-ter",
+    "syllables": [
+      "ca",
+      "rác",
+      "ter"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "régimen",
+    "split": "ré-gi-men",
+    "syllables": [
+      "ré",
+      "gi",
+      "men"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "espécimen",
+    "split": "es-pé-ci-men",
+    "syllables": [
+      "es",
+      "pé",
+      "ci",
+      "men"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "álbum",
+    "split": "ál-bum",
+    "syllables": [
+      "ál",
+      "bum"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "tórax",
+    "split": "tó-rax",
+    "syllables": [
+      "tó",
+      "rax"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "bíceps",
+    "split": "bí-ceps",
+    "syllables": [
+      "bí",
+      "ceps"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "llana ending -s after consonant",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "fórceps",
+    "split": "fór-ceps",
+    "syllables": [
+      "fór",
+      "ceps"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "récords",
+    "split": "ré-cords",
+    "syllables": [
+      "ré",
+      "cords"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "cómics",
+    "split": "có-mics",
+    "syllables": [
+      "có",
+      "mics"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "póster",
+    "split": "pós-ter",
+    "syllables": [
+      "pós",
+      "ter"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "máster",
+    "split": "más-ter",
+    "syllables": [
+      "más",
+      "ter"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "esdrújula",
+    "split": "es-drú-ju-la",
+    "syllables": [
+      "es",
+      "drú",
+      "ju",
+      "la"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "ú",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "brújula",
+    "split": "brú-ju-la",
+    "syllables": [
+      "brú",
+      "ju",
+      "la"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "ú",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "murciélago",
+    "split": "mur-cié-la-go",
+    "syllables": [
+      "mur",
+      "cié",
+      "la",
+      "go"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "diphthong ie in stressed syllable",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "pájaro",
+    "split": "pá-ja-ro",
+    "syllables": [
+      "pá",
+      "ja",
+      "ro"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "médico",
+    "split": "mé-di-co",
+    "syllables": [
+      "mé",
+      "di",
+      "co"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "teléfono",
+    "split": "te-lé-fo-no",
+    "syllables": [
+      "te",
+      "lé",
+      "fo",
+      "no"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "informática",
+    "split": "in-for-má-ti-ca",
+    "syllables": [
+      "in",
+      "for",
+      "má",
+      "ti",
+      "ca"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "economía",
+    "split": "e-co-no-mí-a",
+    "syllables": [
+      "e",
+      "co",
+      "no",
+      "mí",
+      "a"
+    ],
+    "stress": 4,
+    "accent_syllable": 4,
+    "accent_char": 7,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "hiatus; accent on closed tonic vowel",
+    "tags": [
+      "basic",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "música",
+    "split": "mú-si-ca",
+    "syllables": [
+      "mú",
+      "si",
+      "ca"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "público",
+    "split": "pú-bli-co",
+    "syllables": [
+      "pú",
+      "bli",
+      "co"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "simpático",
+    "split": "sim-pá-ti-co",
+    "syllables": [
+      "sim",
+      "pá",
+      "ti",
+      "co"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "último",
+    "split": "úl-ti-mo",
+    "syllables": [
+      "úl",
+      "ti",
+      "mo"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "ú",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "próximo",
+    "split": "pró-xi-mo",
+    "syllables": [
+      "pró",
+      "xi",
+      "mo"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "ó",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "específico",
+    "split": "es-pe-cí-fi-co",
+    "syllables": [
+      "es",
+      "pe",
+      "cí",
+      "fi",
+      "co"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "caracteres",
+    "split": "ca-rac-te-res",
+    "syllables": [
+      "ca",
+      "rac",
+      "te",
+      "res"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "jóvenes",
+    "split": "jó-ve-nes",
+    "syllables": [
+      "jó",
+      "ve",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "orígenes",
+    "split": "o-rí-ge-nes",
+    "syllables": [
+      "o",
+      "rí",
+      "ge",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "volúmenes",
+    "split": "vo-lú-me-nes",
+    "syllables": [
+      "vo",
+      "lú",
+      "me",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "regímenes",
+    "split": "re-gí-me-nes",
+    "syllables": [
+      "re",
+      "gí",
+      "me",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "exámenes",
+    "split": "e-xá-me-nes",
+    "syllables": [
+      "e",
+      "xá",
+      "me",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "dictámenes",
+    "split": "dic-tá-me-nes",
+    "syllables": [
+      "dic",
+      "tá",
+      "me",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "certámenes",
+    "split": "cer-tá-me-nes",
+    "syllables": [
+      "cer",
+      "tá",
+      "me",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "especímenes",
+    "split": "es-pe-cí-me-nes",
+    "syllables": [
+      "es",
+      "pe",
+      "cí",
+      "me",
+      "nes"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "álbumes",
+    "split": "ál-bu-mes",
+    "syllables": [
+      "ál",
+      "bu",
+      "mes"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "fáciles",
+    "split": "fá-ci-les",
+    "syllables": [
+      "fá",
+      "ci",
+      "les"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "difíciles",
+    "split": "di-fí-ci-les",
+    "syllables": [
+      "di",
+      "fí",
+      "ci",
+      "les"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "imágenes",
+    "split": "i-má-ge-nes",
+    "syllables": [
+      "i",
+      "má",
+      "ge",
+      "nes"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "márgenes",
+    "split": "már-ge-nes",
+    "syllables": [
+      "már",
+      "ge",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "vírgenes",
+    "split": "vír-ge-nes",
+    "syllables": [
+      "vír",
+      "ge",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "word": "aire",
+    "split": "ai-re",
+    "syllables": [
+      "ai",
+      "re"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ai diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "peine",
+    "split": "pei-ne",
+    "syllables": [
+      "pei",
+      "ne"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ei diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "reina",
+    "split": "rei-na",
+    "syllables": [
+      "rei",
+      "na"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "aceite",
+    "split": "a-cei-te",
+    "syllables": [
+      "a",
+      "cei",
+      "te"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "seis",
+    "split": "seis",
+    "syllables": [
+      "seis"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "veinte",
+    "split": "vein-te",
+    "syllables": [
+      "vein",
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "deuda",
+    "split": "deu-da",
+    "syllables": [
+      "deu",
+      "da"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "eu diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "neutro",
+    "split": "neu-tro",
+    "syllables": [
+      "neu",
+      "tro"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "Europa",
+    "split": "Eu-ro-pa",
+    "syllables": [
+      "Eu",
+      "ro",
+      "pa"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cielo",
+    "split": "cie-lo",
+    "syllables": [
+      "cie",
+      "lo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ie diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "tierra",
+    "split": "tie-rra",
+    "syllables": [
+      "tie",
+      "rra"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "tiempo",
+    "split": "tiem-po",
+    "syllables": [
+      "tiem",
+      "po"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "nuevo",
+    "split": "nue-vo",
+    "syllables": [
+      "nue",
+      "vo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ue diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "bueno",
+    "split": "bue-no",
+    "syllables": [
+      "bue",
+      "no"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "fuego",
+    "split": "fue-go",
+    "syllables": [
+      "fue",
+      "go"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "juego",
+    "split": "jue-go",
+    "syllables": [
+      "jue",
+      "go"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "abuelo",
+    "split": "a-bue-lo",
+    "syllables": [
+      "a",
+      "bue",
+      "lo"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "escuela",
+    "split": "es-cue-la",
+    "syllables": [
+      "es",
+      "cue",
+      "la"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "puerta",
+    "split": "puer-ta",
+    "syllables": [
+      "puer",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "fuerte",
+    "split": "fuer-te",
+    "syllables": [
+      "fuer",
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cuerpo",
+    "split": "cuer-po",
+    "syllables": [
+      "cuer",
+      "po"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "vuelta",
+    "split": "vuel-ta",
+    "syllables": [
+      "vuel",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "dueño",
+    "split": "due-ño",
+    "syllables": [
+      "due",
+      "ño"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "sueño",
+    "split": "sue-ño",
+    "syllables": [
+      "sue",
+      "ño"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cuarto",
+    "split": "cuar-to",
+    "syllables": [
+      "cuar",
+      "to"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ua diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cuatro",
+    "split": "cua-tro",
+    "syllables": [
+      "cua",
+      "tro"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "agua",
+    "split": "a-gua",
+    "syllables": [
+      "a",
+      "gua"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "antiguo",
+    "split": "an-ti-guo",
+    "syllables": [
+      "an",
+      "ti",
+      "guo"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "lengua",
+    "split": "len-gua",
+    "syllables": [
+      "len",
+      "gua"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "pingüino",
+    "split": "pin-güi-no",
+    "syllables": [
+      "pin",
+      "güi",
+      "no"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ü is a glide, not a vowel nucleus",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "vergüenza",
+    "split": "ver-güen-za",
+    "syllables": [
+      "ver",
+      "güen",
+      "za"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "lingüística",
+    "split": "lin-güís-ti-ca",
+    "syllables": [
+      "lin",
+      "güís",
+      "ti",
+      "ca"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "accent on second vowel of ui",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "ciudad",
+    "split": "ciu-dad",
+    "syllables": [
+      "ciu",
+      "dad"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "iu diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cuidado",
+    "split": "cui-da-do",
+    "syllables": [
+      "cui",
+      "da",
+      "do"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ui diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "ruido",
+    "split": "rui-do",
+    "syllables": [
+      "rui",
+      "do"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "huida",
+    "split": "hui-da",
+    "syllables": [
+      "hui",
+      "da"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ui is always a diphthong orthographically",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "incluido",
+    "split": "in-clui-do",
+    "syllables": [
+      "in",
+      "clui",
+      "do"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "construido",
+    "split": "cons-trui-do",
+    "syllables": [
+      "cons",
+      "trui",
+      "do"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "destruido",
+    "split": "des-trui-do",
+    "syllables": [
+      "des",
+      "trui",
+      "do"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "fluido",
+    "split": "flui-do",
+    "syllables": [
+      "flui",
+      "do"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "juicio",
+    "split": "jui-cio",
+    "syllables": [
+      "jui",
+      "cio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "viuda",
+    "split": "viu-da",
+    "syllables": [
+      "viu",
+      "da"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "triunfo",
+    "split": "triun-fo",
+    "syllables": [
+      "triun",
+      "fo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "diurno",
+    "split": "diur-no",
+    "syllables": [
+      "diur",
+      "no"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "biombo",
+    "split": "biom-bo",
+    "syllables": [
+      "biom",
+      "bo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "Mario",
+    "split": "Ma-rio",
+    "syllables": [
+      "Ma",
+      "rio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "precio",
+    "split": "pre-cio",
+    "syllables": [
+      "pre",
+      "cio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "gracia",
+    "split": "gra-cia",
+    "syllables": [
+      "gra",
+      "cia"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "serie",
+    "split": "se-rie",
+    "syllables": [
+      "se",
+      "rie"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "Asia",
+    "split": "A-sia",
+    "syllables": [
+      "A",
+      "sia"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "Italia",
+    "split": "I-ta-lia",
+    "syllables": [
+      "I",
+      "ta",
+      "lia"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "familia",
+    "split": "fa-mi-lia",
+    "syllables": [
+      "fa",
+      "mi",
+      "lia"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "estudio",
+    "split": "es-tu-dio",
+    "syllables": [
+      "es",
+      "tu",
+      "dio"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "historia",
+    "split": "his-to-ria",
+    "syllables": [
+      "his",
+      "to",
+      "ria"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "memoria",
+    "split": "me-mo-ria",
+    "syllables": [
+      "me",
+      "mo",
+      "ria"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "gloria",
+    "split": "glo-ria",
+    "syllables": [
+      "glo",
+      "ria"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "novio",
+    "split": "no-vio",
+    "syllables": [
+      "no",
+      "vio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "radio",
+    "split": "ra-dio",
+    "syllables": [
+      "ra",
+      "dio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "patio",
+    "split": "pa-tio",
+    "syllables": [
+      "pa",
+      "tio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "limpio",
+    "split": "lim-pio",
+    "syllables": [
+      "lim",
+      "pio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cambio",
+    "split": "cam-bio",
+    "syllables": [
+      "cam",
+      "bio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "labio",
+    "split": "la-bio",
+    "syllables": [
+      "la",
+      "bio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "odio",
+    "split": "o-dio",
+    "syllables": [
+      "o",
+      "dio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "ocio",
+    "split": "o-cio",
+    "syllables": [
+      "o",
+      "cio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "sucio",
+    "split": "su-cio",
+    "syllables": [
+      "su",
+      "cio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "miércoles",
+    "split": "miér-co-les",
+    "syllables": [
+      "miér",
+      "co",
+      "les"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "benjuí",
+    "split": "ben-juí",
+    "syllables": [
+      "ben",
+      "juí"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "accent on i of ui diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "cuídate",
+    "split": "cuí-da-te",
+    "syllables": [
+      "cuí",
+      "da",
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "accent on i of ui diphthong",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "alauí",
+    "split": "a-la-uí",
+    "syllables": [
+      "a",
+      "la",
+      "uí"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 5,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diphthong"
+    ]
+  },
+  {
+    "word": "estudiáis",
+    "split": "es-tu-diáis",
+    "syllables": [
+      "es",
+      "tu",
+      "diáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "iai triphthong",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "apreciáis",
+    "split": "a-pre-ciáis",
+    "syllables": [
+      "a",
+      "pre",
+      "ciáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "anunciáis",
+    "split": "a-nun-ciáis",
+    "syllables": [
+      "a",
+      "nun",
+      "ciáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "averigüéis",
+    "split": "a-ve-ri-güéis",
+    "syllables": [
+      "a",
+      "ve",
+      "ri",
+      "güéis"
+    ],
+    "stress": 4,
+    "accent_syllable": 4,
+    "accent_char": 8,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "üei triphthong",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "confiéis",
+    "split": "con-fiéis",
+    "syllables": [
+      "con",
+      "fiéis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "iéi triphthong",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "miau",
+    "split": "miau",
+    "syllables": [
+      "miau"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "iau triphthong",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "buey",
+    "split": "buey",
+    "syllables": [
+      "buey"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "uey triphthong (y = final glide)",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "Uruguay",
+    "split": "U-ru-guay",
+    "syllables": [
+      "U",
+      "ru",
+      "guay"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "uay triphthong; aguda ending -y: no accent",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "Paraguay",
+    "split": "Pa-ra-guay",
+    "syllables": [
+      "Pa",
+      "ra",
+      "guay"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "guay",
+    "split": "guay",
+    "syllables": [
+      "guay"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "estudiéis",
+    "split": "es-tu-diéis",
+    "syllables": [
+      "es",
+      "tu",
+      "diéis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "apreciéis",
+    "split": "a-pre-ciéis",
+    "syllables": [
+      "a",
+      "pre",
+      "ciéis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "anunciéis",
+    "split": "a-nun-ciéis",
+    "syllables": [
+      "a",
+      "nun",
+      "ciéis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "limpiáis",
+    "split": "lim-piáis",
+    "syllables": [
+      "lim",
+      "piáis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "limpiéis",
+    "split": "lim-piéis",
+    "syllables": [
+      "lim",
+      "piéis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "cambiáis",
+    "split": "cam-biáis",
+    "syllables": [
+      "cam",
+      "biáis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "cambiéis",
+    "split": "cam-biéis",
+    "syllables": [
+      "cam",
+      "biéis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "envidiáis",
+    "split": "en-vi-diáis",
+    "syllables": [
+      "en",
+      "vi",
+      "diáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "actuáis",
+    "split": "ac-tuáis",
+    "syllables": [
+      "ac",
+      "tuáis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "actuéis",
+    "split": "ac-tuéis",
+    "syllables": [
+      "ac",
+      "tuéis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "continuáis",
+    "split": "con-ti-nuáis",
+    "syllables": [
+      "con",
+      "ti",
+      "nuáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "continuéis",
+    "split": "con-ti-nuéis",
+    "syllables": [
+      "con",
+      "ti",
+      "nuéis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "insinuáis",
+    "split": "in-si-nuáis",
+    "syllables": [
+      "in",
+      "si",
+      "nuáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "insinuéis",
+    "split": "in-si-nuéis",
+    "syllables": [
+      "in",
+      "si",
+      "nuéis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "santiguáis",
+    "split": "san-ti-guáis",
+    "syllables": [
+      "san",
+      "ti",
+      "guáis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "santigüéis",
+    "split": "san-ti-güéis",
+    "syllables": [
+      "san",
+      "ti",
+      "güéis"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "averiguáis",
+    "split": "a-ve-ri-guáis",
+    "syllables": [
+      "a",
+      "ve",
+      "ri",
+      "guáis"
+    ],
+    "stress": 4,
+    "accent_syllable": 4,
+    "accent_char": 8,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "guau",
+    "split": "guau",
+    "syllables": [
+      "guau"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "triphthong"
+    ]
+  },
+  {
+    "word": "día",
+    "split": "dí-a",
+    "syllables": [
+      "dí",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "í + a hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "tía",
+    "split": "tí-a",
+    "syllables": [
+      "tí",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "mío",
+    "split": "mí-o",
+    "syllables": [
+      "mí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "frío",
+    "split": "frí-o",
+    "syllables": [
+      "frí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "río",
+    "split": "rí-o",
+    "syllables": [
+      "rí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "noun 'river'; contrast 'rio' (he laughed)",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "pío",
+    "split": "pí-o",
+    "syllables": [
+      "pí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "lío",
+    "split": "lí-o",
+    "syllables": [
+      "lí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "crío",
+    "split": "crí-o",
+    "syllables": [
+      "crí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "guía",
+    "split": "guí-a",
+    "syllables": [
+      "guí",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "gu onset; í + a hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "guío",
+    "split": "guí-o",
+    "syllables": [
+      "guí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "guí-o; contrast guio (monosyllable)",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "fío",
+    "split": "fí-o",
+    "syllables": [
+      "fí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "fí-o; contrast fio (monosyllable)",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "tío",
+    "split": "tí-o",
+    "syllables": [
+      "tí",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "tí-o hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "había",
+    "split": "ha-bí-a",
+    "syllables": [
+      "ha",
+      "bí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "cabía",
+    "split": "ca-bí-a",
+    "syllables": [
+      "ca",
+      "bí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "sabía",
+    "split": "sa-bí-a",
+    "syllables": [
+      "sa",
+      "bí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "quería",
+    "split": "que-rí-a",
+    "syllables": [
+      "que",
+      "rí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "tenía",
+    "split": "te-ní-a",
+    "syllables": [
+      "te",
+      "ní",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "venía",
+    "split": "ve-ní-a",
+    "syllables": [
+      "ve",
+      "ní",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "comía",
+    "split": "co-mí-a",
+    "syllables": [
+      "co",
+      "mí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "vivía",
+    "split": "vi-ví-a",
+    "syllables": [
+      "vi",
+      "ví",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "decía",
+    "split": "de-cí-a",
+    "syllables": [
+      "de",
+      "cí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "oía",
+    "split": "o-í-a",
+    "syllables": [
+      "o",
+      "í",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "o + í + a: two hiatos",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "reía",
+    "split": "re-í-a",
+    "syllables": [
+      "re",
+      "í",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "sonreía",
+    "split": "son-re-í-a",
+    "syllables": [
+      "son",
+      "re",
+      "í",
+      "a"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "caía",
+    "split": "ca-í-a",
+    "syllables": [
+      "ca",
+      "í",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "caída",
+    "split": "ca-í-da",
+    "syllables": [
+      "ca",
+      "í",
+      "da"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "raíz",
+    "split": "ra-íz",
+    "syllables": [
+      "ra",
+      "íz"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a + í hiatus; accent on í",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "país",
+    "split": "pa-ís",
+    "syllables": [
+      "pa",
+      "ís"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "maíz",
+    "split": "ma-íz",
+    "syllables": [
+      "ma",
+      "íz"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "baúl",
+    "split": "ba-úl",
+    "syllables": [
+      "ba",
+      "úl"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "ataúd",
+    "split": "a-ta-úd",
+    "syllables": [
+      "a",
+      "ta",
+      "úd"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "laúd",
+    "split": "la-úd",
+    "syllables": [
+      "la",
+      "úd"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "Raúl",
+    "split": "Ra-úl",
+    "syllables": [
+      "Ra",
+      "úl"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "aún",
+    "split": "a-ún",
+    "syllables": [
+      "a",
+      "ún"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-ún 'todavía'; contrast 'aun'",
+    "tags": [
+      "hiatus",
+      "diacritic"
+    ]
+  },
+  {
+    "word": "aéreo",
+    "split": "a-é-re-o",
+    "syllables": [
+      "a",
+      "é",
+      "re",
+      "o"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-é-re-o",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "área",
+    "split": "á-re-a",
+    "syllables": [
+      "á",
+      "re",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "á-re-a",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "línea",
+    "split": "lí-ne-a",
+    "syllables": [
+      "lí",
+      "ne",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "lí-ne-a",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "tarea",
+    "split": "ta-re-a",
+    "syllables": [
+      "ta",
+      "re",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ta-re-a",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "idea",
+    "split": "i-de-a",
+    "syllables": [
+      "i",
+      "de",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "i-de-a",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "teatro",
+    "split": "te-a-tro",
+    "syllables": [
+      "te",
+      "a",
+      "tro"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "te-a-tro",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "poeta",
+    "split": "po-e-ta",
+    "syllables": [
+      "po",
+      "e",
+      "ta"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "po-e-ta",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "poema",
+    "split": "po-e-ma",
+    "syllables": [
+      "po",
+      "e",
+      "ma"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "po-e-ma",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "caer",
+    "split": "ca-er",
+    "syllables": [
+      "ca",
+      "er"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ca-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "traer",
+    "split": "tra-er",
+    "syllables": [
+      "tra",
+      "er"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "tra-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "leer",
+    "split": "le-er",
+    "syllables": [
+      "le",
+      "er"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "le-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "creer",
+    "split": "cre-er",
+    "syllables": [
+      "cre",
+      "er"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "cre-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "poseer",
+    "split": "po-se-er",
+    "syllables": [
+      "po",
+      "se",
+      "er"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "po-se-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "proveer",
+    "split": "pro-ve-er",
+    "syllables": [
+      "pro",
+      "ve",
+      "er"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pro-ve-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "roer",
+    "split": "ro-er",
+    "syllables": [
+      "ro",
+      "er"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ro-er",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "coincidir",
+    "split": "coin-ci-dir",
+    "syllables": [
+      "coin",
+      "ci",
+      "dir"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "co-in-ci-dir"
+    ],
+    "obsolete": null,
+    "notes": "coin-ci-dir; co-in-ci-dir also valid (prefix co-)",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "cooperar",
+    "split": "co-o-pe-rar",
+    "syllables": [
+      "co",
+      "o",
+      "pe",
+      "rar"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "co-o-pe-rar",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "chiita",
+    "split": "chi-i-ta",
+    "syllables": [
+      "chi",
+      "i",
+      "ta"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ii hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "duunviro",
+    "split": "du-un-vi-ro",
+    "syllables": [
+      "du",
+      "un",
+      "vi",
+      "ro"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "uu hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "azahar",
+    "split": "a-za-har",
+    "syllables": [
+      "a",
+      "za",
+      "har"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-a hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "dehesa",
+    "split": "de-he-sa",
+    "syllables": [
+      "de",
+      "he",
+      "sa"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "e-e hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "rehén",
+    "split": "re-hén",
+    "syllables": [
+      "re",
+      "hén"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h does not break e-é hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "vehículo",
+    "split": "ve-hí-cu-lo",
+    "syllables": [
+      "ve",
+      "hí",
+      "cu",
+      "lo"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h does not break e-í hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "búho",
+    "split": "bú-ho",
+    "syllables": [
+      "bú",
+      "ho"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h does not break ú-o hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "prohíbo",
+    "split": "pro-hí-bo",
+    "syllables": [
+      "pro",
+      "hí",
+      "bo"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h does not break o-í hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "prohíben",
+    "split": "pro-hí-ben",
+    "syllables": [
+      "pro",
+      "hí",
+      "ben"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "rehúso",
+    "split": "re-hú-so",
+    "syllables": [
+      "re",
+      "hú",
+      "so"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "u tonic: re-hú-so",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "rehúsa",
+    "split": "re-hú-sa",
+    "syllables": [
+      "re",
+      "hú",
+      "sa"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "rehúyen",
+    "split": "re-hú-yen",
+    "syllables": [
+      "re",
+      "hú",
+      "yen"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "rehúyo",
+    "split": "re-hú-yo",
+    "syllables": [
+      "re",
+      "hú",
+      "yo"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "ahínco",
+    "split": "a-hín-co",
+    "syllables": [
+      "a",
+      "hín",
+      "co"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "ahogo",
+    "split": "a-ho-go",
+    "syllables": [
+      "a",
+      "ho",
+      "go"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-ho-go",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "ahora",
+    "split": "a-ho-ra",
+    "syllables": [
+      "a",
+      "ho",
+      "ra"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-ho-ra",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "ahorro",
+    "split": "a-ho-rro",
+    "syllables": [
+      "a",
+      "ho",
+      "rro"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-ho-rro",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "alcohol",
+    "split": "al-co-hol",
+    "syllables": [
+      "al",
+      "co",
+      "hol"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "o-o hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "albahaca",
+    "split": "al-ba-ha-ca",
+    "syllables": [
+      "al",
+      "ba",
+      "ha",
+      "ca"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-a hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "cacatúa",
+    "split": "ca-ca-tú-a",
+    "syllables": [
+      "ca",
+      "ca",
+      "tú",
+      "a"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ú-a hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "púa",
+    "split": "pú-a",
+    "syllables": [
+      "pú",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ú-a hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "grúa",
+    "split": "grú-a",
+    "syllables": [
+      "grú",
+      "a"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "actúa",
+    "split": "ac-tú-a",
+    "syllables": [
+      "ac",
+      "tú",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ú-a hiatus",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "continúa",
+    "split": "con-ti-nú-a",
+    "syllables": [
+      "con",
+      "ti",
+      "nú",
+      "a"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "evalúa",
+    "split": "e-va-lú-a",
+    "syllables": [
+      "e",
+      "va",
+      "lú",
+      "a"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 5,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "insinúa",
+    "split": "in-si-nú-a",
+    "syllables": [
+      "in",
+      "si",
+      "nú",
+      "a"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus"
+    ]
+  },
+  {
+    "word": "bahía",
+    "split": "ba-hí-a",
+    "syllables": [
+      "ba",
+      "hí",
+      "a"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h + í-a hiatus",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "ahijado",
+    "split": "ahi-ja-do",
+    "syllables": [
+      "ahi",
+      "ja",
+      "do"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h does not break ai diphthong",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "ahumar",
+    "split": "ahu-mar",
+    "syllables": [
+      "ahu",
+      "mar"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "h does not break au diphthong",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "desahucio",
+    "split": "de-sahu-cio",
+    "syllables": [
+      "de",
+      "sahu",
+      "cio"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "de-sahu-cio: au and io diphthongs",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "cohibir",
+    "split": "cohi-bir",
+    "syllables": [
+      "cohi",
+      "bir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "oi diphthong across h",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "prohibir",
+    "split": "prohi-bir",
+    "syllables": [
+      "prohi",
+      "bir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "prohibición",
+    "split": "prohi-bi-ción",
+    "syllables": [
+      "prohi",
+      "bi",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 10,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "inhibir",
+    "split": "i-nhi-bir",
+    "syllables": [
+      "i",
+      "nhi",
+      "bir"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "i-nhi-bir",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "inhalar",
+    "split": "i-nha-lar",
+    "syllables": [
+      "i",
+      "nha",
+      "lar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "inherente",
+    "split": "i-nhe-ren-te",
+    "syllables": [
+      "i",
+      "nhe",
+      "ren",
+      "te"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "adhesivo",
+    "split": "a-dhe-si-vo",
+    "syllables": [
+      "a",
+      "dhe",
+      "si",
+      "vo"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-dhe-si-vo",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "adherir",
+    "split": "a-dhe-rir",
+    "syllables": [
+      "a",
+      "dhe",
+      "rir"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-dhe-rir",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "adherencia",
+    "split": "a-dhe-ren-cia",
+    "syllables": [
+      "a",
+      "dhe",
+      "ren",
+      "cia"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "anhelo",
+    "split": "a-nhe-lo",
+    "syllables": [
+      "a",
+      "nhe",
+      "lo"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "anhelar",
+    "split": "a-nhe-lar",
+    "syllables": [
+      "a",
+      "nhe",
+      "lar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "deshacer",
+    "split": "des-ha-cer",
+    "syllables": [
+      "des",
+      "ha",
+      "cer"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "de-sha-cer"
+    ],
+    "obsolete": null,
+    "notes": "prefix des- + hacer",
+    "tags": [
+      "h",
+      "prefix"
+    ]
+  },
+  {
+    "word": "deshecho",
+    "split": "des-he-cho",
+    "syllables": [
+      "des",
+      "he",
+      "cho"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "deshielo",
+    "split": "des-hie-lo",
+    "syllables": [
+      "des",
+      "hie",
+      "lo"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "des-hie-lo",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "deshidratar",
+    "split": "des-hi-dra-tar",
+    "syllables": [
+      "des",
+      "hi",
+      "dra",
+      "tar"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "exhalar",
+    "split": "ex-ha-lar",
+    "syllables": [
+      "ex",
+      "ha",
+      "lar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "x before silent h is coda",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "exhibir",
+    "split": "ex-hi-bir",
+    "syllables": [
+      "ex",
+      "hi",
+      "bir"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "x before silent h is coda",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "exhortar",
+    "split": "ex-hor-tar",
+    "syllables": [
+      "ex",
+      "hor",
+      "tar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "x before silent h is coda",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "exhumar",
+    "split": "ex-hu-mar",
+    "syllables": [
+      "ex",
+      "hu",
+      "mar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "x before silent h is coda",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "exhausto",
+    "split": "ex-haus-to",
+    "syllables": [
+      "ex",
+      "haus",
+      "to"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "x before silent h is coda",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "inhumar",
+    "split": "i-nhu-mar",
+    "syllables": [
+      "i",
+      "nhu",
+      "mar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "n before silent h follows the general rule",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "inhóspito",
+    "split": "i-nhós-pi-to",
+    "syllables": [
+      "i",
+      "nhós",
+      "pi",
+      "to"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ó",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "i-nhós-pi-to",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "rehacer",
+    "split": "re-ha-cer",
+    "syllables": [
+      "re",
+      "ha",
+      "cer"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "rehogar",
+    "split": "re-ho-gar",
+    "syllables": [
+      "re",
+      "ho",
+      "gar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "rehusar",
+    "split": "rehu-sar",
+    "syllables": [
+      "rehu",
+      "sar"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "rehu-sar: eu diphthong in infinitive",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "rehuir",
+    "split": "re-huir",
+    "syllables": [
+      "re",
+      "huir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "re-hu-ir"
+    ],
+    "obsolete": null,
+    "notes": "re-huir; alternative re-hu-ir",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "vihuela",
+    "split": "vi-hue-la",
+    "syllables": [
+      "vi",
+      "hue",
+      "la"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "vi-hue-la",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "zanahoria",
+    "split": "za-na-ho-ria",
+    "syllables": [
+      "za",
+      "na",
+      "ho",
+      "ria"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "h"
+    ]
+  },
+  {
+    "word": "búhos",
+    "split": "bú-hos",
+    "syllables": [
+      "bú",
+      "hos"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "hiatus",
+      "h"
+    ]
+  },
+  {
+    "word": "plato",
+    "split": "pla-to",
+    "syllables": [
+      "pla",
+      "to"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pl onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "playa",
+    "split": "pla-ya",
+    "syllables": [
+      "pla",
+      "ya"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "plaza",
+    "split": "pla-za",
+    "syllables": [
+      "pla",
+      "za"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "pluma",
+    "split": "plu-ma",
+    "syllables": [
+      "plu",
+      "ma"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "pleno",
+    "split": "ple-no",
+    "syllables": [
+      "ple",
+      "no"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "premio",
+    "split": "pre-mio",
+    "syllables": [
+      "pre",
+      "mio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "pronto",
+    "split": "pron-to",
+    "syllables": [
+      "pron",
+      "to"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "prueba",
+    "split": "prue-ba",
+    "syllables": [
+      "prue",
+      "ba"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "padre",
+    "split": "pa-dre",
+    "syllables": [
+      "pa",
+      "dre"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "dr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "madre",
+    "split": "ma-dre",
+    "syllables": [
+      "ma",
+      "dre"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "ladrón",
+    "split": "la-drón",
+    "syllables": [
+      "la",
+      "drón"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "piedra",
+    "split": "pie-dra",
+    "syllables": [
+      "pie",
+      "dra"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "trigo",
+    "split": "tri-go",
+    "syllables": [
+      "tri",
+      "go"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "tr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "tren",
+    "split": "tren",
+    "syllables": [
+      "tren"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "triste",
+    "split": "tris-te",
+    "syllables": [
+      "tris",
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "brazo",
+    "split": "bra-zo",
+    "syllables": [
+      "bra",
+      "zo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "br onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "hombre",
+    "split": "hom-bre",
+    "syllables": [
+      "hom",
+      "bre"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "m coda + br onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "hambre",
+    "split": "ham-bre",
+    "syllables": [
+      "ham",
+      "bre"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "sombra",
+    "split": "som-bra",
+    "syllables": [
+      "som",
+      "bra"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "cumbre",
+    "split": "cum-bre",
+    "syllables": [
+      "cum",
+      "bre"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "grande",
+    "split": "gran-de",
+    "syllables": [
+      "gran",
+      "de"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "gr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "gris",
+    "split": "gris",
+    "syllables": [
+      "gris"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "grupo",
+    "split": "gru-po",
+    "syllables": [
+      "gru",
+      "po"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "fruta",
+    "split": "fru-ta",
+    "syllables": [
+      "fru",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "fr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "fresa",
+    "split": "fre-sa",
+    "syllables": [
+      "fre",
+      "sa"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "fresco",
+    "split": "fres-co",
+    "syllables": [
+      "fres",
+      "co"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "s coda + fr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "clase",
+    "split": "cla-se",
+    "syllables": [
+      "cla",
+      "se"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "cl onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "clima",
+    "split": "cli-ma",
+    "syllables": [
+      "cli",
+      "ma"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "club",
+    "split": "club",
+    "syllables": [
+      "club"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "flor",
+    "split": "flor",
+    "syllables": [
+      "flor"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "fl onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "flaco",
+    "split": "fla-co",
+    "syllables": [
+      "fla",
+      "co"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "blusa",
+    "split": "blu-sa",
+    "syllables": [
+      "blu",
+      "sa"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "bl onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "blanco",
+    "split": "blan-co",
+    "syllables": [
+      "blan",
+      "co"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "n coda + bl onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "tabla",
+    "split": "ta-bla",
+    "syllables": [
+      "ta",
+      "bla"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "pueblo",
+    "split": "pue-blo",
+    "syllables": [
+      "pue",
+      "blo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "diablo",
+    "split": "dia-blo",
+    "syllables": [
+      "dia",
+      "blo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "drama",
+    "split": "dra-ma",
+    "syllables": [
+      "dra",
+      "ma"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "dr onset",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "droga",
+    "split": "dro-ga",
+    "syllables": [
+      "dro",
+      "ga"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "atlas",
+    "split": "at-las",
+    "syllables": [
+      "at",
+      "las"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [
+      "a-tlas"
+    ],
+    "obsolete": null,
+    "notes": "tl: default at-las; a-tlas also valid",
+    "tags": [
+      "cluster",
+      "tl"
+    ]
+  },
+  {
+    "word": "atleta",
+    "split": "at-le-ta",
+    "syllables": [
+      "at",
+      "le",
+      "ta"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [
+      "a-tle-ta"
+    ],
+    "obsolete": null,
+    "notes": "tl: default at-le-ta; a-tle-ta also valid",
+    "tags": [
+      "cluster",
+      "tl"
+    ]
+  },
+  {
+    "word": "Atlántico",
+    "split": "At-lán-ti-co",
+    "syllables": [
+      "At",
+      "lán",
+      "ti",
+      "co"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [
+      "A-tlán-ti-co"
+    ],
+    "obsolete": null,
+    "notes": "tl: default At-lán-ti-co; A-tlán-ti-co also valid",
+    "tags": [
+      "cluster",
+      "tl"
+    ]
+  },
+  {
+    "word": "abstracto",
+    "split": "abs-trac-to",
+    "syllables": [
+      "abs",
+      "trac",
+      "to"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "abs-trac-to",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "obstruir",
+    "split": "obs-truir",
+    "syllables": [
+      "obs",
+      "truir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "obs-truir",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "construir",
+    "split": "cons-truir",
+    "syllables": [
+      "cons",
+      "truir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "cons-truir",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "instruir",
+    "split": "ins-truir",
+    "syllables": [
+      "ins",
+      "truir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ins-truir",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "destruir",
+    "split": "des-truir",
+    "syllables": [
+      "des",
+      "truir"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "des-truir",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "instrumento",
+    "split": "ins-tru-men-to",
+    "syllables": [
+      "ins",
+      "tru",
+      "men",
+      "to"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ins-tru-men-to",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "inspirar",
+    "split": "ins-pi-rar",
+    "syllables": [
+      "ins",
+      "pi",
+      "rar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ins-pi-rar",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "constante",
+    "split": "cons-tan-te",
+    "syllables": [
+      "cons",
+      "tan",
+      "te"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "cons-tan-te",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "transporte",
+    "split": "trans-por-te",
+    "syllables": [
+      "trans",
+      "por",
+      "te"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "trans-por-te",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "perspectiva",
+    "split": "pers-pec-ti-va",
+    "syllables": [
+      "pers",
+      "pec",
+      "ti",
+      "va"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pers-pec-ti-va",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "istmo",
+    "split": "ist-mo",
+    "syllables": [
+      "ist",
+      "mo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ist-mo",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "himno",
+    "split": "him-no",
+    "syllables": [
+      "him",
+      "no"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "him-no",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "hipnosis",
+    "split": "hip-no-sis",
+    "syllables": [
+      "hip",
+      "no",
+      "sis"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "hip-no-sis",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "perdonar",
+    "split": "per-do-nar",
+    "syllables": [
+      "per",
+      "do",
+      "nar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "per-do-nar",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "recinto",
+    "split": "re-cin-to",
+    "syllables": [
+      "re",
+      "cin",
+      "to"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "re-cin-to",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "acción",
+    "split": "ac-ción",
+    "syllables": [
+      "ac",
+      "ción"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ac-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "lección",
+    "split": "lec-ción",
+    "syllables": [
+      "lec",
+      "ción"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "lec-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "dicción",
+    "split": "dic-ción",
+    "syllables": [
+      "dic",
+      "ción"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "dic-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "ficción",
+    "split": "fic-ción",
+    "syllables": [
+      "fic",
+      "ción"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "fic-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "fracción",
+    "split": "frac-ción",
+    "syllables": [
+      "frac",
+      "ción"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 7,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "frac-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "reacción",
+    "split": "re-ac-ción",
+    "syllables": [
+      "re",
+      "ac",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "re-ac-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "satisfacción",
+    "split": "sa-tis-fac-ción",
+    "syllables": [
+      "sa",
+      "tis",
+      "fac",
+      "ción"
+    ],
+    "stress": 4,
+    "accent_syllable": 4,
+    "accent_char": 11,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "sa-tis-fac-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "construcción",
+    "split": "cons-truc-ción",
+    "syllables": [
+      "cons",
+      "truc",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 11,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "cons-truc-ción",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "destrucción",
+    "split": "des-truc-ción",
+    "syllables": [
+      "des",
+      "truc",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 10,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "instrucción",
+    "split": "ins-truc-ción",
+    "syllables": [
+      "ins",
+      "truc",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 10,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "obstrucción",
+    "split": "obs-truc-ción",
+    "syllables": [
+      "obs",
+      "truc",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 10,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "selección",
+    "split": "se-lec-ción",
+    "syllables": [
+      "se",
+      "lec",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "colección",
+    "split": "co-lec-ción",
+    "syllables": [
+      "co",
+      "lec",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "dirección",
+    "split": "di-rec-ción",
+    "syllables": [
+      "di",
+      "rec",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "corrección",
+    "split": "co-rrec-ción",
+    "syllables": [
+      "co",
+      "rrec",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 9,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "perfección",
+    "split": "per-fec-ción",
+    "syllables": [
+      "per",
+      "fec",
+      "ción"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 9,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "conexión",
+    "split": "co-ne-xión",
+    "syllables": [
+      "co",
+      "ne",
+      "xión"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "x = ks coda",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "reflexión",
+    "split": "re-fle-xión",
+    "syllables": [
+      "re",
+      "fle",
+      "xión"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "complexión",
+    "split": "com-ple-xión",
+    "syllables": [
+      "com",
+      "ple",
+      "xión"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 9,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "anexión",
+    "split": "a-ne-xión",
+    "syllables": [
+      "a",
+      "ne",
+      "xión"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "cluster"
+    ]
+  },
+  {
+    "word": "subrayar",
+    "split": "sub-ra-yar",
+    "syllables": [
+      "sub",
+      "ra",
+      "yar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "su-bra-yar"
+    ],
+    "obsolete": null,
+    "notes": "prefix sub- + rayar; su-bra-yar also valid",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "sublunar",
+    "split": "sub-lu-nar",
+    "syllables": [
+      "sub",
+      "lu",
+      "nar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "su-blu-nar"
+    ],
+    "obsolete": null,
+    "notes": "prefix sub- + lunar; su-blu-nar also valid",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "postromántico",
+    "split": "post-ro-mán-ti-co",
+    "syllables": [
+      "post",
+      "ro",
+      "mán",
+      "ti",
+      "co"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 8,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [
+      "pos-tro-mán-ti-co"
+    ],
+    "obsolete": null,
+    "notes": "prefix post- + romántico; pos-tro-... also valid",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "ciudadrealeño",
+    "split": "ciudad-re-a-le-ño",
+    "syllables": [
+      "ciudad",
+      "re",
+      "a",
+      "le",
+      "ño"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [
+      "ciu-da-dre-a-le-ño"
+    ],
+    "obsolete": null,
+    "notes": "compound; ciu-da-dre-a-le-ño also valid",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "subalterno",
+    "split": "su-bal-ter-no",
+    "syllables": [
+      "su",
+      "bal",
+      "ter",
+      "no"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "su-bal-ter-no",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "suboficial",
+    "split": "su-bo-fi-cial",
+    "syllables": [
+      "su",
+      "bo",
+      "fi",
+      "cial"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "su-bo-fi-cial",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "subordinado",
+    "split": "su-bor-di-na-do",
+    "syllables": [
+      "su",
+      "bor",
+      "di",
+      "na",
+      "do"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "su-bor-di-na-do",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "subestimar",
+    "split": "su-bes-ti-mar",
+    "syllables": [
+      "su",
+      "bes",
+      "ti",
+      "mar"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "su-bes-ti-mar",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "sobrehumano",
+    "split": "so-brehu-ma-no",
+    "syllables": [
+      "so",
+      "brehu",
+      "ma",
+      "no"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [
+      "so-bre-hu-ma-no"
+    ],
+    "obsolete": null,
+    "notes": "so-brehu-ma-no; so-bre-hu-ma-no also valid (prefix sobre-)",
+    "tags": [
+      "prefix",
+      "h"
+    ]
+  },
+  {
+    "word": "sobrenatural",
+    "split": "so-bre-na-tu-ral",
+    "syllables": [
+      "so",
+      "bre",
+      "na",
+      "tu",
+      "ral"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "so-bre-na-tu-ral",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "sobrevivir",
+    "split": "so-bre-vi-vir",
+    "syllables": [
+      "so",
+      "bre",
+      "vi",
+      "vir"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "so-bre-vi-vir",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "extraterrestre",
+    "split": "ex-tra-te-rres-tre",
+    "syllables": [
+      "ex",
+      "tra",
+      "te",
+      "rres",
+      "tre"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ex-tra-te-rres-tre",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "extraordinario",
+    "split": "ex-tra-or-di-na-rio",
+    "syllables": [
+      "ex",
+      "tra",
+      "or",
+      "di",
+      "na",
+      "rio"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ex-tra-or-di-na-rio: a-o hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "extraoficial",
+    "split": "ex-tra-o-fi-cial",
+    "syllables": [
+      "ex",
+      "tra",
+      "o",
+      "fi",
+      "cial"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ex-tra-o-fi-cial",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "contraatacar",
+    "split": "con-tra-a-ta-car",
+    "syllables": [
+      "con",
+      "tra",
+      "a",
+      "ta",
+      "car"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "con-tra-a-ta-car: a-a hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "contraorden",
+    "split": "con-tra-or-den",
+    "syllables": [
+      "con",
+      "tra",
+      "or",
+      "den"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "con-tra-or-den",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "antiimperialista",
+    "split": "an-ti-im-pe-ria-lis-ta",
+    "syllables": [
+      "an",
+      "ti",
+      "im",
+      "pe",
+      "ria",
+      "lis",
+      "ta"
+    ],
+    "stress": 6,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "an-ti-im-pe-ria-lis-ta: ii hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "antiinflamatorio",
+    "split": "an-ti-in-fla-ma-to-rio",
+    "syllables": [
+      "an",
+      "ti",
+      "in",
+      "fla",
+      "ma",
+      "to",
+      "rio"
+    ],
+    "stress": 6,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "an-ti-in-fla-ma-to-rio: ii hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "antiaéreo",
+    "split": "an-ti-a-é-re-o",
+    "syllables": [
+      "an",
+      "ti",
+      "a",
+      "é",
+      "re",
+      "o"
+    ],
+    "stress": 4,
+    "accent_syllable": 4,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "anti- + aéreo: i-a and a-é hiatos",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "autoestima",
+    "split": "au-to-es-ti-ma",
+    "syllables": [
+      "au",
+      "to",
+      "es",
+      "ti",
+      "ma"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "au-to-es-ti-ma: o-e hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "autoescuela",
+    "split": "au-to-es-cue-la",
+    "syllables": [
+      "au",
+      "to",
+      "es",
+      "cue",
+      "la"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "au-to-es-cue-la",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "autopista",
+    "split": "au-to-pis-ta",
+    "syllables": [
+      "au",
+      "to",
+      "pis",
+      "ta"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "au-to-pis-ta",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "automóvil",
+    "split": "au-to-mó-vil",
+    "syllables": [
+      "au",
+      "to",
+      "mó",
+      "vil"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "au-to-mó-vil",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "aeropuerto",
+    "split": "a-e-ro-puer-to",
+    "syllables": [
+      "a",
+      "e",
+      "ro",
+      "puer",
+      "to"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "a-e-ro-puer-to",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "reestructurar",
+    "split": "re-es-truc-tu-rar",
+    "syllables": [
+      "re",
+      "es",
+      "truc",
+      "tu",
+      "rar"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "re-es-truc-tu-rar: e-e hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "reinstalar",
+    "split": "reins-ta-lar",
+    "syllables": [
+      "reins",
+      "ta",
+      "lar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "re-ins-ta-lar"
+    ],
+    "obsolete": null,
+    "notes": "reins-ta-lar; re-ins-ta-lar morphological alternative",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "reincorporar",
+    "split": "rein-cor-po-rar",
+    "syllables": [
+      "rein",
+      "cor",
+      "po",
+      "rar"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [
+      "re-in-cor-po-rar"
+    ],
+    "obsolete": null,
+    "notes": "rein-cor-po-rar; re-in-cor-po-rar morphological alternative",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "coordinador",
+    "split": "co-or-di-na-dor",
+    "syllables": [
+      "co",
+      "or",
+      "di",
+      "na",
+      "dor"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "co-or-di-na-dor: o-o hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "coexistir",
+    "split": "co-e-xis-tir",
+    "syllables": [
+      "co",
+      "e",
+      "xis",
+      "tir"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "co-e-xis-tir: o-e hiatus",
+    "tags": [
+      "prefix",
+      "hiatus"
+    ]
+  },
+  {
+    "word": "bienestar",
+    "split": "bie-nes-tar",
+    "syllables": [
+      "bie",
+      "nes",
+      "tar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "bie-nes-tar",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "malestar",
+    "split": "ma-les-tar",
+    "syllables": [
+      "ma",
+      "les",
+      "tar"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "ma-les-tar",
+    "tags": [
+      "prefix"
+    ]
+  },
+  {
+    "word": "el",
+    "split": "el",
+    "syllables": [
+      "el"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "article",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "él",
+    "split": "él",
+    "syllables": [
+      "él"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "é",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pronoun",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "tu",
+    "split": "tu",
+    "syllables": [
+      "tu"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "possessive",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "tú",
+    "split": "tú",
+    "syllables": [
+      "tú"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pronoun",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "mi",
+    "split": "mi",
+    "syllables": [
+      "mi"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "possessive",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "mí",
+    "split": "mí",
+    "syllables": [
+      "mí"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pronoun",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "si",
+    "split": "si",
+    "syllables": [
+      "si"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "conditional",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "sí",
+    "split": "sí",
+    "syllables": [
+      "sí"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "affirmation/reflexive",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "se",
+    "split": "se",
+    "syllables": [
+      "se"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pronoun",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "sé",
+    "split": "sé",
+    "syllables": [
+      "sé"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "verb saber/ser",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "de",
+    "split": "de",
+    "syllables": [
+      "de"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "preposition",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "dé",
+    "split": "dé",
+    "syllables": [
+      "dé"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "verb dar",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "te",
+    "split": "te",
+    "syllables": [
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pronoun",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "té",
+    "split": "té",
+    "syllables": [
+      "té"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "beverage",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "mas",
+    "split": "mas",
+    "syllables": [
+      "mas"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "conjunction 'but'",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "más",
+    "split": "más",
+    "syllables": [
+      "más"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "adverb",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "aun",
+    "split": "aun",
+    "syllables": [
+      "aun"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "'incluso'",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "solo",
+    "split": "so-lo",
+    "syllables": [
+      "so",
+      "lo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "RAE 2010: no accent",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "sólo",
+    "split": "só-lo",
+    "syllables": [
+      "só",
+      "lo"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; RAE 2010 recommends solo",
+    "tags": [
+      "diacritic",
+      "disputed"
+    ]
+  },
+  {
+    "word": "este",
+    "split": "es-te",
+    "syllables": [
+      "es",
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "éste",
+    "split": "és-te",
+    "syllables": [
+      "és",
+      "te"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; RAE 2010 recommends este",
+    "tags": [
+      "diacritic",
+      "disputed"
+    ]
+  },
+  {
+    "word": "esta",
+    "split": "es-ta",
+    "syllables": [
+      "es",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "ésta",
+    "split": "és-ta",
+    "syllables": [
+      "és",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy",
+    "tags": [
+      "diacritic",
+      "disputed"
+    ]
+  },
+  {
+    "word": "ese",
+    "split": "e-se",
+    "syllables": [
+      "e",
+      "se"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "ése",
+    "split": "é-se",
+    "syllables": [
+      "é",
+      "se"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy",
+    "tags": [
+      "diacritic",
+      "disputed"
+    ]
+  },
+  {
+    "word": "aquel",
+    "split": "a-quel",
+    "syllables": [
+      "a",
+      "quel"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "aquél",
+    "split": "a-quél",
+    "syllables": [
+      "a",
+      "quél"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy",
+    "tags": [
+      "diacritic",
+      "disputed"
+    ]
+  },
+  {
+    "word": "aquella",
+    "split": "a-que-lla",
+    "syllables": [
+      "a",
+      "que",
+      "lla"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "aquélla",
+    "split": "a-qué-lla",
+    "syllables": [
+      "a",
+      "qué",
+      "lla"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy",
+    "tags": [
+      "diacritic",
+      "disputed"
+    ]
+  },
+  {
+    "word": "quien",
+    "split": "quien",
+    "syllables": [
+      "quien"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "quién",
+    "split": "quién",
+    "syllables": [
+      "quién"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "quienes",
+    "split": "quie-nes",
+    "syllables": [
+      "quie",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "quiénes",
+    "split": "quié-nes",
+    "syllables": [
+      "quié",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "que",
+    "split": "que",
+    "syllables": [
+      "que"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "qué",
+    "split": "qué",
+    "syllables": [
+      "qué"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "é",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cual",
+    "split": "cual",
+    "syllables": [
+      "cual"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuál",
+    "split": "cuál",
+    "syllables": [
+      "cuál"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuales",
+    "split": "cua-les",
+    "syllables": [
+      "cua",
+      "les"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuáles",
+    "split": "cuá-les",
+    "syllables": [
+      "cuá",
+      "les"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "como",
+    "split": "co-mo",
+    "syllables": [
+      "co",
+      "mo"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cómo",
+    "split": "có-mo",
+    "syllables": [
+      "có",
+      "mo"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuando",
+    "split": "cuan-do",
+    "syllables": [
+      "cuan",
+      "do"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuándo",
+    "split": "cuán-do",
+    "syllables": [
+      "cuán",
+      "do"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "donde",
+    "split": "don-de",
+    "syllables": [
+      "don",
+      "de"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "dónde",
+    "split": "dón-de",
+    "syllables": [
+      "dón",
+      "de"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuanto",
+    "split": "cuan-to",
+    "syllables": [
+      "cuan",
+      "to"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuánto",
+    "split": "cuán-to",
+    "syllables": [
+      "cuán",
+      "to"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuanta",
+    "split": "cuan-ta",
+    "syllables": [
+      "cuan",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuánta",
+    "split": "cuán-ta",
+    "syllables": [
+      "cuán",
+      "ta"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuantos",
+    "split": "cuan-tos",
+    "syllables": [
+      "cuan",
+      "tos"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuántos",
+    "split": "cuán-tos",
+    "syllables": [
+      "cuán",
+      "tos"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuantas",
+    "split": "cuan-tas",
+    "syllables": [
+      "cuan",
+      "tas"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "cuántas",
+    "split": "cuán-tas",
+    "syllables": [
+      "cuán",
+      "tas"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "porque",
+    "split": "por-que",
+    "syllables": [
+      "por",
+      "que"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "conjunction",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "porqué",
+    "split": "por-qué",
+    "syllables": [
+      "por",
+      "qué"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "noun",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "conque",
+    "split": "con-que",
+    "syllables": [
+      "con",
+      "que"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "conjunction",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "adonde",
+    "split": "a-don-de",
+    "syllables": [
+      "a",
+      "don",
+      "de"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "adónde",
+    "split": "a-dón-de",
+    "syllables": [
+      "a",
+      "dón",
+      "de"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "interrogative",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "ninguno",
+    "split": "nin-gu-no",
+    "syllables": [
+      "nin",
+      "gu",
+      "no"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "alguno",
+    "split": "al-gu-no",
+    "syllables": [
+      "al",
+      "gu",
+      "no"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "tampoco",
+    "split": "tam-po-co",
+    "syllables": [
+      "tam",
+      "po",
+      "co"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "diacritic"
+    ]
+  },
+  {
+    "word": "guion",
+    "split": "guion",
+    "syllables": [
+      "guion"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "gui-ón",
+    "notes": "RAE 2010: monosyllable, no accent; guión obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "truhan",
+    "split": "truhan",
+    "syllables": [
+      "truhan"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "tru-hán",
+    "notes": "RAE 2010: monosyllable, no accent; truhán obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "ion",
+    "split": "ion",
+    "syllables": [
+      "ion"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "i-ón",
+    "notes": "RAE 2010: no accent; ión obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "Sion",
+    "split": "Sion",
+    "syllables": [
+      "Sion"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "Si-ón",
+    "notes": "RAE 2010: no accent; Sión obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "fie",
+    "split": "fie",
+    "syllables": [
+      "fie"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "fi-é",
+    "notes": "RAE 2010: no accent; fié obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "fio",
+    "split": "fio",
+    "syllables": [
+      "fio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "fi-ó",
+    "notes": "RAE 2010: no accent; fió obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "lio",
+    "split": "lio",
+    "syllables": [
+      "lio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "li-ó",
+    "notes": "RAE 2010: no accent; lió obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "lie",
+    "split": "lie",
+    "syllables": [
+      "lie"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "li-é",
+    "notes": "RAE 2010: no accent; lié obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "crie",
+    "split": "crie",
+    "syllables": [
+      "crie"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "cri-é",
+    "notes": "RAE 2010: no accent; crié obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "crio",
+    "split": "crio",
+    "syllables": [
+      "crio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "cri-ó",
+    "notes": "RAE 2010: no accent; crió obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "guie",
+    "split": "guie",
+    "syllables": [
+      "guie"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "gui-é",
+    "notes": "RAE 2010: no accent; guié obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "guio",
+    "split": "guio",
+    "syllables": [
+      "guio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "gui-ó",
+    "notes": "RAE 2010: no accent; guió obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "hui",
+    "split": "hui",
+    "syllables": [
+      "hui"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "hu-í",
+    "notes": "RAE 2010: no accent; huí obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "rio",
+    "split": "rio",
+    "syllables": [
+      "rio"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "ri-ó",
+    "notes": "RAE 2010: no accent; rió obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "riais",
+    "split": "riais",
+    "syllables": [
+      "riais"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "ri-áis",
+    "notes": "RAE 2010: no accent; riáis obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "liais",
+    "split": "liais",
+    "syllables": [
+      "liais"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "li-áis",
+    "notes": "RAE 2010: no accent; liáis obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "fiais",
+    "split": "fiais",
+    "syllables": [
+      "fiais"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "fi-áis",
+    "notes": "RAE 2010: no accent; fiáis obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "fieis",
+    "split": "fieis",
+    "syllables": [
+      "fieis"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "fi-éis",
+    "notes": "RAE 2010: no accent; fiéis obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "guiais",
+    "split": "guiais",
+    "syllables": [
+      "guiais"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "gui-áis",
+    "notes": "RAE 2010: no accent; guiáis obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "guieis",
+    "split": "guieis",
+    "syllables": [
+      "guieis"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": "gui-éis",
+    "notes": "RAE 2010: no accent; guiéis obsolete",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "híbrido",
+    "split": "hí-bri-do",
+    "syllables": [
+      "hí",
+      "bri",
+      "do"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "always accented; hí-bri-do",
+    "tags": [
+      "disputed"
+    ]
+  },
+  {
+    "word": "truhán",
+    "split": "tru-hán",
+    "syllables": [
+      "tru",
+      "hán"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current truhan",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "guión",
+    "split": "gui-ón",
+    "syllables": [
+      "gui",
+      "ón"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current guion",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "ión",
+    "split": "i-ón",
+    "syllables": [
+      "i",
+      "ón"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current ion",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "Sión",
+    "split": "Si-ón",
+    "syllables": [
+      "Si",
+      "ón"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current Sion",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "fié",
+    "split": "fi-é",
+    "syllables": [
+      "fi",
+      "é"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current fie",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "fió",
+    "split": "fi-ó",
+    "syllables": [
+      "fi",
+      "ó"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current fio",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "lió",
+    "split": "li-ó",
+    "syllables": [
+      "li",
+      "ó"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current lio",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "lié",
+    "split": "li-é",
+    "syllables": [
+      "li",
+      "é"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current lie",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "crié",
+    "split": "cri-é",
+    "syllables": [
+      "cri",
+      "é"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current crie",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "crió",
+    "split": "cri-ó",
+    "syllables": [
+      "cri",
+      "ó"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current crio",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "huí",
+    "split": "hu-í",
+    "syllables": [
+      "hu",
+      "í"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "í",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current hui",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "rió",
+    "split": "ri-ó",
+    "syllables": [
+      "ri",
+      "ó"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current rio",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "riáis",
+    "split": "ri-áis",
+    "syllables": [
+      "ri",
+      "áis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current riais",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "liáis",
+    "split": "li-áis",
+    "syllables": [
+      "li",
+      "áis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current liais",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "fiáis",
+    "split": "fi-áis",
+    "syllables": [
+      "fi",
+      "áis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current fiais",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "fiéis",
+    "split": "fi-éis",
+    "syllables": [
+      "fi",
+      "éis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current fieis",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "guiáis",
+    "split": "gui-áis",
+    "syllables": [
+      "gui",
+      "áis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "á",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current guiais",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "guiéis",
+    "split": "gui-éis",
+    "syllables": [
+      "gui",
+      "éis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current guieis",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "guié",
+    "split": "gui-é",
+    "syllables": [
+      "gui",
+      "é"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current guie",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "guió",
+    "split": "gui-ó",
+    "syllables": [
+      "gui",
+      "ó"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ó",
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "legacy; current guio",
+    "tags": [
+      "disputed",
+      "legacy"
+    ]
+  },
+  {
+    "word": "y",
+    "split": "y",
+    "syllables": [
+      "y"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "conjunction",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "rey",
+    "split": "rey",
+    "syllables": [
+      "rey"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "y is a final glide",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "muy",
+    "split": "muy",
+    "syllables": [
+      "muy"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "uy",
+    "split": "uy",
+    "syllables": [
+      "uy"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "hoy",
+    "split": "hoy",
+    "syllables": [
+      "hoy"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "hay",
+    "split": "hay",
+    "syllables": [
+      "hay"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "soy",
+    "split": "soy",
+    "syllables": [
+      "soy"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "doy",
+    "split": "doy",
+    "syllables": [
+      "doy"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "voy",
+    "split": "voy",
+    "syllables": [
+      "voy"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "estoy",
+    "split": "es-toy",
+    "syllables": [
+      "es",
+      "toy"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "es-toy; aguda ending -y: no accent",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "convoy",
+    "split": "con-voy",
+    "syllables": [
+      "con",
+      "voy"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "esquiar",
+    "split": "es-quiar",
+    "syllables": [
+      "es",
+      "quiar"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "es-quiar; qu onset",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "guionista",
+    "split": "guio-nis-ta",
+    "syllables": [
+      "guio",
+      "nis",
+      "ta"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "guio-nis-ta",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "gubernativo",
+    "split": "gu-ber-na-ti-vo",
+    "syllables": [
+      "gu",
+      "ber",
+      "na",
+      "ti",
+      "vo"
+    ],
+    "stress": 4,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "gu-ber-na-ti-vo; gu = /g/",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "guitarra",
+    "split": "gui-ta-rra",
+    "syllables": [
+      "gui",
+      "ta",
+      "rra"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "gui-ta-rra",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "guerra",
+    "split": "gue-rra",
+    "syllables": [
+      "gue",
+      "rra"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "gue-rra; gu = /g/",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "güero",
+    "split": "güe-ro",
+    "syllables": [
+      "güe",
+      "ro"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "güe-ro",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "pingüe",
+    "split": "pin-güe",
+    "syllables": [
+      "pin",
+      "güe"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "pin-güe",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "güisqui",
+    "split": "güis-qui",
+    "syllables": [
+      "güis",
+      "qui"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "güis-qui",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "whisky",
+    "split": "whis-ky",
+    "syllables": [
+      "whis",
+      "ky"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "loanword; written without accent despite llana ending -y",
+    "tags": [
+      "edge",
+      "disputed"
+    ]
+  },
+  {
+    "word": "yogur",
+    "split": "yo-gur",
+    "syllables": [
+      "yo",
+      "gur"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "yogurt",
+    "split": "yo-gurt",
+    "syllables": [
+      "yo",
+      "gurt"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "iceberg",
+    "split": "i-ce-berg",
+    "syllables": [
+      "i",
+      "ce",
+      "berg"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "accésit",
+    "split": "ac-cé-sit",
+    "syllables": [
+      "ac",
+      "cé",
+      "sit"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "déficit",
+    "split": "dé-fi-cit",
+    "syllables": [
+      "dé",
+      "fi",
+      "cit"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "superávit",
+    "split": "su-pe-rá-vit",
+    "syllables": [
+      "su",
+      "pe",
+      "rá",
+      "vit"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "hábitat",
+    "split": "há-bi-tat",
+    "syllables": [
+      "há",
+      "bi",
+      "tat"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "currículum",
+    "split": "cu-rrí-cu-lum",
+    "syllables": [
+      "cu",
+      "rrí",
+      "cu",
+      "lum"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 5,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "pódcast",
+    "split": "pód-cast",
+    "syllables": [
+      "pód",
+      "cast"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "web",
+    "split": "web",
+    "syllables": [
+      "web"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "monosilaba",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "fútbol",
+    "split": "fút-bol",
+    "syllables": [
+      "fút",
+      "bol"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ú",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "béisbol",
+    "split": "béis-bol",
+    "syllables": [
+      "béis",
+      "bol"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "é",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "baloncesto",
+    "split": "ba-lon-ces-to",
+    "syllables": [
+      "ba",
+      "lon",
+      "ces",
+      "to"
+    ],
+    "stress": 3,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "vídeo",
+    "split": "ví-de-o",
+    "syllables": [
+      "ví",
+      "de",
+      "o"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "video",
+    "split": "vi-de-o",
+    "syllables": [
+      "vi",
+      "de",
+      "o"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "ítem",
+    "split": "í-tem",
+    "syllables": [
+      "í",
+      "tem"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "ítems",
+    "split": "í-tems",
+    "syllables": [
+      "í",
+      "tems"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 1,
+    "accent": "í",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "cárdigan",
+    "split": "cár-di-gan",
+    "syllables": [
+      "cár",
+      "di",
+      "gan"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "cártel",
+    "split": "cár-tel",
+    "syllables": [
+      "cár",
+      "tel"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "cartel",
+    "split": "car-tel",
+    "syllables": [
+      "car",
+      "tel"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "móvil",
+    "split": "mó-vil",
+    "syllables": [
+      "mó",
+      "vil"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "móviles",
+    "split": "mó-vi-les",
+    "syllables": [
+      "mó",
+      "vi",
+      "les"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "ó",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "espontáneo",
+    "split": "es-pon-tá-ne-o",
+    "syllables": [
+      "es",
+      "pon",
+      "tá",
+      "ne",
+      "o"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 7,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "espontaneidad",
+    "split": "es-pon-ta-nei-dad",
+    "syllables": [
+      "es",
+      "pon",
+      "ta",
+      "nei",
+      "dad"
+    ],
+    "stress": 5,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "aguda",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "homogéneo",
+    "split": "ho-mo-gé-ne-o",
+    "syllables": [
+      "ho",
+      "mo",
+      "gé",
+      "ne",
+      "o"
+    ],
+    "stress": 3,
+    "accent_syllable": 3,
+    "accent_char": 6,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "heterogéneo",
+    "split": "he-te-ro-gé-ne-o",
+    "syllables": [
+      "he",
+      "te",
+      "ro",
+      "gé",
+      "ne",
+      "o"
+    ],
+    "stress": 4,
+    "accent_syllable": 4,
+    "accent_char": 8,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "análisis",
+    "split": "a-ná-li-sis",
+    "syllables": [
+      "a",
+      "ná",
+      "li",
+      "sis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 3,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "síntesis",
+    "split": "sín-te-sis",
+    "syllables": [
+      "sín",
+      "te",
+      "sis"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "í",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "hipótesis",
+    "split": "hi-pó-te-sis",
+    "syllables": [
+      "hi",
+      "pó",
+      "te",
+      "sis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "ó",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "paréntesis",
+    "split": "pa-rén-te-sis",
+    "syllables": [
+      "pa",
+      "rén",
+      "te",
+      "sis"
+    ],
+    "stress": 2,
+    "accent_syllable": 2,
+    "accent_char": 4,
+    "accent": "é",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "jueves",
+    "split": "jue-ves",
+    "syllables": [
+      "jue",
+      "ves"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "viernes",
+    "split": "vier-nes",
+    "syllables": [
+      "vier",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "sábado",
+    "split": "sá-ba-do",
+    "syllables": [
+      "sá",
+      "ba",
+      "do"
+    ],
+    "stress": 1,
+    "accent_syllable": 1,
+    "accent_char": 2,
+    "accent": "á",
+    "kind": "esdrujula",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "domingo",
+    "split": "do-min-go",
+    "syllables": [
+      "do",
+      "min",
+      "go"
+    ],
+    "stress": 2,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "lunes",
+    "split": "lu-nes",
+    "syllables": [
+      "lu",
+      "nes"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  },
+  {
+    "word": "martes",
+    "split": "mar-tes",
+    "syllables": [
+      "mar",
+      "tes"
+    ],
+    "stress": 1,
+    "accent_syllable": null,
+    "accent_char": null,
+    "accent": null,
+    "kind": "llana",
+    "also_valid": [],
+    "obsolete": null,
+    "notes": "",
+    "tags": [
+      "edge"
+    ]
+  }
+]
