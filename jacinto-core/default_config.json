@@ -300,6 +300,13 @@
 								"state": true,
 								"label": "A ver / haber"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishSeQue",
+								"state": true,
+								"label": "Sé que"
+							}
 						}
 					]
 				}
