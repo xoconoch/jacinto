@@ -255,6 +255,13 @@
 								"state": true,
 								"label": "Concordancia de adjetivo"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPrepositionRegime",
+								"state": true,
+								"label": "Régimen preposicional"
+							}
 						}
 					]
 				}
