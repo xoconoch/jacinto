@@ -3,7 +3,6 @@ use std::collections::VecDeque;
 use std::fmt::Display;
 
 use itertools::Itertools;
-use jacinto_brill::{Chunker, Tagger, brill_tagger, burn_chunker};
 
 use crate::expr::{Expr, ExprExt, FirstMatchOf, Repeating, SequenceExpr};
 use crate::parsers::{Markdown, MarkdownOptions, Parser, PlainEnglish};
@@ -175,9 +174,6 @@ impl Document {
     fn parse(&mut self, dictionary: &impl Dictionary) {
         self.apply_fixups();
 
-        let chunker = burn_chunker();
-        let tagger = brill_tagger();
-
         for sent in self.tokens.iter_sentences_mut() {
             let token_strings: Vec<_> = sent
                 .iter()
@@ -185,33 +181,62 @@ impl Document {
                 .map(|t| t.get_str(&self.source))
                 .collect();
 
-            let token_tags = tagger.tag_sentence(&token_strings);
-            let np_flags = chunker.chunk_sentence(&token_strings, &token_tags);
+            let analyses = crate::pos::analyze_sentence(&token_strings);
+            let np_flags = analyses
+                .as_ref()
+                .map(|analyses| crate::pos::nominal_flags(analyses))
+                .unwrap_or_default();
 
-            // Annotate DictWord metadata
-            let word_sources: Vec<_> = sent
-                .iter()
-                .filter(|t| matches!(t.kind, TokenKind::Word(_)))
-                .map(|t| t.get_ch(&self.source))
-                .collect();
-
-            let mut ti = 0; // Index for token_tags/np_flags (all non-whitespace tokens)
-            let mut wi = 0; // Index for word_sources (only word tokens)
+            let mut ti = 0; // Index for analyses/np_flags (all non-whitespace tokens)
             for token in sent.iter_mut() {
+                let word_source = token.get_ch(&self.source);
                 if let TokenKind::Word(meta) = &mut token.kind {
-                    let word_source = word_sources[wi];
                     let mut found_meta = dictionary
                         .get_word_metadata(word_source)
                         .map(|c| c.into_owned());
 
+                    if let Some(morph) = analyses
+                        .as_ref()
+                        .and_then(|analyses| analyses.get(ti))
+                        .and_then(|analysis| analysis.clone())
+                    {
+                        let mut morph_meta = morph.to_metadata();
+                        found_meta = Some(match found_meta {
+                            Some(dict_meta) => {
+                                // Existing dictionary readings take precedence over the
+                                // tagger's POS assignment; the tagger only fills gaps.
+                                let dict_has_verb = dict_meta.verb.is_some();
+                                let dict_has_noun = dict_meta.noun.is_some();
+
+                                if dict_has_verb && !dict_has_noun {
+                                    morph_meta.noun = None;
+                                    morph_meta.pronoun = None;
+                                    morph_meta.adjective = None;
+                                    morph_meta.determiner = None;
+                                    morph_meta.adverb = None;
+                                    morph_meta.conjunction = None;
+                                    morph_meta.preposition = false;
+                                    morph_meta.pos_tag = Some(jacinto_brill::UPOS::VERB);
+                                } else if dict_has_noun && !dict_has_verb {
+                                    morph_meta.verb = None;
+                                    morph_meta.pos_tag = Some(jacinto_brill::UPOS::NOUN);
+                                }
+
+                                let mut merged = dict_meta.or(&morph_meta);
+                                merged.pos_tag = merged.infer_pos_tag().or(merged.pos_tag);
+                                merged
+                            }
+                            None => morph_meta,
+                        });
+                    }
+
                     if let Some(inner) = &mut found_meta {
-                        inner.pos_tag = token_tags[ti].or_else(|| inner.infer_pos_tag());
-                        inner.np_member = Some(np_flags[ti]);
+                        inner.pos_tag = inner.pos_tag.or_else(|| inner.infer_pos_tag());
+                        inner.np_member = np_flags.get(ti).copied();
                     }
 
                     *meta = found_meta;
                     ti += 1;
-                    wi += 1;
                 } else if !token.kind.is_whitespace() {
                     ti += 1;
                 }

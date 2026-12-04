@@ -9,4 +9,5 @@ pipeline. They are reference material, not user documentation.
   verb morphology.
 - `syllables-spec.md` — Spanish syllabification, stress, and accentuation spec.
 - `corpus-strategy.md` — Spanish QA corpus sources, layout, and gates.
+- `pos-tagging.md` — Spanish POS tagging evaluation and esMorph recommendation.
 - `../harper` upstream attribution remains in `LICENSE` and `README.md`.

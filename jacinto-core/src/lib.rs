@@ -20,6 +20,7 @@ mod number;
 mod offsets;
 pub mod parsers;
 pub mod patterns;
+pub mod pos;
 mod punctuation;
 mod render_markdown;
 mod span;
@@ -39,9 +40,9 @@ pub use case::{Case, CaseIterExt};
 pub use char_string::{CharString, CharStringExt};
 pub use currency::Currency;
 pub use dict_word_metadata::{
-    AdverbData, ConjunctionData, Degree, DeterminerData, Dialect, DialectFlags, DictWordMetadata,
-    Gender, GrammaticalNumber, Language, Mood, NonFiniteVerbForm, NounData, Person, PronounData,
-    SpanishVerbData, Tense, VerbData, VerbForm, VerbFormFlags,
+    AdjectiveData, AdverbData, ConjunctionData, Degree, DeterminerData, Dialect, DialectFlags,
+    DictWordMetadata, Gender, GrammaticalNumber, Language, Mood, NonFiniteVerbForm, NounData,
+    Person, PronounData, SpanishVerbData, Tense, VerbData, VerbForm, VerbFormFlags,
 };
 pub use dict_word_metadata_orthography::{OrthFlags, Orthography};
 pub use document::Document;

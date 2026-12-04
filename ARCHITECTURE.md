@@ -12,8 +12,10 @@ editor integration is Lua and the standard LSP protocol.
 - `jacinto-cli` — a developer tool for inspecting tokens, dictionaries, and lints.
 - `jacinto-dictionary-wordlist` — loads and saves user/workspace dictionaries.
 - `jacinto-typst`, `jacinto-tex` — parsers for prose filetypes.
-- `jacinto-brill`, `jacinto-pos-utils` — POS-tagging primitives retained for
-  future Spanish tagging work.
+- `jacinto-pos-utils` — POS/chunking traits and legacy English models.
+- `esmorph` (crates.io) — Spanish morphological analyzer and POS tagger used by
+  `jacinto-core/src/pos.rs`; English Brill/Burn models are no longer used at
+  runtime.
 
 ## Neovim integration
 

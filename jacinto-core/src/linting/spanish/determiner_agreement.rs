@@ -6,6 +6,68 @@ use crate::{CharStringExt, Gender, GrammaticalNumber, Token};
 static ARTICLES: &[&str] = &["el", "la", "los", "las", "un", "una", "unos", "unas"];
 
 /// Feminine nouns that take `el`/`un` in the singular.
+/// Nouns whose grammatical gender varies by region or reading.
+static AMBIGUOUS_GENDER: &[&str] = &[
+    "sartén",
+    "sartenes",
+    "arte",
+    "artes",
+    "mar",
+    "mares",
+    "azúcar",
+    "azúcares",
+    "orden",
+    "órdenes",
+    "capital",
+    "capitales",
+    "cura",
+    "curas",
+    "policía",
+    "policías",
+    "modelo",
+    "modelos",
+    "guía",
+    "guías",
+    "testigo",
+    "testigos",
+    "espía",
+    "espías",
+    "colega",
+    "colegas",
+    "artista",
+    "artistas",
+    "piloto",
+    "pilotos",
+    "joven",
+    "jóvenes",
+    "estudiante",
+    "estudiantes",
+    "cantante",
+    "cantantes",
+    "presidente",
+    "presidentes",
+    "gerente",
+    "gerentes",
+    "cliente",
+    "clientes",
+    "paciente",
+    "pacientes",
+    "docente",
+    "docentes",
+    "agente",
+    "agentes",
+    "detective",
+    "detectives",
+    "periodista",
+    "periodistas",
+    "deportista",
+    "deportistas",
+    "turista",
+    "turistas",
+    "dentista",
+    "dentistas",
+];
+
 static EL_SINGULAR_EXCEPTIONS: &[&str] = &[
     "agua", "águila", "aula", "ala", "alma", "arma", "hambre", "hada", "hacha", "área", "ánima",
     "asa", "asta", "haba", "ánfora", "áncora", "álgebra", "alga", "alba",
@@ -43,6 +105,7 @@ impl ExprLinter for SpanishDeterminerAgreement {
         if EL_SINGULAR_EXCEPTIONS
             .iter()
             .any(|word| noun_text.eq_str(word))
+            || AMBIGUOUS_GENDER.iter().any(|word| noun_text.eq_str(word))
         {
             return None;
         }

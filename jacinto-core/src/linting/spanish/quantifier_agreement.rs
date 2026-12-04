@@ -1,7 +1,7 @@
 use super::super::expr_linter::Chunk;
 use super::super::{ExprLinter, Lint, LintKind, Suggestion};
 use crate::expr::{Expr, SequenceExpr};
-use crate::{CharStringExt, Gender, GrammaticalNumber, Token};
+use crate::{Gender, GrammaticalNumber, Token};
 
 static QUANTIFIERS: &[&str] = &[
     "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas", "todo", "toda",
