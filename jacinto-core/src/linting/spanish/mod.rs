@@ -1,5 +1,6 @@
 mod contractions;
 mod dequeismo;
+mod determiner_agreement;
 mod el_agua;
 mod feminine_exceptions;
 mod habemos;
@@ -18,6 +19,7 @@ mod tu_accent;
 
 pub use contractions::SpanishContractions;
 pub use dequeismo::SpanishDequeismo;
+pub use determiner_agreement::SpanishDeterminerAgreement;
 pub use el_agua::SpanishElAgua;
 pub use feminine_exceptions::SpanishFeminineExceptions;
 pub use habemos::SpanishHabemos;

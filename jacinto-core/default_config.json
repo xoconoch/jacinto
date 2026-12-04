@@ -220,6 +220,13 @@
 								"state": true,
 								"label": "El agua / el águila"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishDeterminerAgreement",
+								"state": true,
+								"label": "Concordancia de artículo"
+							}
 						}
 					]
 				}

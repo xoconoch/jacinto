@@ -22,6 +22,7 @@ FREQUENCY_URL = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/mas
 
 ROOT = Path(__file__).resolve().parent.parent
 SUPPLEMENT = ROOT / "tools" / "spanish_supplement.txt"
+MORPHOLOGY = ROOT / "tools" / "spanish_morphology.txt"
 
 
 def fetch(url: str, cache_dir: Path) -> Path:
@@ -78,6 +79,25 @@ def main() -> int:
 
     words.update(frequency_words)
 
+    # Curated gender/number metadata. These words are also included in the list.
+    morphology: dict[str, str] = {}
+    for line in read_words(MORPHOLOGY):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) != 2:
+            continue
+        word, flags = parts
+        if not word.isalpha():
+            continue
+        gender = next((c for c in flags if c in "MF"), None)
+        number = next((c for c in flags if c in "SP"), None)
+        if gender is None or number is None:
+            continue
+        morphology[word.lower()] = gender + number
+        words.add(word.lower())
+
     for line in read_words(SUPPLEMENT):
         word = line.strip()
         if not word or word.startswith("#"):
@@ -94,7 +114,11 @@ def main() -> int:
         f.write("# https://github.com/olea/lemarios\n")
         f.write("# Regenerate with tools/build_spanish_dictionary.py\n")
         for word in ordered:
-            f.write(word + "\n")
+            flags = morphology.get(word)
+            if flags:
+                f.write(f"{word}/{flags}\n")
+            else:
+                f.write(word + "\n")
 
     print(f"wrote {len(ordered):,} words to {output}")
     return 0

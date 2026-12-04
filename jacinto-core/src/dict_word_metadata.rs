@@ -13,6 +13,20 @@ use crate::dict_word_metadata_orthography::OrthFlags;
 use crate::spell::WordId;
 use crate::{Document, TokenKind, TokenStringExt};
 
+/// Grammatical gender in Spanish.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Gender {
+    Masculine,
+    Feminine,
+}
+
+/// Grammatical number in Spanish.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum GrammaticalNumber {
+    Singular,
+    Plural,
+}
+
 /// This represents a "lexeme" or "headword" which is case-folded but affix-expanded.
 /// So not only lemmata but also inflected forms are stored here, with "horn" and "horns" each
 /// having their own lexeme, but "Ivy" and "ivy" sharing the same lexeme.
@@ -27,6 +41,12 @@ pub struct DictWordMetadata {
     pub conjunction: Option<ConjunctionData>,
     pub determiner: Option<DeterminerData>,
     pub affix: Option<AffixData>,
+    /// Grammatical gender, primarily for Spanish nouns and adjectives.
+    #[serde(default)]
+    pub gender: Option<Gender>,
+    /// Grammatical number, primarily for Spanish nouns and adjectives.
+    #[serde(default)]
+    pub grammatical_number: Option<GrammaticalNumber>,
     /// Parts of speech which don't have extra data.
     /// Whether the word is a [preposition](https://www.merriam-webster.com/dictionary/preposition).
     #[serde(default = "default_false")]
@@ -777,6 +797,8 @@ impl DictWordMetadata {
         self.conjunction = merge!(self.conjunction, other.conjunction);
         self.determiner = merge!(self.determiner, other.determiner);
         self.affix = merge!(self.affix, other.affix);
+        self.gender = self.gender.or(other.gender);
+        self.grammatical_number = self.grammatical_number.or(other.grammatical_number);
         self.preposition |= other.preposition;
         self.dialects |= other.dialects;
         self.orth_info |= other.orth_info;

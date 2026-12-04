@@ -21,10 +21,11 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishContractions, SpanishDequeismo, SpanishElAgua, SpanishFeminineExceptions,
-    SpanishHabemos, SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents,
-    SpanishMasculineExceptions, SpanishMiAccent, SpanishPorqueQuestion, SpanishPronounOrder,
-    SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde, SpanishTuAccent,
+    SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement, SpanishElAgua,
+    SpanishFeminineExceptions, SpanishHabemos, SpanishHabianImpersonal, SpanishHubieron,
+    SpanishInterrogativeAccents, SpanishMasculineExceptions, SpanishMiAccent,
+    SpanishPorqueQuestion, SpanishPronounOrder, SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo,
+    SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -275,6 +276,10 @@ impl LintGroup {
         if dialect.language() == Language::Spanish {
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
+            out.add_chunk_expr_linter(
+                "SpanishDeterminerAgreement",
+                SpanishDeterminerAgreement::default(),
+            );
             out.add_chunk_expr_linter("SpanishElAgua", SpanishElAgua::default());
             out.add_chunk_expr_linter(
                 "SpanishFeminineExceptions",
@@ -327,6 +332,7 @@ impl LintGroup {
             for name in [
                 "SpanishContractions",
                 "SpanishDequeismo",
+                "SpanishDeterminerAgreement",
                 "SpanishElAgua",
                 "SpanishFeminineExceptions",
                 "SpanishHabemos",
@@ -514,7 +520,7 @@ mod spanish_tests {
 
     #[test]
     fn lints_article_gender_exception() {
-        assert_lint_count("La problema es grave.", group(), 1);
+        assert_lint_count("La libro es bueno.", group(), 1);
     }
 
     #[test]

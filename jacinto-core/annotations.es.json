@@ -1,4 +1,25 @@
 {
 	"affixes": {},
-	"properties": {}
+	"properties": {
+		"M": {
+			"metadata": {
+				"gender": "Masculine"
+			}
+		},
+		"F": {
+			"metadata": {
+				"gender": "Feminine"
+			}
+		},
+		"S": {
+			"metadata": {
+				"grammatical_number": "Singular"
+			}
+		},
+		"P": {
+			"metadata": {
+				"grammatical_number": "Plural"
+			}
+		}
+	}
 }

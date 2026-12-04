@@ -1,0 +1,255 @@
+use super::super::expr_linter::Chunk;
+use super::super::{ExprLinter, Lint, LintKind, Suggestion};
+use crate::expr::{Expr, SequenceExpr};
+use crate::{CharStringExt, Gender, GrammaticalNumber, Token};
+
+static ARTICLES: &[&str] = &["el", "la", "los", "las", "un", "una", "unos", "unas"];
+
+/// Checks determiner gender/number against the noun's dictionary metadata.
+pub struct SpanishDeterminerAgreement {
+    expr: SequenceExpr,
+}
+
+impl Default for SpanishDeterminerAgreement {
+    fn default() -> Self {
+        Self {
+            expr: SequenceExpr::word_set(ARTICLES).t_ws().then_any_word(),
+        }
+    }
+}
+
+impl ExprLinter for SpanishDeterminerAgreement {
+    type Unit = Chunk;
+
+    fn expr(&self) -> &dyn Expr {
+        &self.expr
+    }
+
+    fn match_to_lint(&self, matched_tokens: &[Token], source: &[char]) -> Option<Lint> {
+        let article = matched_tokens.first()?;
+        let noun = matched_tokens.last()?;
+
+        let metadata = noun.kind.as_word()?.as_ref()?;
+        let gender = metadata.gender?;
+        let number = metadata.grammatical_number?;
+
+        let article_text = article.get_ch(source);
+        let definite = article_text.eq_str("el")
+            || article_text.eq_str("la")
+            || article_text.eq_str("los")
+            || article_text.eq_str("las");
+
+        let expected = match (definite, gender, number) {
+            (true, Gender::Masculine, GrammaticalNumber::Singular) => "el",
+            (true, Gender::Feminine, GrammaticalNumber::Singular) => "la",
+            (true, Gender::Masculine, GrammaticalNumber::Plural) => "los",
+            (true, Gender::Feminine, GrammaticalNumber::Plural) => "las",
+            (false, Gender::Masculine, GrammaticalNumber::Singular) => "un",
+            (false, Gender::Feminine, GrammaticalNumber::Singular) => "una",
+            (false, Gender::Masculine, GrammaticalNumber::Plural) => "unos",
+            (false, Gender::Feminine, GrammaticalNumber::Plural) => "unas",
+        };
+
+        if article_text.eq_str(expected) {
+            return None;
+        }
+
+        Some(Lint {
+            span: article.span,
+            lint_kind: LintKind::Agreement,
+            suggestions: vec![Suggestion::replace_with_match_case(
+                expected.chars().collect(),
+                article_text,
+            )],
+            message: "El artículo debe concordar en género y número con el sustantivo.".to_owned(),
+            ..Default::default()
+        })
+    }
+
+    fn description(&self) -> &'static str {
+        "Concuerda el artículo con el género y número del sustantivo."
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SpanishDeterminerAgreement;
+    use crate::linting::tests::{assert_lint_count, assert_suggestion_result};
+
+    #[test]
+    fn corrects_la_libro() {
+        assert_suggestion_result(
+            "La libro es bueno.",
+            SpanishDeterminerAgreement::default(),
+            "El libro es bueno.",
+        );
+    }
+
+    #[test]
+    fn corrects_el_casa() {
+        assert_suggestion_result(
+            "El casa es grande.",
+            SpanishDeterminerAgreement::default(),
+            "La casa es grande.",
+        );
+    }
+
+    #[test]
+    fn corrects_un_casa() {
+        assert_suggestion_result(
+            "Quiero un casa.",
+            SpanishDeterminerAgreement::default(),
+            "Quiero una casa.",
+        );
+    }
+
+    #[test]
+    fn corrects_una_libro() {
+        assert_suggestion_result(
+            "Quiero una libro.",
+            SpanishDeterminerAgreement::default(),
+            "Quiero un libro.",
+        );
+    }
+
+    #[test]
+    fn corrects_los_casas() {
+        assert_suggestion_result(
+            "Los casas son grandes.",
+            SpanishDeterminerAgreement::default(),
+            "Las casas son grandes.",
+        );
+    }
+
+    #[test]
+    fn corrects_las_libros() {
+        assert_suggestion_result(
+            "Las libros son buenos.",
+            SpanishDeterminerAgreement::default(),
+            "Los libros son buenos.",
+        );
+    }
+
+    #[test]
+    fn corrects_unos_casas() {
+        assert_suggestion_result(
+            "Unos casas grandes.",
+            SpanishDeterminerAgreement::default(),
+            "Unas casas grandes.",
+        );
+    }
+
+    #[test]
+    fn corrects_unas_libros() {
+        assert_suggestion_result(
+            "Unas libros buenos.",
+            SpanishDeterminerAgreement::default(),
+            "Unos libros buenos.",
+        );
+    }
+
+    #[test]
+    fn corrects_el_libros() {
+        assert_suggestion_result(
+            "El libros son buenos.",
+            SpanishDeterminerAgreement::default(),
+            "Los libros son buenos.",
+        );
+    }
+
+    #[test]
+    fn corrects_la_casas() {
+        assert_suggestion_result(
+            "La casas son grandes.",
+            SpanishDeterminerAgreement::default(),
+            "Las casas son grandes.",
+        );
+    }
+
+    #[test]
+    fn corrects_un_libros() {
+        assert_suggestion_result(
+            "Un libros nuevos.",
+            SpanishDeterminerAgreement::default(),
+            "Unos libros nuevos.",
+        );
+    }
+
+    #[test]
+    fn corrects_una_casas() {
+        assert_suggestion_result(
+            "Una casas grandes.",
+            SpanishDeterminerAgreement::default(),
+            "Unas casas grandes.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_el_libro() {
+        assert_lint_count(
+            "El libro es bueno.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_la_casa() {
+        assert_lint_count(
+            "La casa es grande.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_un_libro() {
+        assert_lint_count("Quiero un libro.", SpanishDeterminerAgreement::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_una_casa() {
+        assert_lint_count("Quiero una casa.", SpanishDeterminerAgreement::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_los_libros() {
+        assert_lint_count(
+            "Los libros son buenos.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_las_casas() {
+        assert_lint_count(
+            "Las casas son grandes.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_la_mano() {
+        assert_lint_count(
+            "La mano es pequeña.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_el_problema() {
+        assert_lint_count(
+            "El problema es grave.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_unknown_noun() {
+        assert_lint_count("El xyzzy.", SpanishDeterminerAgreement::default(), 0);
+    }
+}
