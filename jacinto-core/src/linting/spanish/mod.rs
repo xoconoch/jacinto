@@ -1,5 +1,6 @@
 mod contractions;
 mod dequeismo;
+mod el_agua;
 mod feminine_exceptions;
 mod habemos;
 mod habian_impersonal;
@@ -12,10 +13,12 @@ mod pronoun_order;
 mod queismo;
 mod si_mismo;
 mod sino_si_no;
+mod te_tilde;
 mod tu_accent;
 
 pub use contractions::SpanishContractions;
 pub use dequeismo::SpanishDequeismo;
+pub use el_agua::SpanishElAgua;
 pub use feminine_exceptions::SpanishFeminineExceptions;
 pub use habemos::SpanishHabemos;
 pub use habian_impersonal::SpanishHabianImpersonal;
@@ -28,4 +31,5 @@ pub use pronoun_order::SpanishPronounOrder;
 pub use queismo::SpanishQueismo;
 pub use si_mismo::SpanishSiMismo;
 pub use sino_si_no::SpanishSinoSiNo;
+pub use te_tilde::SpanishTeTilde;
 pub use tu_accent::SpanishTuAccent;

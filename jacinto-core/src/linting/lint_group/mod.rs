@@ -21,10 +21,10 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishContractions, SpanishDequeismo, SpanishFeminineExceptions, SpanishHabemos,
-    SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents,
+    SpanishContractions, SpanishDequeismo, SpanishElAgua, SpanishFeminineExceptions,
+    SpanishHabemos, SpanishHabianImpersonal, SpanishHubieron, SpanishInterrogativeAccents,
     SpanishMasculineExceptions, SpanishMiAccent, SpanishPorqueQuestion, SpanishPronounOrder,
-    SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTuAccent,
+    SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -275,6 +275,7 @@ impl LintGroup {
         if dialect.language() == Language::Spanish {
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
+            out.add_chunk_expr_linter("SpanishElAgua", SpanishElAgua::default());
             out.add_chunk_expr_linter(
                 "SpanishFeminineExceptions",
                 SpanishFeminineExceptions::default(),
@@ -299,6 +300,7 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
             out.add_chunk_expr_linter("SpanishSiMismo", SpanishSiMismo::default());
             out.add_chunk_expr_linter("SpanishSinoSiNo", SpanishSinoSiNo::default());
+            out.add_chunk_expr_linter("SpanishTeTilde", SpanishTeTilde::default());
             out.add_chunk_expr_linter("SpanishTuAccent", SpanishTuAccent::default());
         }
 
@@ -325,6 +327,7 @@ impl LintGroup {
             for name in [
                 "SpanishContractions",
                 "SpanishDequeismo",
+                "SpanishElAgua",
                 "SpanishFeminineExceptions",
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
@@ -337,6 +340,7 @@ impl LintGroup {
                 "SpanishQueismo",
                 "SpanishSiMismo",
                 "SpanishSinoSiNo",
+                "SpanishTeTilde",
                 "SpanishTuAccent",
             ] {
                 out.config.set_rule_enabled_if_unset(name, true);

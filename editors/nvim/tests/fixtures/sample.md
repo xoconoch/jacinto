@@ -13,3 +13,5 @@ Me se olvidó.
 Habemos terminado.
 La problema es grave.
 El mano está sucio.
+La agua está fría.
+Quiero un te.

@@ -213,6 +213,13 @@
 								"state": true,
 								"label": "Tú con tilde"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishElAgua",
+								"state": true,
+								"label": "El agua / el águila"
+							}
 						}
 					]
 				}
@@ -243,6 +250,13 @@
 								"name": "SpanishPronounOrder",
 								"state": true,
 								"label": "Orden se me / me se"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishTeTilde",
+								"state": true,
+								"label": "Té con tilde"
 							}
 						}
 					]
