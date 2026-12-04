@@ -4,7 +4,7 @@ use std::{borrow::Cow, io::Read, path::PathBuf};
 use enum_dispatch::enum_dispatch;
 use strum_macros::EnumTryAs;
 
-use jacinto_core::parsers::{Markdown, OrgMode, Parser};
+use jacinto_core::parsers::{Markdown, Mdx, OrgMode, Parser};
 use jacinto_core::spell::Dictionary;
 use jacinto_core::{
     Document,
@@ -133,6 +133,7 @@ impl SingleInputTrait for FileInput {
             Some("md" | "markdown" | "mkd" | "mdwn" | "mdown" | "mdtxt" | "mdtext" | "qmd") => {
                 Box::new(Markdown::default())
             }
+            Some("mdx") => Box::new(Mdx::default()),
             Some("org") => Box::new(OrgMode),
             Some("tex" | "latex" | "sty" | "cls" | "dtx") => Box::new(jacinto_tex::TeX::default()),
             Some("typ") => Box::new(jacinto_typst::Typst),

@@ -8,7 +8,7 @@ use crate::ignored_lints_io::{load_ignored_lints, save_ignored_lints};
 use crate::io_utils::fileify_path;
 use anyhow::{Context, Result, anyhow};
 use jacinto_core::linting::LintGroup;
-use jacinto_core::parsers::{Markdown, OrgMode, Parser, PlainEnglish};
+use jacinto_core::parsers::{Markdown, Mdx, OrgMode, Parser, PlainEnglish};
 use jacinto_core::spell::{Dictionary, FstDictionary, MergedDictionary, MutableDictionary};
 use jacinto_core::{DictWordMetadata, Document, IgnoredLints};
 use jacinto_dictionary_wordlist::{load_dict, save_dict};
@@ -43,6 +43,7 @@ fn parser_for(
     match language_id {
         "mail" => Some(Box::new(PlainEnglish)),
         "markdown" | "quarto" => Some(Box::new(Markdown::new(markdown_options))),
+        "mdx" | "markdown.mdx" => Some(Box::new(Mdx::new(markdown_options))),
         "org" => Some(Box::new(OrgMode)),
         "plaintext" | "text" => Some(Box::new(PlainEnglish)),
         "typst" => Some(Box::new(Typst)),
@@ -741,5 +742,37 @@ impl LanguageServer for Backend {
         }
 
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parser_for;
+    use jacinto_core::TokenStringExt;
+    use jacinto_core::parsers::{MarkdownOptions, Parser};
+
+    fn words(language_id: &str, source: &str) -> Vec<String> {
+        let chars: Vec<char> = source.chars().collect();
+        let tokens = parser_for(language_id, MarkdownOptions::default())
+            .expect("expected a parser")
+            .parse(&chars);
+
+        tokens
+            .iter_words()
+            .map(|token| token.span.get_content(&chars).iter().collect())
+            .collect()
+    }
+
+    #[test]
+    fn mdx_language_ids_use_the_mdx_parser() {
+        let source = "import { Callout } from \"./callout\"\n\nHola, mundo.";
+
+        assert_eq!(words("mdx", source), ["Hola", "mundo"]);
+        assert_eq!(words("markdown.mdx", source), ["Hola", "mundo"]);
+    }
+
+    #[test]
+    fn markdown_language_ids_are_unchanged() {
+        assert_eq!(words("markdown", "Hola, mundo."), ["Hola", "mundo"]);
     }
 }

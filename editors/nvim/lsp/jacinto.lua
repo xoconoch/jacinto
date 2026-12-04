@@ -4,7 +4,7 @@
 --- Neovim discovers this file automatically when the plugin is on 'runtimepath'.
 return {
 	cmd = { "jacinto-ls", "--stdio" },
-	filetypes = { "markdown", "text", "tex", "typst", "org" },
+	filetypes = { "markdown", "markdown.mdx", "mdx", "text", "tex", "typst", "org" },
 	root_markers = { ".git" },
 	settings = {
 		jacinto = {

@@ -11,19 +11,22 @@ CONTENTS                                                     *jacinto-contents*
 ==============================================================================
 1. INTRODUCTION                                                 *jacinto-intro*
 
-Jacinto checks Spanish prose in Markdown, plain text, LaTeX, Typst, and Org
-buffers through the `jacinto-ls` language server. It is Spanish-only and runs
-entirely offline.
+Jacinto checks Spanish prose in Markdown and MDX, plain text, LaTeX, Typst, and
+Org buffers through the `jacinto-ls` language server. It is Spanish-only and
+runs entirely offline.
 
 ==============================================================================
 2. SETUP                                                       *jacinto-setup*
 
     require("jacinto").setup()
 
+`.mdx` files are detected as `markdown.mdx`; imports, JSX components, and
+`{expressions}` are skipped.
+
 Optional configuration: >lua
     require("jacinto").setup({
       cmd = { "jacinto-ls", "--stdio" },
-      filetypes = { "markdown", "text", "tex", "typst", "org" },
+      filetypes = { "markdown", "markdown.mdx", "mdx", "text", "tex", "typst", "org" },
       settings = {
         jacinto = { diagnosticDelayMs = 400 },
       },

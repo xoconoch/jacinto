@@ -3,6 +3,7 @@
 mod collapse_identifiers;
 mod markdown;
 mod mask;
+mod mdx;
 mod oops_all_headings;
 mod org_mode;
 mod plain_english;
@@ -11,6 +12,7 @@ use blanket::blanket;
 pub use collapse_identifiers::CollapseIdentifiers;
 pub use markdown::{Markdown, MarkdownOptions};
 pub use mask::Mask;
+pub use mdx::Mdx;
 pub use oops_all_headings::OopsAllHeadings;
 pub use org_mode::OrgMode;
 pub use plain_english::PlainEnglish;

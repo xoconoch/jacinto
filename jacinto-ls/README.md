@@ -17,4 +17,4 @@ Neovim setup lives in [`editors/nvim`](../editors/nvim/README.md). The settings
 namespace is `jacinto`.
 
 The server publishes diagnostics and quick-fix code actions for Spanish prose
-in Markdown, plain text, LaTeX, Typst, and Org buffers.
+in Markdown and MDX, plain text, LaTeX, Typst, and Org buffers.

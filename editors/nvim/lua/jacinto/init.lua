@@ -2,7 +2,7 @@ local M = {}
 
 local default_config = {
 	cmd = { "jacinto-ls", "--stdio" },
-	filetypes = { "markdown", "text", "tex", "typst", "org" },
+	filetypes = { "markdown", "markdown.mdx", "mdx", "text", "tex", "typst", "org" },
 	root_markers = { ".git" },
 	settings = {
 		jacinto = {
@@ -55,6 +55,8 @@ end
 function M.setup(opts)
 	M.config = vim.tbl_deep_extend("force", default_config, opts or {})
 
+	M._register_filetypes()
+
 	if has("0.11") then
 		vim.lsp.config("jacinto", M.config)
 		vim.lsp.enable("jacinto")
@@ -71,6 +73,21 @@ function M.setup(opts)
 	end
 
 	M._create_commands()
+end
+
+function M._register_filetypes()
+	if not vim.filetype or not vim.filetype.add then
+		return
+	end
+
+	-- Do not override a detection rule the user or another plugin already set.
+	if vim.filetype.match({ filename = "index.mdx" }) then
+		return
+	end
+
+	vim.filetype.add({
+		extension = { mdx = "markdown.mdx" },
+	})
 end
 
 function M._create_commands()

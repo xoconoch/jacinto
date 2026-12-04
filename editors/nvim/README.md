@@ -3,8 +3,8 @@
 Neovim integration for [Jacinto](https://github.com/xoconoch/jacinto), a Spanish
 grammar and spelling checker.
 
-Jacinto is Spanish-only. It checks Markdown, plain text, LaTeX, Typst, and Org
-buffers through a local language server. Nothing leaves your machine.
+Jacinto is Spanish-only. It checks Markdown and MDX, plain text, LaTeX, Typst,
+and Org buffers through a local language server. Nothing leaves your machine.
 
 ## Requirements
 
@@ -50,7 +50,7 @@ If you only want the language server, Neovim 0.11+ can use the bundled
 ```lua
 vim.lsp.config("jacinto", {
   cmd = { "jacinto-ls", "--stdio" },
-  filetypes = { "markdown", "text", "tex", "typst", "org" },
+  filetypes = { "markdown", "markdown.mdx", "mdx", "text", "tex", "typst", "org" },
   root_markers = { ".git" },
   settings = {
     jacinto = { diagnosticDelayMs = 400 },
@@ -61,10 +61,13 @@ vim.lsp.enable("jacinto")
 
 ## Configuration
 
+`.mdx` files are detected as `markdown.mdx` automatically. MDX imports, JSX
+components, and `{expressions}` are skipped so only prose is checked.
+
 ```lua
 require("jacinto").setup({
   cmd = { "/absolute/path/to/jacinto-ls", "--stdio" },
-  filetypes = { "markdown", "text", "tex", "typst", "org" },
+  filetypes = { "markdown", "markdown.mdx", "mdx", "text", "tex", "typst", "org" },
   settings = {
     jacinto = {
       diagnosticDelayMs = 400,
