@@ -66,6 +66,66 @@ static TRIGGER_VERBS: &[&str] = &[
     "imaginamos",
     "imagináis",
     "imaginan",
+    "intuyo",
+    "intuyes",
+    "intuye",
+    "intuimos",
+    "intuís",
+    "intuyen",
+    "deduzco",
+    "deduces",
+    "deduce",
+    "deducimos",
+    "deducís",
+    "deducen",
+    "concluyo",
+    "concluyes",
+    "concluye",
+    "concluimos",
+    "concluís",
+    "concluyen",
+    "comento",
+    "comentas",
+    "comenta",
+    "comentamos",
+    "comentáis",
+    "comentan",
+    "señalo",
+    "señalas",
+    "señala",
+    "señalamos",
+    "señaláis",
+    "señalan",
+    "indico",
+    "indicas",
+    "indica",
+    "indicamos",
+    "indicáis",
+    "indican",
+    "reconozco",
+    "reconoces",
+    "reconoce",
+    "reconocemos",
+    "reconocéis",
+    "reconocen",
+    "confieso",
+    "confiesas",
+    "confiesa",
+    "confesamos",
+    "confesáis",
+    "confiesan",
+    "declaro",
+    "declaras",
+    "declara",
+    "declaramos",
+    "declaráis",
+    "declaran",
+    "manifiesto",
+    "manifiestas",
+    "manifiesta",
+    "manifestamos",
+    "manifestáis",
+    "manifiestan",
 ];
 
 /// Flags `dequeísmo`: `de que` after a verb that takes `que` directly.
@@ -204,6 +264,51 @@ mod tests {
             "Aseguro de que es verdad.",
             SpanishDequeismo::default(),
             "Aseguro que es verdad.",
+        );
+    }
+
+    #[test]
+    fn corrects_intuyo_de_que() {
+        assert_suggestion_result(
+            "Intuyo de que es cierto.",
+            SpanishDequeismo::default(),
+            "Intuyo que es cierto.",
+        );
+    }
+
+    #[test]
+    fn corrects_deduzco_de_que() {
+        assert_suggestion_result(
+            "Deduzco de que es falso.",
+            SpanishDequeismo::default(),
+            "Deduzco que es falso.",
+        );
+    }
+
+    #[test]
+    fn corrects_concluyo_de_que() {
+        assert_suggestion_result(
+            "Concluyo de que es válido.",
+            SpanishDequeismo::default(),
+            "Concluyo que es válido.",
+        );
+    }
+
+    #[test]
+    fn corrects_comento_de_que() {
+        assert_suggestion_result(
+            "Comento de que es interesante.",
+            SpanishDequeismo::default(),
+            "Comento que es interesante.",
+        );
+    }
+
+    #[test]
+    fn corrects_senalo_de_que() {
+        assert_suggestion_result(
+            "Señalo de que es importante.",
+            SpanishDequeismo::default(),
+            "Señalo que es importante.",
         );
     }
 

@@ -50,6 +50,12 @@ static TRIGGER_PHRASES: &[&[&str]] = &[
     &["a", "pesar"],
     &["en", "vez"],
     &["a", "fin"],
+    &["me", "alegro"],
+    &["te", "alegras"],
+    &["se", "alegra"],
+    &["nos", "alegramos"],
+    &["os", "alegráis"],
+    &["se", "alegran"],
 ];
 
 /// Flags `queísmo`: a missing `de` before `que` after phrases that require it.
@@ -189,6 +195,24 @@ mod tests {
             "A fin que lo entiendas.",
             SpanishQueismo::default(),
             "A fin de que lo entiendas.",
+        );
+    }
+
+    #[test]
+    fn corrects_me_alegro_que() {
+        assert_suggestion_result(
+            "Me alegro que hayas venido.",
+            SpanishQueismo::default(),
+            "Me alegro de que hayas venido.",
+        );
+    }
+
+    #[test]
+    fn corrects_nos_alegramos_que() {
+        assert_suggestion_result(
+            "Nos alegramos que estés aquí.",
+            SpanishQueismo::default(),
+            "Nos alegramos de que estés aquí.",
         );
     }
 
