@@ -60,7 +60,7 @@ impl SingleTokenPattern for WordSet {
                 .iter()
                 .map(CharExt::normalized)
                 .zip(word.iter().map(CharExt::normalized))
-                .all(|(a, b)| a.eq_ignore_ascii_case(&b));
+                .all(|(a, b)| a.eq_ignore_ascii_case(&b) || a.to_lowercase().eq(b.to_lowercase()));
 
             if partial_match {
                 return true;
@@ -76,6 +76,16 @@ mod tests {
     use crate::{Document, Span, patterns::DocPattern};
 
     use super::WordSet;
+
+    #[test]
+    fn accented_capitalization() {
+        let doc = Document::new_markdown_default_curated("Él llegó.");
+
+        assert_eq!(
+            WordSet::new(&["él"]).find_all_matches_in_doc(&doc),
+            vec![Span::new(0, 1)]
+        );
+    }
 
     #[test]
     fn fruit() {

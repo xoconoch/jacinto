@@ -37,3 +37,5 @@ Yo tambien voy.
 Han habido problemas.
 Mucho gente vino.
 No sé que hacer.
+Él libro es nuevo.
+El es médico.

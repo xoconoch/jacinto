@@ -61,7 +61,7 @@ impl SingleTokenPattern for Word {
             chars
                 .iter()
                 .zip(&self.word)
-                .all(|(a, b)| a.eq_ignore_ascii_case(b))
+                .all(|(a, b)| a.eq_ignore_ascii_case(b) || a.to_lowercase().eq(b.to_lowercase()))
         }
     }
 }
@@ -83,6 +83,16 @@ mod tests {
         assert_eq!(
             Word::new_exact("banana").find_all_matches_in_doc(&doc),
             vec![Span::new(6, 7)]
+        );
+    }
+
+    #[test]
+    fn accented_capitalization() {
+        let doc = Document::new_markdown_default_curated("Él llegó.");
+
+        assert_eq!(
+            Word::new("él").find_all_matches_in_doc(&doc),
+            vec![Span::new(0, 1)]
         );
     }
 

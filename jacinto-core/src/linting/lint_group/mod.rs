@@ -23,9 +23,9 @@ use super::spaces::Spaces;
 use super::spanish::{
     SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishClosingMarks,
     SpanishCommonAccents, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
-    SpanishEchoHecho, SpanishElAgua, SpanishFeminineExceptions, SpanishHaParticiple,
-    SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi,
-    SpanishHubieron, SpanishIndirectInterrogatives, SpanishInterrogativeAccents,
+    SpanishEchoHecho, SpanishElAccent, SpanishElAgua, SpanishFeminineExceptions,
+    SpanishHaParticiple, SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido,
+    SpanishHayAhi, SpanishHubieron, SpanishIndirectInterrogatives, SpanishInterrogativeAccents,
     SpanishIrregularForms, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
     SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime,
     SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy,
@@ -291,6 +291,7 @@ impl LintGroup {
                 SpanishDeterminerAgreement::default(),
             );
             out.add_chunk_expr_linter("SpanishEchoHecho", SpanishEchoHecho::default());
+            out.add_chunk_expr_linter("SpanishElAccent", SpanishElAccent::default());
             out.add_chunk_expr_linter("SpanishElAgua", SpanishElAgua::default());
             out.add_chunk_expr_linter(
                 "SpanishFeminineExceptions",
@@ -373,6 +374,7 @@ impl LintGroup {
                 "SpanishDequeismo",
                 "SpanishDeterminerAgreement",
                 "SpanishEchoHecho",
+                "SpanishElAccent",
                 "SpanishElAgua",
                 "SpanishFeminineExceptions",
                 "SpanishHaParticiple",

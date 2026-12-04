@@ -154,8 +154,6 @@ def main() -> int:
             surface = row.get("surface", "").strip()
             if not surface or not surface.isalpha() or surface[0].isupper():
                 continue
-            if len(surface) <= 2 or surface.lower() in NOMINAL_STOPWORDS:
-                continue
             if row.get("pos") != "verb":
                 continue
             verb_rows.setdefault(surface.lower(), []).append(row)

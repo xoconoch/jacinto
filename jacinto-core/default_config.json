@@ -405,6 +405,13 @@
 								"state": true,
 								"label": "Ahí / hay"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishElAccent",
+								"state": true,
+								"label": "Él / el"
+							}
 						}
 					]
 				}

@@ -39,6 +39,9 @@ impl Linter for SpanishSubjectVerbAgreement {
                 let Some(verb_meta) = verb_meta.as_ref() else {
                     continue;
                 };
+                if verb_meta.noun.is_some() {
+                    continue;
+                }
                 let Some(spanish) = verb_meta.verb.and_then(|verb| verb.spanish) else {
                     continue;
                 };
