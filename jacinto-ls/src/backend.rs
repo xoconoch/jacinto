@@ -36,6 +36,21 @@ pub fn ls_version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
+fn parser_for(
+    language_id: &str,
+    markdown_options: jacinto_core::parsers::MarkdownOptions,
+) -> Option<Box<dyn Parser>> {
+    match language_id {
+        "mail" => Some(Box::new(PlainEnglish)),
+        "markdown" | "quarto" => Some(Box::new(Markdown::new(markdown_options))),
+        "org" => Some(Box::new(OrgMode)),
+        "plaintext" | "text" => Some(Box::new(PlainEnglish)),
+        "typst" => Some(Box::new(Typst)),
+        "tex" | "plaintex" | "latex" => Some(Box::new(TeX::default())),
+        _ => None,
+    }
+}
+
 pub struct Backend {
     client: Client,
     root: RwLock<PathBuf>,
@@ -197,7 +212,7 @@ impl Backend {
         .await
         .with_context(|| format!("Unable to read from file {uri:?}"))?;
 
-        self.update_document(uri, &content, language_id).await
+        self.update_document(uri, &content, language_id, true).await
     }
 
     async fn update_document(
@@ -205,9 +220,8 @@ impl Backend {
         uri: &Uri,
         text: &str,
         language_id: Option<&str>,
+        refresh_dictionaries: bool,
     ) -> Result<()> {
-        self.pull_config().await;
-
         // Copy necessary configuration to avoid holding lock.
         let (lint_config, markdown_options, dialect, max_file_length, exclude_patterns) = {
             let config = self.config.read().await;
@@ -221,6 +235,7 @@ impl Backend {
         };
 
         let mut doc_lock = self.doc_state.lock().await;
+        let existing = doc_lock.contains_key(uri);
 
         if !exclude_patterns.is_empty()
             && exclude_patterns.is_match(
@@ -232,8 +247,28 @@ impl Backend {
             return Ok(());
         }
 
-        let ignored_lints = self.load_ignored_lints(uri).await.unwrap_or_default();
+        if existing && !refresh_dictionaries {
+            let doc_state = doc_lock.get_mut(uri).unwrap();
+            if let Some(language_id) = language_id {
+                doc_state.language_id = Some(language_id.to_string());
+            }
+            if let Some(language_id) = &doc_state.language_id {
+                if let Some(parser) = parser_for(language_id, markdown_options) {
+                    if text.len() <= max_file_length {
+                        doc_state.document = Document::new(text, &parser, &doc_state.dict);
+                    } else {
+                        doc_state.document = Document::default();
+                    }
+                } else {
+                    doc_lock.remove(uri);
+                }
+            } else {
+                doc_lock.remove(uri);
+            }
+            return Ok(());
+        }
 
+        let ignored_lints = self.load_ignored_lints(uri).await.unwrap_or_default();
         let dict = Arc::new(
             self.generate_file_dictionary(uri)
                 .await
@@ -244,7 +279,7 @@ impl Backend {
             info!("Constructing new LintGroup for new document.");
 
             DocumentState {
-                ignored_lints,
+                ignored_lints: ignored_lints.clone(),
                 linter: LintGroup::new_curated(dict.clone(), dialect)
                     .with_lint_config(lint_config.clone()),
                 language_id: language_id.map(|v| v.to_string()),
@@ -256,31 +291,14 @@ impl Backend {
 
         if doc_state.dict != dict {
             doc_state.dict = dict.clone();
+            doc_state.ignored_lints = ignored_lints;
             info!("Constructing new linter because of modified dictionary.");
             doc_state.linter =
                 LintGroup::new_curated(dict.clone(), dialect).with_lint_config(lint_config.clone());
         }
 
-        let Some(language_id) = &doc_state.language_id else {
-            doc_lock.remove(uri);
-            return Ok(());
-        };
-
-        let parser: Option<Box<dyn Parser>> = match language_id.as_str() {
-            "mail" => Some(Box::new(PlainEnglish)),
-            "markdown" | "quarto" => Some(Box::new(Markdown::new(markdown_options))),
-            "org" => Some(Box::new(OrgMode)),
-            "plaintext" | "text" => Some(Box::new(PlainEnglish)),
-            "typst" => Some(Box::new(Typst)),
-            "tex" | "plaintex" | "latex" => Some(Box::new(TeX::default())),
-            _ => None,
-        };
-
-        match parser {
-            None => {
-                doc_lock.remove(uri);
-            }
-            Some(parser) => {
+        if let Some(language_id) = &doc_state.language_id {
+            if let Some(parser) = parser_for(language_id, markdown_options) {
                 // Don't lint on documents larger than the configured maximum length.
                 if text.len() <= max_file_length {
                     doc_state.document = Document::new(text, &parser, &doc_state.dict);
@@ -290,7 +308,11 @@ impl Backend {
                     // with the document when it is edited.
                     doc_state.document = Document::default();
                 }
+            } else {
+                doc_lock.remove(uri);
             }
+        } else {
+            doc_lock.remove(uri);
         }
 
         Ok(())
@@ -454,6 +476,7 @@ impl LanguageServer for Backend {
             &params.text_document.uri,
             &params.text_document.text,
             Some(&params.text_document.language_id),
+            true,
         )
         .await
         .map_err(|err| error!("{err}"))
@@ -468,7 +491,7 @@ impl LanguageServer for Backend {
         };
 
         if let Err(err) = self
-            .update_document(&params.text_document.uri, &last.text, None)
+            .update_document(&params.text_document.uri, &last.text, None, false)
             .await
         {
             error!("{err}")

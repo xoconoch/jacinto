@@ -186,6 +186,22 @@ The verb rules are:
   corrected sentence must produce zero lints.
 - `just test-corpus` runs both gates.
 
+## Performance
+
+- The curated dictionary is generated into `jacinto-core/data/spanish_words.bin`
+  and `spanish_fst.bin` by the examples invoked from `just dictionary-es`. The
+  LSP and CLI load these precompiled blobs instead of parsing and expanding the
+  text dictionary at startup.
+- `FstDictionary` stores a lowercase-word FST plus an indexed word/metadata
+  vector. Exact lookups use the FST; fuzzy lookups use the same map with a
+  Levenshtein automaton.
+- `jacinto-ls` defers dictionary and linter construction until a document is
+  opened. On subsequent changes it reuses the document's dictionary, ignored
+  lints, and linter, and only reparses/lints the buffer.
+- The release profile uses fat LTO, one codegen unit, and symbol stripping.
+- `jacinto-core/examples/bench_startup.rs` is a small profiling aid for
+  dictionary/LintGroup startup costs.
+
 ## Design constraints
 
 - Spanish only; the English rule set and data have been removed.

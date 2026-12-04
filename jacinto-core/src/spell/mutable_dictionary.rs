@@ -5,6 +5,7 @@ use super::{
 };
 use crate::edit_distance::edit_distance_min_alloc;
 use itertools::Itertools;
+use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use std::{borrow::Cow, sync::LazyLock};
 
@@ -21,7 +22,7 @@ use super::dictionary::Dictionary;
 ///
 /// To combine the contents of multiple dictionaries, regardless of type, use
 /// [`super::MergedDictionary`].
-#[derive(Debug, Clone, Eq, PartialEq)]
+#[derive(Debug, Clone, Eq, PartialEq, Serialize, Deserialize)]
 pub struct MutableDictionary {
     /// All Spanish words
     word_map: WordMap,
@@ -29,13 +30,23 @@ pub struct MutableDictionary {
 
 /// The uncached function that is used to produce the original copy of the
 /// curated dictionary.
+///
+/// The dictionary is shipped as a precompiled `bincode` blob so startup does
+/// not have to parse and expand the text word list and annotations. Regenerate
+/// it with `just dictionary-es`.
 fn uncached_inner_new() -> Arc<MutableDictionary> {
-    MutableDictionary::from_rune_files(
-        include_str!("../../dictionary.es.dict"),
-        include_str!("../../annotations.es.json"),
+    let bytes = include_bytes!("../../data/spanish_dictionary.bin");
+    let (dict, consumed) = bincode::serde::decode_from_slice::<MutableDictionary, _>(
+        bytes,
+        bincode::config::standard(),
     )
-    .map(Arc::new)
-    .unwrap_or_else(|e| panic!("Failed to load curated dictionary: {}", e))
+    .expect("Failed to decode curated dictionary blob");
+    assert_eq!(
+        consumed,
+        bytes.len(),
+        "curated dictionary blob has trailing data"
+    );
+    Arc::new(dict)
 }
 
 static DICT: LazyLock<Arc<MutableDictionary>> = LazyLock::new(uncached_inner_new);

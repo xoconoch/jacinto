@@ -20,6 +20,18 @@ for nested quotes, angle-quote spacing, dashes, and complex lists, style and
 anglicism checks, and dialect-aware voseo/leísmo handling. The English rule set
 has been removed.
 
+### Performance
+
+- LSP `initialize` responds in about **1.5 ms**.
+- First diagnostics after opening a typical document: about **30 ms**.
+- Typical `didChange` diagnostics: about **2.5 ms**.
+- `jacinto-cli lint` on a short text: about **35 ms** total.
+- The curated dictionary is shipped as precompiled `bincode`/FST blobs, so it
+  loads in about **26 ms** instead of parsing and expanding the text word list
+  at startup.
+- The LSP defers dictionary construction and linting until a document is opened,
+  and reuses dictionaries, ignored lints, and linters across edits.
+
 ## Requirements
 
 - Neovim 0.11+ (the plugin has a best-effort 0.10 fallback).

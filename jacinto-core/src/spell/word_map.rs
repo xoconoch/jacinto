@@ -1,16 +1,17 @@
 use hashbrown::{HashMap, hash_map::IntoValues};
+use serde::{Deserialize, Serialize};
 
 use crate::{CharString, DictWordMetadata};
 
 use super::WordId;
 
 /// The underlying data structure for the `MutableDictionary`.
-#[derive(Debug, Clone, Eq, PartialEq, Default)]
+#[derive(Debug, Clone, Eq, PartialEq, Default, Serialize, Deserialize)]
 pub struct WordMap {
     inner: HashMap<WordId, WordMapEntry>,
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Hash)]
+#[derive(Debug, Clone, Eq, PartialEq, Hash, Serialize, Deserialize)]
 pub struct WordMapEntry {
     pub metadata: DictWordMetadata,
     pub canonical_spelling: CharString,

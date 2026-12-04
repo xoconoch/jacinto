@@ -22,6 +22,8 @@ dictionary-es:
     python3 tools/build_spanish_dictionary.py
     python3 tools/build_spanish_accent_lexicon.py
     python3 tools/build_spanish_verb_maps.py
+    cargo run --release -p jacinto-core --example write_dict_blob
+    cargo run --release -p jacinto-core --example write_fst_blob
 
 # Run the headless Neovim smoke test against a locally built jacinto-ls.
 test-nvim:

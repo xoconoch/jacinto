@@ -1,14 +1,14 @@
 use std::{
     borrow::Cow,
     cell::RefCell,
-    sync::{Arc, LazyLock},
+    sync::{Arc, LazyLock, OnceLock},
 };
 
 use fst::{IntoStreamer, Map as FstMap, Streamer, map::StreamWithState};
 use hashbrown::HashMap;
 use levenshtein_automata::{DFA, LevenshteinAutomatonBuilder};
 
-use super::{Dictionary, FuzzyMatchResult, MutableDictionary, WordId};
+use super::{Dictionary, FuzzyMatchResult, WordId};
 use crate::{CharString, CharStringExt, DictWordMetadata};
 
 /// An immutable dictionary allowing for very fast spellchecking.
@@ -16,19 +16,24 @@ use crate::{CharString, CharStringExt, DictWordMetadata};
 /// For dictionaries with changing contents, such as user and file dictionaries, prefer
 /// [`MutableDictionary`].
 pub struct FstDictionary {
-    /// Underlying [`super::MutableDictionary`] used for everything except fuzzy finding
-    mutable_dict: Arc<MutableDictionary>,
-    /// Used for fuzzy-finding the index of words or metadata
+    /// Used for fuzzy-finding the index of words or metadata.
     word_map: FstMap<Vec<u8>>,
-    /// Used for fuzzy-finding the index of words or metadata
+    /// Canonical spellings and metadata, indexed by the values in `word_map`.
+    /// Sorted by the lowercase form used as the FST key.
     words: Vec<(CharString, DictWordMetadata)>,
+    /// Lazily built reverse index for [`Dictionary::get_word_from_id`].
+    id_index: OnceLock<HashMap<WordId, usize>>,
 }
 
 const EXPECTED_DISTANCE: u8 = 3;
 const TRANSPOSITION_COST_ONE: bool = true;
 
-static DICT: LazyLock<Arc<FstDictionary>> =
-    LazyLock::new(|| Arc::new((*MutableDictionary::curated()).clone().into()));
+static DICT: LazyLock<Arc<FstDictionary>> = LazyLock::new(|| {
+    Arc::new(FstDictionary::precompiled(
+        include_bytes!("../../data/spanish_words.bin"),
+        include_bytes!("../../data/spanish_fst.bin"),
+    ))
+});
 
 thread_local! {
     // Builders are computationally expensive and do not depend on the word, so we store a
@@ -43,7 +48,7 @@ thread_local! {
 
 impl PartialEq for FstDictionary {
     fn eq(&self, other: &Self) -> bool {
-        self.mutable_dict == other.mutable_dict
+        self.words == other.words
     }
 }
 
@@ -54,31 +59,65 @@ impl FstDictionary {
         (*DICT).clone()
     }
 
+    /// Create the curated dictionary from the precompiled word and FST blobs.
+    fn precompiled(word_bytes: &[u8], fst_bytes: &[u8]) -> Self {
+        let (words, consumed) = bincode::serde::decode_from_slice::<
+            Vec<(CharString, DictWordMetadata)>,
+            _,
+        >(word_bytes, bincode::config::standard())
+        .expect("Failed to decode curated dictionary words");
+        assert_eq!(
+            consumed,
+            word_bytes.len(),
+            "curated dictionary word blob has trailing data"
+        );
+        let word_map =
+            FstMap::new(fst_bytes.to_vec()).expect("Failed to load curated dictionary FST");
+        Self {
+            word_map,
+            words,
+            id_index: OnceLock::new(),
+        }
+    }
+
     /// Construct a new [`FstDictionary`] using a wordlist as a source.
     /// This can be expensive, so only use this if fast fuzzy searches are worth it.
     pub fn new(mut words: Vec<(CharString, DictWordMetadata)>) -> Self {
-        words.sort_unstable_by(|(a, _), (b, _)| a.cmp(b));
-        words.dedup_by(|(a, _), (b, _)| a == b);
+        words.sort_unstable_by_key(|(word, _)| word.to_lower().to_vec());
+        words.dedup_by(|(a, _), (b, _)| a.to_lower() == b.to_lower());
 
         let mut builder = fst::MapBuilder::memory();
         for (index, (word, _)) in words.iter().enumerate() {
-            let word = word.iter().collect::<String>();
+            let key: String = word.to_lower().iter().collect();
             builder
-                .insert(word, index as u64)
+                .insert(key, index as u64)
                 .expect("Insertion not in lexicographical order!");
         }
 
         let fst_bytes = builder.into_inner().unwrap();
         let word_map = FstMap::new(fst_bytes).expect("Unable to build FST map.");
 
-        let mut mutable_dict = MutableDictionary::new();
-        mutable_dict.extend_words(words.iter().cloned());
-
         FstDictionary {
-            mutable_dict: Arc::new(mutable_dict),
             word_map,
             words,
+            id_index: OnceLock::new(),
         }
+    }
+
+    fn key_for(word: &[char]) -> Vec<u8> {
+        word.to_lower().iter().collect::<String>().into_bytes()
+    }
+
+    fn lookup(&self, word: &[char]) -> Option<&(CharString, DictWordMetadata)> {
+        let key = Self::key_for(word);
+        let index = self.word_map.get(key)?;
+        self.words.get(index as usize)
+    }
+
+    fn lookup_str(&self, word: &str) -> Option<&(CharString, DictWordMetadata)> {
+        let key = word.to_lowercase().into_bytes();
+        let index = self.word_map.get(key)?;
+        self.words.get(index as usize)
     }
 }
 
@@ -127,19 +166,21 @@ fn merge_best_distances(
 
 impl Dictionary for FstDictionary {
     fn contains_word(&self, word: &[char]) -> bool {
-        self.mutable_dict.contains_word(word)
+        self.lookup(word).is_some()
     }
 
     fn contains_word_str(&self, word: &str) -> bool {
-        self.mutable_dict.contains_word_str(word)
+        self.lookup_str(word).is_some()
     }
 
     fn get_word_metadata(&self, word: &[char]) -> Option<Cow<'_, DictWordMetadata>> {
-        self.mutable_dict.get_word_metadata(word)
+        self.lookup(word)
+            .map(|(_, metadata)| Cow::Borrowed(metadata))
     }
 
     fn get_word_metadata_str(&self, word: &str) -> Option<Cow<'_, DictWordMetadata>> {
-        self.mutable_dict.get_word_metadata_str(word)
+        self.lookup_str(word)
+            .map(|(_, metadata)| Cow::Borrowed(metadata))
     }
 
     fn fuzzy_match(
@@ -214,34 +255,67 @@ impl Dictionary for FstDictionary {
     }
 
     fn words_iter(&self) -> Box<dyn Iterator<Item = &'_ [char]> + Send + '_> {
-        self.mutable_dict.words_iter()
+        Box::new(self.words.iter().map(|(word, _)| word.as_slice()))
     }
 
     fn word_count(&self) -> usize {
-        self.mutable_dict.word_count()
+        self.words.len()
     }
 
     fn contains_exact_word(&self, word: &[char]) -> bool {
-        self.mutable_dict.contains_exact_word(word)
+        let normalized = word.normalized();
+        self.lookup(normalized.as_ref())
+            .is_some_and(|(canonical, _)| canonical.as_slice() == normalized.as_ref())
     }
 
     fn contains_exact_word_str(&self, word: &str) -> bool {
-        self.mutable_dict.contains_exact_word_str(word)
+        let word: CharString = word.chars().collect();
+        self.contains_exact_word(word.as_ref())
     }
 
     fn get_correct_capitalization_of(&self, word: &[char]) -> Option<&'_ [char]> {
-        self.mutable_dict.get_correct_capitalization_of(word)
+        self.lookup(word).map(|(canonical, _)| canonical.as_slice())
     }
 
     fn get_word_from_id(&self, id: &WordId) -> Option<&[char]> {
-        self.mutable_dict.get_word_from_id(id)
+        let index = self
+            .id_index
+            .get_or_init(|| {
+                self.words
+                    .iter()
+                    .enumerate()
+                    .map(|(index, (word, _))| (WordId::from_word_chars(word), index))
+                    .collect()
+            })
+            .get(id)?;
+        self.words.get(*index).map(|(word, _)| word.as_slice())
     }
 
     fn find_words_with_prefix(&self, prefix: &[char]) -> Vec<Cow<'_, [char]>> {
-        self.mutable_dict.find_words_with_prefix(prefix)
+        let mut found = Vec::new();
+
+        for (word, _) in &self.words {
+            if let Some(item_prefix) = word.get(0..prefix.len())
+                && item_prefix == prefix
+            {
+                found.push(Cow::Borrowed(word.as_slice()));
+            }
+        }
+
+        found
     }
 
     fn find_words_with_common_prefix(&self, word: &[char]) -> Vec<Cow<'_, [char]>> {
-        self.mutable_dict.find_words_with_common_prefix(word)
+        let mut found = Vec::new();
+
+        for (item, _) in &self.words {
+            if let Some(item_prefix) = word.get(0..item.len())
+                && item_prefix == item.as_slice()
+            {
+                found.push(Cow::Borrowed(item.as_slice()));
+            }
+        }
+
+        found
     }
 }
