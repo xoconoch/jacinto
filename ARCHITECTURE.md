@@ -66,6 +66,31 @@ The context rules on top of the engine are:
 - `SpanishMasTilde` — `más` (comparative) vs `mas` (literary “but”).
 - `SpanishPorQueFamily` — `por qué`, `porque`, `porqué`, and `por que`.
 
+## Agreement
+
+`jacinto-core/src/linting/spanish/agreement.rs` holds the shared clause helpers:
+subject discovery (before and after the verb), coordinated and relative
+subjects, prepositional-complement skipping, gender/number inflection, and a
+conservative third-person verb number change.
+
+The agreement rules are:
+
+- `SpanishSubjectVerbAgreement` — explicit pronouns, noun phrases, inverted
+  subjects, coordinated subjects, object relatives, long-distance subjects,
+  collectives, and metonymic singular subjects.
+- `SpanishPredicateAdjectiveAgreement` — predicate adjectives after `ser`,
+  `estar`, `parecer`, `resultar`, including relative clauses and coordinated
+  predicates.
+- `SpanishParticipleAgreement` — passive and `estar` participles, while leaving
+  `haber` compound tenses invariant.
+- `SpanishImpersonalSeAgreement` — passive-reflexive `se` with plural/singular
+  noun phrases.
+- `SpanishAppositiveAgreement` — comma-set adjective appositives.
+- `SpanishApocope` — `cualquier`, `gran`, `veintiún`, `cien`, `primer`,
+  `algún`, `ningún`, plus feminine forms.
+- `SpanishGenderSuffix` — productive gender endings such as `-ción`, `-dad`,
+  `-tad`, `-umbre`, `-ie`, `-sis`, `-itis`, `-osis`, `-triz`, and Greek `-ma`.
+
 ## Design constraints
 
 - Spanish only; the English rule set and data have been removed.

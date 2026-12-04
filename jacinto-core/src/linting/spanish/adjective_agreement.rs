@@ -1,4 +1,5 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
+use super::agreement::is_haber_form;
 use crate::{Document, Gender, GrammaticalNumber, Token, TokenStringExt};
 
 /// Checks gender/number agreement between a noun and a following adjective.
@@ -34,14 +35,17 @@ fn check_pair(noun: &Token, adjective: &Token, source: &[char]) -> Option<Lint> 
     let noun_meta = noun.kind.as_word()?.as_ref()?;
     let adjective_meta = adjective.kind.as_word()?.as_ref()?;
 
-    if noun_meta.noun.is_none() || adjective_meta.adjective.is_none() {
+    adjective_meta.adjective?;
+
+    let inferred = super::agreement::infer_gender_number(noun.get_ch(source));
+    if noun_meta.noun.is_none() && inferred.is_none() {
         return None;
     }
 
-    let (Some(noun_gender), Some(noun_number)) = (noun_meta.gender, noun_meta.grammatical_number)
-    else {
-        return None;
-    };
+    let (noun_gender, noun_number) = noun_meta
+        .gender
+        .zip(noun_meta.grammatical_number)
+        .or(inferred)?;
     let (Some(adj_gender), Some(adj_number)) =
         (adjective_meta.gender, adjective_meta.grammatical_number)
     else {
@@ -75,11 +79,36 @@ impl Linter for SpanishAdjectiveAgreement {
         for chunk in document.iter_chunks() {
             let words: Vec<Token> = chunk.iter_words().cloned().collect();
 
-            for pair in words.windows(2) {
-                if let Some(lint) = check_pair(&pair[0], &pair[1], source) {
+            for index in 0..words.len().saturating_sub(1) {
+                let left = &words[index];
+                let right = &words[index + 1];
+                let previous = index
+                    .checked_sub(1)
+                    .and_then(|previous| words.get(previous));
+
+                // `He escrito cartas`: the participle belongs to a compound
+                // tense and does not agree with the object.
+                let compound_participle = previous.is_some_and(|previous| {
+                    is_haber_form(previous, source)
+                        && ((left.kind.as_word().is_some()
+                            && super::agreement::metadata(left)
+                                .and_then(|meta| meta.verb)
+                                .and_then(|verb| verb.spanish)
+                                .is_some_and(|spanish| spanish.non_finite.is_some()))
+                            || (right.kind.as_word().is_some()
+                                && super::agreement::metadata(right)
+                                    .and_then(|meta| meta.verb)
+                                    .and_then(|verb| verb.spanish)
+                                    .is_some_and(|spanish| spanish.non_finite.is_some())))
+                });
+                if compound_participle {
+                    continue;
+                }
+
+                if let Some(lint) = check_pair(left, right, source) {
                     lints.push(lint);
                 }
-                if let Some(lint) = check_pair(&pair[1], &pair[0], source) {
+                if let Some(lint) = check_pair(right, left, source) {
                     lints.push(lint);
                 }
             }
@@ -251,6 +280,47 @@ mod tests {
             SpanishAdjectiveAgreement,
             0,
         );
+    }
+
+    #[test]
+    fn corrects_suffix_gender_crisis() {
+        assert_suggestion_result(
+            "La crisis económico es grave.",
+            SpanishAdjectiveAgreement,
+            "La crisis económica es grave.",
+        );
+    }
+
+    #[test]
+    fn corrects_suffix_gender_analisis() {
+        assert_suggestion_result(
+            "El análisis detallada es útil.",
+            SpanishAdjectiveAgreement,
+            "El análisis detallado es útil.",
+        );
+    }
+
+    #[test]
+    fn corrects_suffix_gender_hipnosis() {
+        assert_suggestion_result(
+            "La hipnosis profundo funciona.",
+            SpanishAdjectiveAgreement,
+            "La hipnosis profunda funciona.",
+        );
+    }
+
+    #[test]
+    fn corrects_elliptical_subject_predicate() {
+        assert_suggestion_result(
+            "Las casas son grandes y los pisos pequeño.",
+            SpanishAdjectiveAgreement,
+            "Las casas son grandes y los pisos pequeños.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_haber_compound() {
+        assert_lint_count("He escrito cartas.", SpanishAdjectiveAgreement, 0);
     }
 
     #[test]

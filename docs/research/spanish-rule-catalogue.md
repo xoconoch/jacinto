@@ -243,6 +243,13 @@ and test names, not necessarily the final `default_config.json` keys.
 
 #### Agreement
 
+> **Status (2026-12):** implemented in the agreement block:
+> `SpanishSubjectVerbAgreement`, `SpanishPredicateAdjectiveAgreement`,
+> `SpanishParticipleAgreement`, `SpanishImpersonalSeAgreement`,
+> `SpanishAppositiveAgreement`, `SpanishApocope`, and
+> `SpanishGenderSuffix`. The catalogue entries below remain as the detailed
+> specification.
+
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
 | `P0-AGR-01` | AGR | concordancia sujeto-verbo | Los niños juega en el parque. → Los niños juegan en el parque. | Muy alta. Núcleo de la gramática. | Medio: sujetos coordinados, colectivos e inversión. | Morfología/POS | Ctx | New |

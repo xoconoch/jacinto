@@ -21,14 +21,16 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishClosingMarks,
-    SpanishCommonAccents, SpanishContractions, SpanishDeTilde, SpanishDequeismo,
-    SpanishDeterminerAgreement, SpanishEchoHecho, SpanishElAccent, SpanishElAgua,
-    SpanishFeminineExceptions, SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos,
-    SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHubieron,
-    SpanishIndirectInterrogatives, SpanishInterrogativeAccents, SpanishIrregularForms,
-    SpanishLaGente, SpanishLanguageCase, SpanishMasTilde, SpanishMasculineExceptions,
-    SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorQueFamily,
+    SpanishAdjectiveAgreement, SpanishApocope, SpanishAppositiveAgreement, SpanishAunNo,
+    SpanishCliticOrder, SpanishClosingMarks, SpanishCommonAccents, SpanishContractions,
+    SpanishDeTilde, SpanishDequeismo, SpanishDeterminerAgreement, SpanishEchoHecho,
+    SpanishElAccent, SpanishElAgua, SpanishFeminineExceptions, SpanishGenderSuffix,
+    SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos, SpanishHaberSi,
+    SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHubieron,
+    SpanishImpersonalSeAgreement, SpanishIndirectInterrogatives, SpanishInterrogativeAccents,
+    SpanishIrregularForms, SpanishLaGente, SpanishLanguageCase, SpanishMasTilde,
+    SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks,
+    SpanishParticipleAgreement, SpanishPorQueFamily, SpanishPredicateAdjectiveAgreement,
     SpanishPrepositionRegime, SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo,
     SpanishRedundancy, SpanishSeQue, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo,
     SpanishStressAccent, SpanishSubjectVerbAgreement, SpanishTeTilde, SpanishTuAccent,
@@ -281,10 +283,13 @@ impl LintGroup {
 
         if dialect.language() == Language::Spanish {
             out.add("SpanishAdjectiveAgreement", SpanishAdjectiveAgreement);
+            out.add("SpanishApocope", SpanishApocope);
+            out.add("SpanishAppositiveAgreement", SpanishAppositiveAgreement);
             out.add_chunk_expr_linter("SpanishAunNo", SpanishAunNo::default());
             out.add_chunk_expr_linter("SpanishCliticOrder", SpanishCliticOrder::default());
             out.add("SpanishClosingMarks", SpanishClosingMarks);
             out.add("SpanishCommonAccents", SpanishCommonAccents);
+            out.add("SpanishGenderSuffix", SpanishGenderSuffix);
             out.add("SpanishStressAccent", SpanishStressAccent);
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add("SpanishDeTilde", SpanishDeTilde);
@@ -310,6 +315,7 @@ impl LintGroup {
                 SpanishHabianImpersonal::default(),
             );
             out.add("SpanishGustarAgreement", SpanishGustarAgreement);
+            out.add("SpanishImpersonalSeAgreement", SpanishImpersonalSeAgreement);
             out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
             out.add_chunk_expr_linter(
                 "SpanishIndirectInterrogatives",
@@ -330,6 +336,11 @@ impl LintGroup {
             out.add("SpanishLanguageCase", SpanishLanguageCase);
             out.add("SpanishMonthDayCase", SpanishMonthDayCase);
             out.add("SpanishOpeningMarks", SpanishOpeningMarks);
+            out.add("SpanishParticipleAgreement", SpanishParticipleAgreement);
+            out.add(
+                "SpanishPredicateAdjectiveAgreement",
+                SpanishPredicateAdjectiveAgreement,
+            );
             out.add("SpanishPorQueFamily", SpanishPorQueFamily);
             out.add_chunk_expr_linter(
                 "SpanishPrepositionRegime",
@@ -373,10 +384,13 @@ impl LintGroup {
         if dialect.language() == Language::Spanish {
             for name in [
                 "SpanishAdjectiveAgreement",
+                "SpanishApocope",
+                "SpanishAppositiveAgreement",
                 "SpanishAunNo",
                 "SpanishCliticOrder",
                 "SpanishClosingMarks",
                 "SpanishCommonAccents",
+                "SpanishGenderSuffix",
                 "SpanishStressAccent",
                 "SpanishContractions",
                 "SpanishDeTilde",
@@ -393,6 +407,8 @@ impl LintGroup {
                 "SpanishHabemos",
                 "SpanishHabianImpersonal",
                 "SpanishHubieron",
+                "SpanishImpersonalSeAgreement",
+                "SpanishIndirectInterrogatives",
                 "SpanishInterrogativeAccents",
                 "SpanishMasTilde",
                 "SpanishMasculineExceptions",
@@ -400,7 +416,9 @@ impl LintGroup {
                 "SpanishMiAccent",
                 "SpanishMonthDayCase",
                 "SpanishOpeningMarks",
+                "SpanishParticipleAgreement",
                 "SpanishPorQueFamily",
+                "SpanishPredicateAdjectiveAgreement",
                 "SpanishPrepositionRegime",
                 "SpanishPronounOrder",
                 "SpanishQuantifierAgreement",
@@ -602,6 +620,37 @@ mod spanish_tests {
             assert!(group.contains_key(name), "{name} is not registered");
             assert!(group.config.is_rule_enabled(name), "{name} is disabled");
         }
+    }
+
+    #[test]
+    fn spanish_agreement_rules_are_enabled() {
+        let group = group();
+        for name in [
+            "SpanishSubjectVerbAgreement",
+            "SpanishPredicateAdjectiveAgreement",
+            "SpanishParticipleAgreement",
+            "SpanishImpersonalSeAgreement",
+            "SpanishAppositiveAgreement",
+            "SpanishApocope",
+            "SpanishGenderSuffix",
+        ] {
+            assert!(group.contains_key(name), "{name} is not registered");
+            assert!(group.config.is_rule_enabled(name), "{name} is disabled");
+        }
+    }
+
+    #[test]
+    fn lints_spanish_subject_verb_agreement() {
+        assert_lint_count("Los niños juega.", group(), 1);
+    }
+
+    #[test]
+    fn clean_agreement_sentence_has_no_lints() {
+        assert_lint_count(
+            "El niño de la casa juega mientras las niñas, cansadas, leen.",
+            group(),
+            0,
+        );
     }
 
     #[test]

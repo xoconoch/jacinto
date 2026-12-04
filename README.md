@@ -9,10 +9,12 @@ It runs entirely offline. Nothing you write leaves your machine.
 ## Status
 
 Early development. The Spanish dictionary, tokenizer, morphology/POS layer, LSP,
-Neovim plugin, and 45 Spanish rules work. The engine includes a syllabifier and
-stress engine, a generated lexical accent table, and the core `dé/de`, `sí/si`,
-`más/mas`, and `por qué`/`porque`/`porqué`/`por que` rules. The English rule set
-has been removed.
+Neovim plugin, and 51 Spanish rules work. The engine includes a syllabifier and
+stress engine, a generated lexical accent table, the core `dé/de`, `sí/si`,
+`más/mas`, and `por qué`/`porque`/`porqué`/`por que` rules, and an agreement
+block covering subject–verb, predicate adjectives, participles, passive `se`,
+appositives, apocope, and suffix-based gender. The English rule set has been
+removed.
 
 ## Requirements
 

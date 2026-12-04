@@ -314,6 +314,48 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishApocope",
+								"state": true,
+								"label": "Apócope: gran, primer, algún"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAppositiveAgreement",
+								"state": true,
+								"label": "Concordancia en aposición"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishGenderSuffix",
+								"state": true,
+								"label": "Género por sufijos"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishImpersonalSeAgreement",
+								"state": true,
+								"label": "Pasiva refleja con se"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishParticipleAgreement",
+								"state": true,
+								"label": "Concordancia de participio"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPredicateAdjectiveAgreement",
+								"state": true,
+								"label": "Adjetivo predicativo"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishPrepositionRegime",
 								"state": true,
 								"label": "Régimen preposicional"
