@@ -1,5 +1,6 @@
 mod adjective_agreement;
 mod aun_no;
+mod clitic_order;
 mod contractions;
 mod dequeismo;
 mod determiner_agreement;
@@ -26,6 +27,7 @@ mod tu_accent;
 
 pub use adjective_agreement::SpanishAdjectiveAgreement;
 pub use aun_no::SpanishAunNo;
+pub use clitic_order::SpanishCliticOrder;
 pub use contractions::SpanishContractions;
 pub use dequeismo::SpanishDequeismo;
 pub use determiner_agreement::SpanishDeterminerAgreement;

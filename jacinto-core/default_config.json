@@ -314,6 +314,13 @@
 								"state": true,
 								"label": "Aún no"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishCliticOrder",
+								"state": true,
+								"label": "Orden de pronombres"
+							}
 						}
 					]
 				}
