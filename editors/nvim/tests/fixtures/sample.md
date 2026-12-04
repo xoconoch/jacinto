@@ -39,3 +39,5 @@ Mucho gente vino.
 No sé que hacer.
 Él libro es nuevo.
 El es médico.
+La gente piensan.
+Me gusta las manzanas.

@@ -318,6 +318,20 @@
 								"state": true,
 								"label": "Concordancia de cuantificadores"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishGustarAgreement",
+								"state": true,
+								"label": "Concordancia con gustar"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishLaGente",
+								"state": true,
+								"label": "La gente + verbo"
+							}
 						}
 					]
 				}

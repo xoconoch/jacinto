@@ -24,9 +24,10 @@ use super::spanish::{
     SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishClosingMarks,
     SpanishCommonAccents, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
     SpanishEchoHecho, SpanishElAccent, SpanishElAgua, SpanishFeminineExceptions,
-    SpanishHaParticiple, SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido,
-    SpanishHayAhi, SpanishHubieron, SpanishIndirectInterrogatives, SpanishInterrogativeAccents,
-    SpanishIrregularForms, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
+    SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos, SpanishHaberSi,
+    SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHubieron,
+    SpanishIndirectInterrogatives, SpanishInterrogativeAccents, SpanishIrregularForms,
+    SpanishLaGente, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
     SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime,
     SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy,
     SpanishSeQue, SpanishSiMismo, SpanishSinoSiNo, SpanishSubjectVerbAgreement, SpanishTeTilde,
@@ -306,6 +307,7 @@ impl LintGroup {
                 "SpanishHabianImpersonal",
                 SpanishHabianImpersonal::default(),
             );
+            out.add("SpanishGustarAgreement", SpanishGustarAgreement);
             out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
             out.add_chunk_expr_linter(
                 "SpanishIndirectInterrogatives",
@@ -321,6 +323,7 @@ impl LintGroup {
                 SpanishMasculineExceptions::default(),
             );
             out.add_chunk_expr_linter("SpanishMiAccent", SpanishMiAccent::default());
+            out.add("SpanishLaGente", SpanishLaGente::default());
             out.add("SpanishLanguageCase", SpanishLanguageCase);
             out.add("SpanishMonthDayCase", SpanishMonthDayCase);
             out.add("SpanishOpeningMarks", SpanishOpeningMarks);
