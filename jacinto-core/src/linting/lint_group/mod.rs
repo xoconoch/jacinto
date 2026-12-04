@@ -21,9 +21,9 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement, SpanishElAgua,
-    SpanishFeminineExceptions, SpanishHabemos, SpanishHabianImpersonal, SpanishHubieron,
-    SpanishInterrogativeAccents, SpanishMasculineExceptions, SpanishMiAccent,
+    SpanishAdjectiveAgreement, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
+    SpanishElAgua, SpanishFeminineExceptions, SpanishHabemos, SpanishHabianImpersonal,
+    SpanishHubieron, SpanishInterrogativeAccents, SpanishMasculineExceptions, SpanishMiAccent,
     SpanishPorqueQuestion, SpanishPronounOrder, SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo,
     SpanishTeTilde, SpanishTuAccent,
 };
@@ -274,6 +274,7 @@ impl LintGroup {
         out.add("SpellCheck", SpellCheck::new(dictionary.clone(), dialect));
 
         if dialect.language() == Language::Spanish {
+            out.add("SpanishAdjectiveAgreement", SpanishAdjectiveAgreement);
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
             out.add_chunk_expr_linter(
@@ -330,6 +331,7 @@ impl LintGroup {
 
         if dialect.language() == Language::Spanish {
             for name in [
+                "SpanishAdjectiveAgreement",
                 "SpanishContractions",
                 "SpanishDequeismo",
                 "SpanishDeterminerAgreement",

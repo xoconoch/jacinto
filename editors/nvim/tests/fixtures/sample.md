@@ -16,3 +16,4 @@ El mano está sucio.
 La agua está fría.
 Quiero un te.
 La libro es bueno.
+La casa blanco es grande.

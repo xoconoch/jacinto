@@ -1,3 +1,4 @@
+mod adjective_agreement;
 mod contractions;
 mod dequeismo;
 mod determiner_agreement;
@@ -17,6 +18,7 @@ mod sino_si_no;
 mod te_tilde;
 mod tu_accent;
 
+pub use adjective_agreement::SpanishAdjectiveAgreement;
 pub use contractions::SpanishContractions;
 pub use dequeismo::SpanishDequeismo;
 pub use determiner_agreement::SpanishDeterminerAgreement;

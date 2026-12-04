@@ -91,11 +91,12 @@ def main() -> int:
         word, flags = parts
         if not word.isalpha():
             continue
-        gender = next((c for c in flags if c in "MF"), None)
-        number = next((c for c in flags if c in "SP"), None)
-        if gender is None or number is None:
+        flags = flags.upper()
+        if any(c not in "MFSPNA" for c in flags):
             continue
-        morphology[word.lower()] = gender + number
+        if not any(c in "MF" for c in flags) or not any(c in "SP" for c in flags):
+            continue
+        morphology[word.lower()] = flags
         words.add(word.lower())
 
     for line in read_words(SUPPLEMENT):

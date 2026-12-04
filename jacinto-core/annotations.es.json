@@ -20,6 +20,16 @@
 			"metadata": {
 				"grammatical_number": "Plural"
 			}
+		},
+		"N": {
+			"metadata": {
+				"noun": {}
+			}
+		},
+		"A": {
+			"metadata": {
+				"adjective": {}
+			}
 		}
 	}
 }

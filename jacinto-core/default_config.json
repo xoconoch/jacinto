@@ -227,6 +227,13 @@
 								"state": true,
 								"label": "Concordancia de artículo"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAdjectiveAgreement",
+								"state": true,
+								"label": "Concordancia de adjetivo"
+							}
 						}
 					]
 				}
