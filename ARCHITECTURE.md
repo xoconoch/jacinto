@@ -119,6 +119,18 @@ The verb rules are:
 - `SpanishHaberImpersonal` — `haber que` → `hay que`; existing rules cover
   `han habido`, `habían`, `hubieron`, `habemos`, and `a`/`ha` before participles.
 
+## Prepositions, homophones and punctuation
+
+- `SpanishPrepositionRegime` and `SpanishNominalRegime` cover verb and
+  adjective/noun régime (`depende de`, `insiste en`, `capaz de`, `fiel a`).
+- `SpanishPorPara`, `SpanishPlacePrepositions`, and
+  `SpanishPrepositionalLocutions` cover fixed `por/para` expressions, place
+  prepositions, and locutions such as `antes de que` and `en caso de que`.
+- Homophone rules cover `haya/halla/allá`, `vaya/valla/baya`, `tubo/tuvo`,
+  `abría/habría`, `conque/con que`, and `ahí/hay`.
+- Punctuation rules cover vocative commas, enumeration commas, decimal commas,
+  ordinal marks (`1.º`, `2.ª`), and ellipsis spacing.
+
 ## Design constraints
 
 - Spanish only; the English rule set and data have been removed.

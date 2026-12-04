@@ -272,6 +272,13 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishRegimeQueismo",
+								"state": true,
+								"label": "Queísmo de régimen"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishSiMismo",
 								"state": true,
 								"label": "Sí mismo / entre sí"
@@ -558,6 +565,121 @@
 								"name": "SpanishElAccent",
 								"state": true,
 								"label": "Él / el"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"Group": {
+				"label": "Prepositions and Confusables",
+				"description": "Régimen preposicional, homófonos y puntuación ampliada.",
+				"child": {
+					"settings": [
+						{
+							"Bool": {
+								"name": "SpanishNominalRegime",
+								"state": true,
+								"label": "Régimen nominal y adjetival"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPorPara",
+								"state": true,
+								"label": "Por / para"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPlacePrepositions",
+								"state": true,
+								"label": "Preposiciones de lugar"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPrepositionalLocutions",
+								"state": true,
+								"label": "Locuciones prepositivas"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHayaHallaAlla",
+								"state": true,
+								"label": "Haya / halla / allá"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishVayaVallaBaya",
+								"state": true,
+								"label": "Vaya / valla / baya"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishTuboTuvo",
+								"state": true,
+								"label": "Tubo / tuvo"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAbriaHabria",
+								"state": true,
+								"label": "Abría / habría"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishConque",
+								"state": true,
+								"label": "Conque / con que"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAhiHay",
+								"state": true,
+								"label": "Ahí / hay (inverso)"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishVocativeComma",
+								"state": true,
+								"label": "Coma vocativa"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishEnumerationComma",
+								"state": true,
+								"label": "Coma de enumeración"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishOrdinalMarks",
+								"state": true,
+								"label": "Ordinales 1.º / 2.ª"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishDecimalComma",
+								"state": true,
+								"label": "Coma decimal"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishEllipsisSpacing",
+								"state": true,
+								"label": "Espacio antes de puntos suspensivos"
 							}
 						}
 					]

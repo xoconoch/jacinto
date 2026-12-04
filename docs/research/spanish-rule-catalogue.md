@@ -286,6 +286,10 @@ and test names, not necessarily the final `default_config.json` keys.
 
 #### Prepositions
 
+> **Status (2026-12):** implemented: verb and nominal régime, core `por/para`
+> and place prepositions, prepositional locutions (including inverse
+> dequeísmo), and regime queísmo (`insiste que` → `insiste en que`).
+
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
 | `P0-PRE-01` | PRE | dequeísmo (parece de que, es posible de que, me alegra de que) | Parece de que va a llover. Es posible de que venga. Me alegra de que estés bien. → Parece que va a llover. Es posible que venga. Me alegra que estés bien. | Alta. Muy estigmatizado en registro culto. | Bajo/Medio: algunos verbos sí rigen «de». | POS | Ctx | Extend |

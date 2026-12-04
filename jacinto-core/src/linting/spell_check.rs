@@ -108,6 +108,12 @@ impl<T: Dictionary> Linter for SpellCheck<T> {
         for word in document.iter_words() {
             let word_chars = document.get_span_content(&word.span);
 
+            // Ordinal marks `º` and `ª` are valid even though they are not
+            // standalone dictionary words.
+            if word_chars == ['º'] || word_chars == ['ª'] {
+                continue;
+            }
+
             if let Some(metadata) = word.kind.as_word().unwrap()
                 && metadata.dialects.is_dialect_enabled(self.dialect)
                 && (self.dictionary.contains_exact_word(word_chars)

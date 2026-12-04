@@ -1,7 +1,7 @@
 use super::super::expr_linter::Chunk;
 use super::super::{ExprLinter, Lint, LintKind, Suggestion};
-use crate::Token;
 use crate::expr::{Expr, ExprMap, SequenceExpr};
+use crate::{Token, TokenStringExt};
 
 static DETERMINERS: &[&str] = &[
     "el", "un", "los", "unos", "este", "estos", "ese", "esos", "aquel", "aquellos",
@@ -25,6 +25,24 @@ impl Default for SpanishEchoHecho {
             "hechos",
         );
         map.insert(SequenceExpr::aco("de").t_ws().t_aco("echo"), "hecho");
+        map.insert(SequenceExpr::aco("bien").t_ws().t_aco("echo"), "bien hecho");
+        map.insert(SequenceExpr::aco("mal").t_ws().t_aco("echo"), "mal hecho");
+        map.insert(
+            SequenceExpr::aco("dicho")
+                .t_ws()
+                .t_aco("y")
+                .t_ws()
+                .t_aco("echo"),
+            "dicho y hecho",
+        );
+        map.insert(
+            SequenceExpr::aco("una")
+                .t_ws()
+                .t_aco("vez")
+                .t_ws()
+                .t_aco("echo"),
+            "una vez hecho",
+        );
 
         Self { expr: map }
     }
@@ -40,9 +58,14 @@ impl ExprLinter for SpanishEchoHecho {
     fn match_to_lint(&self, matched_tokens: &[Token], source: &[char]) -> Option<Lint> {
         let replacement = *self.expr.lookup(0, matched_tokens, source)?;
         let token = matched_tokens.last()?;
+        let span = if replacement.contains(' ') {
+            matched_tokens[0..].span()?
+        } else {
+            token.span
+        };
 
         Some(Lint {
-            span: token.span,
+            span,
             lint_kind: LintKind::WordChoice,
             suggestions: vec![Suggestion::replace_with_match_case(
                 replacement.chars().collect(),
@@ -144,6 +167,38 @@ mod tests {
     #[test]
     fn corrects_de_echo_capitalized() {
         assert_suggestion_result("De echo, sí.", SpanishEchoHecho::default(), "De hecho, sí.");
+    }
+
+    #[test]
+    fn corrects_bien_echo() {
+        assert_suggestion_result(
+            "Está bien echo.",
+            SpanishEchoHecho::default(),
+            "Está bien hecho.",
+        );
+    }
+
+    #[test]
+    fn corrects_mal_echo() {
+        assert_suggestion_result(
+            "Está mal echo.",
+            SpanishEchoHecho::default(),
+            "Está mal hecho.",
+        );
+    }
+
+    #[test]
+    fn corrects_dicho_y_echo() {
+        assert_lint_count("Dicho y echo.", SpanishEchoHecho::default(), 1);
+    }
+
+    #[test]
+    fn corrects_una_vez_echo() {
+        assert_lint_count(
+            "Una vez echo, no hay vuelta.",
+            SpanishEchoHecho::default(),
+            1,
+        );
     }
 
     #[test]
