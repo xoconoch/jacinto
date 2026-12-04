@@ -30,6 +30,9 @@ impl ExprLinter for SpanishDeterminerAgreement {
         let noun = matched_tokens.last()?;
 
         let metadata = noun.kind.as_word()?.as_ref()?;
+        if metadata.noun.is_none() {
+            return None;
+        }
         let gender = metadata.gender?;
         let number = metadata.grammatical_number?;
 

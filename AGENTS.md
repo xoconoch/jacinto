@@ -59,6 +59,7 @@ Run `just format` before handing work back. The full Rust test suite is green.
   is required.
 - Regenerate the dictionary with `just dictionary-es` after source changes.
 - Keep results conservative: false positives are worse than missed lints.
+- Add clean prose to `jacinto-core/tests/corpus/` when adding rules; `just test-corpus` must stay green.
 
 ## Neovim plugin
 

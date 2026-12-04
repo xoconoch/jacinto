@@ -29,3 +29,7 @@ test-nvim:
 # Run the Rust test suite.
 test-rust:
     cargo test --workspace
+
+# Run the clean-prose false-positive gate.
+test-corpus:
+    cargo test -p jacinto-core --test corpus
