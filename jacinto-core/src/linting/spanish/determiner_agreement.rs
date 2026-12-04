@@ -5,6 +5,12 @@ use crate::{CharStringExt, Gender, GrammaticalNumber, Token};
 
 static ARTICLES: &[&str] = &["el", "la", "los", "las", "un", "una", "unos", "unas"];
 
+/// Feminine nouns that take `el`/`un` in the singular.
+static EL_SINGULAR_EXCEPTIONS: &[&str] = &[
+    "agua", "águila", "aula", "ala", "alma", "arma", "hambre", "hada", "hacha", "área", "ánima",
+    "asa", "asta", "haba", "ánfora", "áncora", "álgebra", "alga", "alba",
+];
+
 /// Checks determiner gender/number against the noun's dictionary metadata.
 pub struct SpanishDeterminerAgreement {
     expr: SequenceExpr,
@@ -31,6 +37,13 @@ impl ExprLinter for SpanishDeterminerAgreement {
 
         let metadata = noun.kind.as_word()?.as_ref()?;
         if metadata.noun.is_none() {
+            return None;
+        }
+        let noun_text = noun.get_ch(source);
+        if EL_SINGULAR_EXCEPTIONS
+            .iter()
+            .any(|word| noun_text.eq_str(word))
+        {
             return None;
         }
         let gender = metadata.gender?;

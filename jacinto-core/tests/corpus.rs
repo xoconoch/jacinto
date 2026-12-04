@@ -1,7 +1,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use jacinto_core::linting::{LintGroup, Linter};
+use jacinto_core::linting::LintGroup;
 use jacinto_core::parsers::Markdown;
 use jacinto_core::spell::FstDictionary;
 use jacinto_core::{Dialect, Document, TokenStringExt};

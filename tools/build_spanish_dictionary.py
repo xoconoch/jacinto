@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 import urllib.request
 from pathlib import Path
@@ -23,6 +24,7 @@ FREQUENCY_URL = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/mas
 ROOT = Path(__file__).resolve().parent.parent
 SUPPLEMENT = ROOT / "tools" / "spanish_supplement.txt"
 MORPHOLOGY = ROOT / "tools" / "spanish_morphology.txt"
+NOMINALS = ROOT / "tools" / "spanish_nominals.tsv"
 
 
 def fetch(url: str, cache_dir: Path) -> Path:
@@ -98,6 +100,38 @@ def main() -> int:
             continue
         morphology[word.lower()] = flags
         words.add(word.lower())
+
+    # Derived nominal morphology from the Wiktionary/kaikki extract.
+    nominals: dict[str, tuple[str, str, set[str]]] = {}
+    conflicts: set[str] = set()
+    with NOMINALS.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            surface = row.get("surface", "").strip()
+            pos = row.get("pos", "")
+            gender = row.get("gender", "").strip().upper()
+            number = row.get("number", "").strip().upper()
+
+            if not surface or not surface.isalpha() or surface[0].isupper():
+                continue
+            if pos not in {"noun", "adj"} or gender not in {"M", "F"} or number not in {"S", "P"}:
+                continue
+
+            surface = surface.lower()
+            tag = "N" if pos == "noun" else "A"
+            if surface in nominals:
+                previous_gender, previous_number, previous_tags = nominals[surface]
+                if (previous_gender, previous_number) != (gender, number):
+                    conflicts.add(surface)
+                else:
+                    previous_tags.add(tag)
+            else:
+                nominals[surface] = (gender, number, {tag})
+
+    for surface, (gender, number, tags) in nominals.items():
+        if surface in conflicts:
+            continue
+        morphology.setdefault(surface, gender + number + "".join(sorted(tags)))
+        words.add(surface)
 
     for line in read_words(SUPPLEMENT):
         word = line.strip()
