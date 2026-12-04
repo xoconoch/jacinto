@@ -75,6 +75,13 @@
 								"state": true,
 								"label": "Signos de apertura ¿ ¡"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishClosingMarks",
+								"state": true,
+								"label": "Cierre de ¿ ¡"
+							}
 						}
 					]
 				}
@@ -105,6 +112,13 @@
 								"name": "WordPressDotcom",
 								"state": true,
 								"label": "WordPress.com"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishRedundancy",
+								"state": true,
+								"label": "Expresiones redundantes"
 							}
 						}
 					]

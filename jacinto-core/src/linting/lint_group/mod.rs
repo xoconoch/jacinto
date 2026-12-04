@@ -21,13 +21,14 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishContractions,
-    SpanishDequeismo, SpanishDeterminerAgreement, SpanishEchoHecho, SpanishElAgua,
-    SpanishFeminineExceptions, SpanishHaParticiple, SpanishHabemos, SpanishHaberSi,
+    SpanishAdjectiveAgreement, SpanishAunNo, SpanishCliticOrder, SpanishClosingMarks,
+    SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement, SpanishEchoHecho,
+    SpanishElAgua, SpanishFeminineExceptions, SpanishHaParticiple, SpanishHabemos, SpanishHaberSi,
     SpanishHabianImpersonal, SpanishHayAhi, SpanishHubieron, SpanishInterrogativeAccents,
     SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase,
     SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime, SpanishPronounOrder,
-    SpanishQueismo, SpanishSeQue, SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde, SpanishTuAccent,
+    SpanishQueismo, SpanishRedundancy, SpanishSeQue, SpanishSiMismo, SpanishSinoSiNo,
+    SpanishTeTilde, SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -279,6 +280,7 @@ impl LintGroup {
             out.add("SpanishAdjectiveAgreement", SpanishAdjectiveAgreement);
             out.add_chunk_expr_linter("SpanishAunNo", SpanishAunNo::default());
             out.add_chunk_expr_linter("SpanishCliticOrder", SpanishCliticOrder::default());
+            out.add("SpanishClosingMarks", SpanishClosingMarks);
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
             out.add_chunk_expr_linter(
@@ -319,6 +321,7 @@ impl LintGroup {
             );
             out.add_chunk_expr_linter("SpanishPronounOrder", SpanishPronounOrder::default());
             out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
+            out.add_chunk_expr_linter("SpanishRedundancy", SpanishRedundancy::default());
             out.add("SpanishSeQue", SpanishSeQue);
             out.add_chunk_expr_linter("SpanishSiMismo", SpanishSiMismo::default());
             out.add_chunk_expr_linter("SpanishSinoSiNo", SpanishSinoSiNo::default());
@@ -350,6 +353,7 @@ impl LintGroup {
                 "SpanishAdjectiveAgreement",
                 "SpanishAunNo",
                 "SpanishCliticOrder",
+                "SpanishClosingMarks",
                 "SpanishContractions",
                 "SpanishDequeismo",
                 "SpanishDeterminerAgreement",
@@ -372,6 +376,7 @@ impl LintGroup {
                 "SpanishPrepositionRegime",
                 "SpanishPronounOrder",
                 "SpanishQueismo",
+                "SpanishRedundancy",
                 "SpanishSeQue",
                 "SpanishSiMismo",
                 "SpanishSinoSiNo",
