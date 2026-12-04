@@ -237,7 +237,10 @@ use super::somewhat_something::SomewhatSomething;
 use super::soon_to_be::SoonToBe;
 use super::sought_after::SoughtAfter;
 use super::spaces::Spaces;
-use super::spanish::{SpanishContractions, SpanishDequeismo, SpanishHubieron, SpanishQueismo};
+use super::spanish::{
+    SpanishContractions, SpanishDequeismo, SpanishHubieron, SpanishInterrogativeAccents,
+    SpanishQueismo,
+};
 use super::spell_check::SpellCheck;
 use super::spelled_numbers::SpelledNumbers;
 use super::split_words::SplitWords;
@@ -1201,6 +1204,10 @@ impl LintGroup {
             out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
             out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
             out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
+            out.add_chunk_expr_linter(
+                "SpanishInterrogativeAccents",
+                SpanishInterrogativeAccents::default(),
+            );
             out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
         }
 
@@ -1228,6 +1235,7 @@ impl LintGroup {
                 "SpanishContractions",
                 "SpanishDequeismo",
                 "SpanishHubieron",
+                "SpanishInterrogativeAccents",
                 "SpanishQueismo",
             ] {
                 out.config.set_rule_enabled_if_unset(name, true);

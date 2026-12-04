@@ -1756,6 +1756,13 @@
 								"state": true,
 								"label": "In Demand / In Depth"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishInterrogativeAccents",
+								"state": true,
+								"label": "Tilde en interrogativos"
+							}
 						}
 					]
 				}
