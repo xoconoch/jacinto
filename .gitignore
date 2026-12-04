@@ -16,3 +16,5 @@ vendor/bundle/
 !.bundle/config
 fastlane/report.xml
 fastlane/README.md
+
+.cache/

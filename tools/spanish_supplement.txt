@@ -1,0 +1,33 @@
+# Extra Spanish words that are not in the public-domain lemario.
+#
+# One word per line. Blank lines and `#` comments are ignored.
+# Keep this list small: it is for common function words and forms that the
+# lemma-oriented source does not include. Prefer fixing the upstream source or
+# adding affix rules for anything systematic.
+aquella
+aquellas
+aquello
+aún
+cuales
+cuanta
+cuantas
+cuantos
+ellas
+esa
+esas
+eso
+esta
+estas
+esto
+mis
+nosotras
+nuestra
+nuestras
+nuestros
+quienes
+sólo
+ustedes
+vosotras
+vuestra
+vuestras
+vuestros

@@ -1,5 +1,14 @@
 [workspace]
-members = ["harper-cli", "harper-core", "harper-ls", "harper-comments", "harper-wasm", "harper-tree-sitter", "harper-html", "harper-literate-haskell", "harper-typst", "harper-stats", "harper-pos-utils", "harper-brill", "harper-ink", "harper-python", "harper-jjdescription", "harper-thesaurus", "harper-asciidoc", "fuzz", "harper-tex", "harper-desktop/src-tauri", "harper-git-commit/"]
+members = [
+    "jacinto-cli",
+    "jacinto-core",
+    "jacinto-ls",
+    "jacinto-dictionary-wordlist",
+    "jacinto-typst",
+    "jacinto-tex",
+    "jacinto-pos-utils",
+    "jacinto-brill",
+]
 resolver = "2"
 
 [profile.test]
@@ -12,9 +21,6 @@ opt-level = 3
 opt-level = 3
 panic = "abort"
 lto = "fat"
-# Stripping binaries triggers a bug in `wasm-opt`.
-# Disable it for now.
-# strip = true
 
 # Release profile with debug info.
 # Useful for debugging and profiling.

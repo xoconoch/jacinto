@@ -1,3 +1,3 @@
-# Harper's Architecture
+# Jacinto's Architecture
 
-This document has been moved to the [online documentation](https://writewithharper.com/docs/contributors/architecture).
+This document has been moved to the [online documentation](https://writewithjacinto.com/docs/contributors/architecture).

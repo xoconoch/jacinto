@@ -7,7 +7,7 @@ soft-clean:
   #!/usr/bin/env bash
   set -eo pipefail
 
-  # Clean target + all harper-* directories as they all have a rust backend and build into target
+  # Clean target + all jacinto-* directories as they all have a rust backend and build into target
   cargo clean
 
   # Handle packages/*
@@ -17,14 +17,14 @@ soft-clean:
 
   rm -rf "{{justfile_directory()}}"/packages/chrome-plugin/{build,package}
   rm -rf "{{justfile_directory()}}"/packages/components/{.svelte-kit,dist}
-  rm -rf "{{justfile_directory()}}"/packages/harper.js/{dist,markdown,temp}
+  rm -rf "{{justfile_directory()}}"/packages/jacinto.js/{dist,markdown,temp}
   rm -rf "{{justfile_directory()}}"/packages/lint-framework/{dist}
-  rm -rf "{{justfile_directory()}}"/packages/obsidian-plugin/{harper-obsidian-plugin.zip,main.js}
+  rm -rf "{{justfile_directory()}}"/packages/obsidian-plugin/{jacinto-obsidian-plugin.zip,main.js}
   rm -rf "{{justfile_directory()}}"/packages/vscode-plugin/{.vscode-test,bin,build}
   rm -rf "{{justfile_directory()}}"/packages/web/{.svelte-kit,.sveltepress,build}
-  rm -rf "{{justfile_directory()}}"/packages/wordpress-plugin/{build,harper.zip}
-  rm -rf "{{justfile_directory()}}"/harper-desktop/{.svelte-kit,build,package}
-  rm -rf "{{justfile_directory()}}"/harper-wasm/pkg
+  rm -rf "{{justfile_directory()}}"/packages/wordpress-plugin/{build,jacinto.zip}
+  rm -rf "{{justfile_directory()}}"/jacinto-desktop/{.svelte-kit,build,package}
+  rm -rf "{{justfile_directory()}}"/jacinto-wasm/pkg
 
 # Hard clean all build artifacts and dependencies
 hard-clean: soft-clean
@@ -51,12 +51,12 @@ build-components:
   pnpm install --engine-strict=false
   pnpm build
 
-# Build the shared Harper editor library
-build-harper-editor: build-lint-framework build-components   
+# Build the shared Jacinto editor library
+build-jacinto-editor: build-lint-framework build-components   
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/packages/harper-editor"
+  cd "{{justfile_directory()}}/packages/jacinto-editor"
   pnpm install --engine-strict=false
   pnpm build
 
@@ -66,26 +66,26 @@ build-wasm:
 
   export CARGO_TERM_QUIET=true
 
-  cd "{{justfile_directory()}}/harper-wasm"
+  cd "{{justfile_directory()}}/jacinto-wasm"
   if [ "${DISABLE_WASM_OPT:-0}" -eq 1 ]; then
-    wasm-pack build --target web --no-opt --out-name harper_wasm
-    wasm-pack build --target web --no-opt --out-name harper_wasm_slim --no-default-features 
+    wasm-pack build --target web --no-opt --out-name jacinto_wasm
+    wasm-pack build --target web --no-opt --out-name jacinto_wasm_slim --no-default-features 
   else
-    wasm-pack build --target web --out-name harper_wasm
-    wasm-pack build --target web --out-name harper_wasm_slim --no-default-features 
+    wasm-pack build --target web --out-name jacinto_wasm
+    wasm-pack build --target web --out-name jacinto_wasm_slim --no-default-features 
   fi
 
-# Build `harper.js` with all size optimizations available.
-alias build-harper-js := build-harperjs
-build-harperjs: build-wasm
+# Build `jacinto.js` with all size optimizations available.
+alias build-jacinto-js := build-jacintojs
+build-jacintojs: build-wasm
   #!/usr/bin/env bash
   set -eo pipefail
 
   # Removes a duplicate copy of the WASM binary if Vite is left to its devices.
-  perl -pi -e 's/new URL\(.*\)/new URL()/g' "{{justfile_directory()}}/harper-wasm/pkg/harper_wasm.js"
-  perl -pi -e 's/new URL\(.*\)/new URL()/g' "{{justfile_directory()}}/harper-wasm/pkg/harper_wasm_slim.js"
+  perl -pi -e 's/new URL\(.*\)/new URL()/g' "{{justfile_directory()}}/jacinto-wasm/pkg/jacinto_wasm.js"
+  perl -pi -e 's/new URL\(.*\)/new URL()/g' "{{justfile_directory()}}/jacinto-wasm/pkg/jacinto_wasm_slim.js"
 
-  cd "{{justfile_directory()}}/packages/harper.js"
+  cd "{{justfile_directory()}}/packages/jacinto.js"
   pnpm install
   pnpm build
 
@@ -93,7 +93,7 @@ build-harperjs: build-wasm
   ./docs.sh
 
 # Build the browser lint framework module
-build-lint-framework: build-harperjs
+build-lint-framework: build-jacintojs
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -101,18 +101,18 @@ build-lint-framework: build-harperjs
   pnpm install
   pnpm build
 
-alias test-harper-js := test-harperjs
-test-harperjs: build-harperjs
+alias test-jacinto-js := test-jacintojs
+test-jacintojs: build-jacintojs
   #!/usr/bin/env bash
   set -eo pipefail
 
   pnpm install
-  cd "{{justfile_directory()}}/packages/harper.js"
+  cd "{{justfile_directory()}}/packages/jacinto.js"
   pnpm playwright install
   pnpm test
 
   # Test runnable examples
-  cd "{{justfile_directory()}}/packages/harper.js/examples/commonjs-simple"
+  cd "{{justfile_directory()}}/packages/jacinto.js/examples/commonjs-simple"
   pnpm start
 
 test-obsidian: build-obsidian
@@ -125,7 +125,7 @@ test-obsidian: build-obsidian
   pnpm test
 
 alias dev-wordpress := dev-wp
-dev-wp: build-harperjs
+dev-wp: build-jacintojs
   #!/usr/bin/env bash
 
   set -eo pipefail
@@ -137,7 +137,7 @@ dev-wp: build-harperjs
 
 # Build the WordPress plugin
 alias build-wordpress := build-wp
-build-wp: build-harperjs
+build-wp: build-jacintojs
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -146,8 +146,8 @@ build-wp: build-harperjs
   pnpm build
   pnpm plugin-zip
 
-# Compile the website's dependencies and start a development server. Note that if you make changes to `harper-wasm`, you will have to re-run this command.
-dev-web: build-harperjs build-lint-framework build-components build-harper-editor
+# Compile the website's dependencies and start a development server. Note that if you make changes to `jacinto-wasm`, you will have to re-run this command.
+dev-web: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -155,8 +155,8 @@ dev-web: build-harperjs build-lint-framework build-components build-harper-edito
   pnpm install
   pnpm dev
 
-# Build the Harper website.
-build-web: build-harperjs build-lint-framework build-components build-harper-editor
+# Build the Jacinto website.
+build-web: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -164,72 +164,72 @@ build-web: build-harperjs build-lint-framework build-components build-harper-edi
   pnpm install
   pnpm build
 
-# Start a development server for Harper Desktop.
-dev-desktop: build-harperjs build-lint-framework build-components build-harper-editor
+# Start a development server for Jacinto Desktop.
+dev-desktop: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
   pnpm install
   pnpm tauri dev
 
-# Start the Harper Desktop highlighter process directly.
+# Start the Jacinto Desktop highlighter process directly.
 dev-desktop-highlighter:
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cargo run -p harper-desktop -- highlighter
+  cargo run -p jacinto-desktop -- highlighter
 
-# Check Harper Desktop frontend and Rust targets.
-check-desktop: build-harperjs build-lint-framework build-components build-harper-editor
+# Check Jacinto Desktop frontend and Rust targets.
+check-desktop: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
   pnpm install
   pnpm check
 
   cd "{{justfile_directory()}}"
-  cargo check -p harper-desktop --all-targets
+  cargo check -p jacinto-desktop --all-targets
 
-# Build Harper Desktop Linux bundles.
-build-desktop-linux: build-harperjs build-lint-framework build-components build-harper-editor
+# Build Jacinto Desktop Linux bundles.
+build-desktop-linux: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
   pnpm install
   pnpm tauri build -b deb,rpm,appimage
 
-# Build Harper Desktop for Apple Silicon only — faster than the universal recipe below.
-build-desktop-macos-arm64: build-harperjs build-lint-framework build-components build-harper-editor
+# Build Jacinto Desktop for Apple Silicon only — faster than the universal recipe below.
+build-desktop-macos-arm64: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
   pnpm install
   pnpm tauri build -b app,dmg --target aarch64-apple-darwin
 
-# Build Harper Desktop macOS bundles.
-build-desktop-macos: build-harperjs build-lint-framework build-components build-harper-editor
+# Build Jacinto Desktop macOS bundles.
+build-desktop-macos: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
   pnpm install
   pnpm tauri build -b app,dmg --target universal-apple-darwin
 
-# Build Harper Desktop macOS bundles without updater artifacts.
-build-desktop-macos-unsigned: build-harperjs build-lint-framework build-components build-harper-editor
+# Build Jacinto Desktop macOS bundles without updater artifacts.
+build-desktop-macos-unsigned: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
   pnpm install
   pnpm tauri build -b app,dmg --config '{"bundle":{"createUpdaterArtifacts":false}}' --target universal-apple-darwin
 
-# Build the Harper Obsidian plugin.
-build-obsidian: build-harperjs
+# Build the Jacinto Obsidian plugin.
+build-obsidian: build-jacintojs
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -250,12 +250,12 @@ build-obsidian: build-harperjs
     exit 1
   fi
 
-  zip harper-obsidian-plugin.zip manifest.json main.js
+  zip jacinto-obsidian-plugin.zip manifest.json main.js
 
 # Build the Chrome extension.
 alias build-chrome := build-chrome-plugin
 alias build-chrome-extension := build-chrome-plugin
-build-chrome-plugin: build-harperjs build-lint-framework build-components
+build-chrome-plugin: build-jacintojs build-lint-framework build-components
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -267,7 +267,7 @@ build-chrome-plugin: build-harperjs build-lint-framework build-components
 # Start a development server for the Chrome extension.
 alias dev-chrome := dev-chrome-plugin
 alias dev-chrome-extension := dev-chrome-plugin
-dev-chrome-plugin: build-harperjs build-lint-framework build-components
+dev-chrome-plugin: build-jacintojs build-lint-framework build-components
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -279,7 +279,7 @@ dev-chrome-plugin: build-harperjs build-lint-framework build-components
 # Build the Firefox extension.
 alias build-firefox := build-firefox-plugin
 alias build-firefox-extension := build-firefox-plugin
-build-firefox-plugin: build-harperjs build-lint-framework build-components
+build-firefox-plugin: build-jacintojs build-lint-framework build-components
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -332,7 +332,7 @@ test-vscode:
   set -eo pipefail
 
   # Needed so `pnpm install` can succeed.
-  DISABLE_WASM_OPT=1 just build-harperjs
+  DISABLE_WASM_OPT=1 just build-jacintojs
 
   ext_dir="{{justfile_directory()}}/packages/vscode-plugin"
   bin_dir="${ext_dir}/bin"
@@ -342,9 +342,9 @@ test-vscode:
   fi
 
   echo Building binaries
-  cargo build --release -p harper-ls
+  cargo build --release -p jacinto-ls
 
-  cp "{{justfile_directory()}}/target/release/harper-ls"* "$bin_dir"
+  cp "{{justfile_directory()}}/target/release/jacinto-ls"* "$bin_dir"
 
   cd "$ext_dir"
 
@@ -371,7 +371,7 @@ test-vscode:
   fi
 
 # Build and package the Visual Studio Code extension.
-# If `target` is passed, it is assumed that `harper-ls` has been compiled beforehand and is in `packages/vscode-plugin/bin`. This is used in CI.
+# If `target` is passed, it is assumed that `jacinto-ls` has been compiled beforehand and is in `packages/vscode-plugin/bin`. This is used in CI.
 alias package-vscode-extension := package-vscode
 package-vscode target="":
   #!/usr/bin/env bash
@@ -390,7 +390,7 @@ package-vscode target="":
       mkdir "$bin_dir"
     fi
 
-    cp "{{justfile_directory()}}/target/release/harper-ls"* "$bin_dir"
+    cp "{{justfile_directory()}}/target/release/jacinto-ls"* "$bin_dir"
   fi
 
   cd "$ext_dir"
@@ -410,8 +410,8 @@ update-vscode-linters:
   output_file="$(mktemp)"
   trap 'rm -f "$linters_file" "$output_file"' EXIT
 
-  cargo run --bin harper-cli -- config |
-    jq 'with_entries(.key |= "harper.linters." + . |
+  cargo run --bin jacinto-cli -- config |
+    jq 'with_entries(.key |= "jacinto.linters." + . |
       .value |= {
         "scope": "resource",
         "type": "boolean",
@@ -424,7 +424,7 @@ update-vscode-linters:
 
   jq 'walk(
     if type == "object" then
-      with_entries(select(.key | startswith("harper.linters") | not))
+      with_entries(select(.key | startswith("jacinto.linters") | not))
     end
   )' package.json |
     jq --slurpfile linters "$linters_file" \
@@ -446,7 +446,7 @@ check-rust: audit-dictionary
 # Perform format and type checking.
 check: check-rust check-js build-web
 
-check-js: build-harperjs build-lint-framework build-components build-harper-editor
+check-js: build-jacintojs build-lint-framework build-components build-jacinto-editor
   #!/usr/bin/env bash
   set -eo pipefail
 
@@ -458,22 +458,22 @@ check-js: build-harperjs build-lint-framework build-components build-harper-edit
   pnpm check
 
 # Populate build caches and install necessary local tooling (tools callable via `pnpm run <tool>`).
-setup: build-harperjs test-harperjs test-vscode build-web build-wp build-obsidian build-chrome-plugin
+setup: build-jacintojs test-jacintojs test-vscode build-web build-wp build-obsidian build-chrome-plugin
 
 # Perform full format and type checking, build all projects and run all tests. Run this before pushing your code.
-precommit: check test build-harperjs build-obsidian build-web build-wp build-firefox-plugin build-chrome-plugin
+precommit: check test build-jacintojs build-obsidian build-web build-wp build-firefox-plugin build-chrome-plugin
   #!/usr/bin/env bash
   set -eo pipefail
 
   echo Building binaries
   cargo build --all-targets -q
 
-# Install `harper-cli` and `harper-ls` to your machine via `cargo`
+# Install `jacinto-cli` and `jacinto-ls` to your machine via `cargo`
 install:
-  cargo install --path harper-ls --locked
-  cargo install --path harper-cli --locked
+  cargo install --path jacinto-ls --locked
+  cargo install --path jacinto-cli --locked
 
-# Run `harper-cli` on the Harper repository
+# Run `jacinto-cli` on the Jacinto repository
 dogfood:
   #!/usr/bin/env bash
   cargo build --release
@@ -488,7 +488,7 @@ dogfood:
 
   fd_cmd | while read -r file; do
     echo "Linting $file"
-    ./target/release/harper-cli lint "$file"
+    ./target/release/jacinto-cli lint "$file"
   done
 
 test-rust:
@@ -496,27 +496,27 @@ test-rust:
   cargo test -q
 
 # Test everything.
-test: test-rust test-harperjs test-vscode test-obsidian test-chrome-plugin test-firefox-plugin
+test: test-rust test-jacintojs test-vscode test-obsidian test-chrome-plugin test-firefox-plugin
 
-# Use `harper-cli` to parse a provided file and print out the resulting tokens.
+# Use `jacinto-cli` to parse a provided file and print out the resulting tokens.
 parse file:
-  cargo run --bin harper-cli -- parse {{file}}
+  cargo run --bin jacinto-cli -- parse {{file}}
 
-# Lint provided inputs using Harper and print the results.
+# Lint provided inputs using Jacinto and print the results.
 # The inputs can be files, directories, or a string on the command line.
 # If no inputs are provided, lint stdin.
 lint *inputs:
-  cargo run --bin harper-cli -- lint {{inputs}}
+  cargo run --bin jacinto-cli -- lint {{inputs}}
 
 # Show the spans of the parsed tokens overlapped in the provided file.
 spans file:
-  cargo run --bin harper-cli -- spans {{file}}
+  cargo run --bin jacinto-cli -- spans {{file}}
 
-# Add a noun to Harper's curated dictionary.
+# Add a noun to Jacinto's curated dictionary.
 alias add-noun := addnoun
 addnoun noun:
   #!/usr/bin/env bash
-  DICT_FILE=./harper-core/dictionary.dict
+  DICT_FILE=./jacinto-core/dictionary.dict
 
   cat $DICT_FILE | grep "^{{noun}}/"
 
@@ -542,41 +542,41 @@ addnoun noun:
   [[ -s $DICT_FILE && -n $(tail -c1 "$DICT_FILE") ]] && echo >> "$DICT_FILE"
   echo "{{noun}}/$flags" >> "$DICT_FILE"
 
-# Search Harper's curated dictionary for a specific word
+# Search Jacinto's curated dictionary for a specific word
 search-dict-for word:
   #!/usr/bin/env bash
   if command -v rg > /dev/null; then
-    cargo run --bin harper-cli -- words | rg {{word}}
+    cargo run --bin jacinto-cli -- words | rg {{word}}
   else
-    cargo run --bin harper-cli -- words | grep {{word}}
+    cargo run --bin jacinto-cli -- words | grep {{word}}
   fi
 
-# Find words in the user's `harper-ls/dictionary.txt` for words already in the curated dictionary.
+# Find words in the user's `jacinto-ls/dictionary.txt` for words already in the curated dictionary.
 user-dict-overlap:
   #!/usr/bin/env bash
-  USER_DICT_FILE="$HOME/.config/harper-ls/dictionary.txt"
+  USER_DICT_FILE="$HOME/.config/jacinto-ls/dictionary.txt"
 
   while read -r line; do
     just searchdictfor $line 2> /dev/null
   done < $USER_DICT_FILE
 
-# Get the metadata associated with one or more words in Harper's dictionary as JSON.
+# Get the metadata associated with one or more words in Jacinto's dictionary as JSON.
 get-metadata *words:
-  cargo run --bin harper-cli -- metadata {{words}}
+  cargo run --bin jacinto-cli -- metadata {{words}}
 
 get-metadata-brief *words:
-  cargo run --bin harper-cli -- metadata --brief {{words}}
+  cargo run --bin jacinto-cli -- metadata --brief {{words}}
 
 # Get all the forms of a word using the affixes.
 get-forms +words:
-  cargo run --bin harper-cli -- forms {{words}}
+  cargo run --bin jacinto-cli -- forms {{words}}
 
-# Get a random sample of words from Harper's dictionary and list all forms of each.
+# Get a random sample of words from Jacinto's dictionary and list all forms of each.
 sample-forms count:
   #!/usr/bin/env bash
   set -eo pipefail
-  DICT_FILE=./harper-core/dictionary.dict
-  # USER_DICT_FILE="$HOME/.config/harper-ls/dictionary.txt"
+  DICT_FILE=./jacinto-core/dictionary.dict
+  # USER_DICT_FILE="$HOME/.config/jacinto-ls/dictionary.txt"
 
   if [ "{{count}}" -eq 0 ]; then
     exit 0
@@ -596,7 +596,7 @@ sample-forms count:
     exit 1
   fi
 
-  cargo run --bin harper-cli -- forms $words
+  cargo run --bin jacinto-cli -- forms $words
 
 bump-versions: update-vscode-linters
   #!/usr/bin/env bash
@@ -604,9 +604,9 @@ bump-versions: update-vscode-linters
 
   cargo ws version --no-git-push --no-git-tag --force '*'
 
-  HARPER_VERSION=$(tq --raw --file harper-core/Cargo.toml .package.version)
+  HARPER_VERSION=$(tq --raw --file jacinto-core/Cargo.toml .package.version)
 
-  cd "{{justfile_directory()}}/packages/harper.js"
+  cd "{{justfile_directory()}}/packages/jacinto.js"
 
   cat package.json | jq ".version = \"$HARPER_VERSION\"" > package.json.edited
   mv package.json.edited package.json
@@ -626,12 +626,12 @@ bump-versions: update-vscode-linters
   cat package.json | jq ".version = \"$HARPER_VERSION\"" > package.json.edited
   mv package.json.edited package.json
 
-  cd "{{justfile_directory()}}/harper-desktop"
+  cd "{{justfile_directory()}}/jacinto-desktop"
 
   cat package.json | jq ".version = \"$HARPER_VERSION\"" > package.json.edited
   mv package.json.edited package.json
 
-  cd "{{justfile_directory()}}/harper-desktop/src-tauri"
+  cd "{{justfile_directory()}}/jacinto-desktop/src-tauri"
 
   cat tauri.conf.json | jq ".version = \"$HARPER_VERSION\"" > tauri.conf.json.edited
   mv tauri.conf.json.edited tauri.conf.json
@@ -655,7 +655,7 @@ fuzz:
 register-linter module name:
   #!/usr/bin/env bash
 
-  D="{{justfile_directory()}}/harper-core/src/linting"
+  D="{{justfile_directory()}}/jacinto-core/src/linting"
 
   sed -i "/pub use an_a::AnA;/a pub use {{module}}::{{name}};" "$D/mod.rs"
   sed -i "/use super::an_a::AnA;/a use super::{{module}}::{{name}};" "$D/lint_group.rs"
@@ -669,7 +669,7 @@ alias list-annotations := print-annotations
 alias show-annotations := print-annotations
 print-annotations:
   #! /usr/bin/env node
-  const affixesData = require('{{justfile_directory()}}/harper-core/annotations.json');
+  const affixesData = require('{{justfile_directory()}}/jacinto-core/annotations.json');
   const allEntries = {
     ...affixesData.affixes || {},
     ...affixesData.properties || {}
@@ -716,7 +716,7 @@ newest-dict-changes *numCommits:
 
   const { exec } = require('child_process');
 
-  const DICT_FILE = 'harper-core/dictionary.dict';
+  const DICT_FILE = 'jacinto-core/dictionary.dict';
 
   const [RST, BOLD, DIM, ITAL, NORM] = [0, 1, 2, 3, 22].map(c => `\x1b[${c}m`);
   const [RED, GRN, YLW, BLU, MGN, CYN, WHT] = [1, 2, 3, 4, 5, 6, 7].map(c => `\x1b[${30+c}m`);
@@ -756,7 +756,7 @@ newest-dict-changes *numCommits:
     console.log(`${MGN}${BOLD}GET DIFF${NORM}: ${diffCommand}${RST}`);
 
     // Execute the diff command with a large buffer to avoid failing to handle large diffs such as:
-    // git diff --word-diff --no-color --unified=0 0761702 baeb08e -- harper-core/dictionary.dict
+    // git diff --word-diff --no-color --unified=0 0761702 baeb08e -- jacinto-core/dictionary.dict
     exec(diffCommand, { maxBuffer: 2048 * 1024 }, (diffError, diffString, diffStderr) => {
       if (diffError) {
         console.error(`Error executing diff command: ${diffError.message}`);
@@ -767,8 +767,8 @@ newest-dict-changes *numCommits:
       if (showDiff) console.log(`DIFFSTART\n${diffString}\nDIFFEND`);
 
       // uncomment first line to use in justfile, comment out second line to use standalone
-      const affixes = require('{{justfile_directory()}}/harper-core/annotations.json').affixes;
-      // const affixes = require('./harper-core/annotations.json').affixes;
+      const affixes = require('{{justfile_directory()}}/jacinto-core/annotations.json').affixes;
+      // const affixes = require('./jacinto-core/annotations.json').affixes;
 
       diffString.split("\n").forEach(line => {
         const match = line.match(/^(?:\[-(.*?)-\])?(?:\{\+(.*?)\+\})?$/);
@@ -813,16 +813,16 @@ newest-dict-changes *numCommits:
     });
   });
 
-# Print the input string or file with nominal phrases highlighted. These are generated using Harper's chunker.
+# Print the input string or file with nominal phrases highlighted. These are generated using Jacinto's chunker.
 alias get-nominal-phrases := get-nps
 alias get-noun-phrases := get-nps
 get-nps text:
-  cargo run --bin harper-cli -- nominal-phrases "{{text}}"
+  cargo run --bin jacinto-cli -- nominal-phrases "{{text}}"
 
 # Suggest annotations for a potential new property annotation
 suggest-annotation input:
   #! /usr/bin/env node
-  const affixesData = require('{{justfile_directory()}}/harper-core/annotations.json');
+  const affixesData = require('{{justfile_directory()}}/jacinto-core/annotations.json');
   const allEntries = {
     ...affixesData.affixes || {},
     ...affixesData.properties || {}
@@ -863,8 +863,8 @@ suggest-annotation input:
 
 # Audit the curated dictionary for any issues.
 alias audit-dict := audit-dictionary
-audit-dictionary DIR="harper-core":
-  cargo run --bin harper-cli -- audit-dictionary {{DIR}}
+audit-dictionary DIR="jacinto-core":
+  cargo run --bin jacinto-cli -- audit-dictionary {{DIR}}
 
 alias test-snapshots := run-snapshots
 alias test-pos-tagger := run-snapshots
@@ -874,14 +874,14 @@ run-snapshots:
   #!/usr/bin/env bash
   set -eo pipefail
 
-  cd harper-core
+  cd jacinto-core
   cargo test -- test_pos_tagger test_most_lints
 
 # list configuration groups by label and description, with settings if mode is verbose
 ls-config mode="brief":
   #! /usr/bin/env node
   const verbose = '{{mode}}' === 'verbose';
-  const config = JSON.parse(require('fs').readFileSync(require('path').join('{{justfile_directory()}}', 'harper-core/default_config.json'), 'utf8')).settings;
+  const config = JSON.parse(require('fs').readFileSync(require('path').join('{{justfile_directory()}}', 'jacinto-core/default_config.json'), 'utf8')).settings;
   
   const formatLine = (items, maxLen = 120) => {
     const lines = [];
@@ -911,7 +911,7 @@ ls-config mode="brief":
 grep-config query:
   #! /usr/bin/env node
   const q = '{{query}}'.toLowerCase();
-  const config = JSON.parse(require('fs').readFileSync(require('path').join('{{justfile_directory()}}', 'harper-core/default_config.json'), 'utf8')).settings;
+  const config = JSON.parse(require('fs').readFileSync(require('path').join('{{justfile_directory()}}', 'jacinto-core/default_config.json'), 'utf8')).settings;
   
   config.filter(g => g.Group.label.toLowerCase().includes(q) || g.Group.description.toLowerCase().includes(q))
         .forEach(g => console.log(`\x1b[1m${g.Group.label}\x1b[0m: \x1b[36m${g.Group.description}\x1b[0m`));
@@ -920,7 +920,7 @@ grep-config query:
 grep-config-settings query:
   #! /usr/bin/env node
   const q = '{{query}}'.toLowerCase();
-  const config = JSON.parse(require('fs').readFileSync(require('path').join('{{justfile_directory()}}', 'harper-core/default_config.json'), 'utf8')).settings;
+  const config = JSON.parse(require('fs').readFileSync(require('path').join('{{justfile_directory()}}', 'jacinto-core/default_config.json'), 'utf8')).settings;
   
   const formatLine = (items, maxLen = 120) => {
     const lines = [];
@@ -948,3 +948,12 @@ grep-config-settings query:
       console.log(`\x1b[36m${formatLine(matches)}\x1b[0m`);
     }
   });
+
+# Rebuild the curated Spanish dictionary from the public-domain lemarios sources.
+dictionary-es:
+    python3 tools/build_spanish_dictionary.py
+
+# Run the headless Neovim smoke test against a locally built jacinto-ls.
+test-nvim:
+    cargo build -p jacinto-ls
+    JACINTO_LS={{justfile_directory()}}/target/debug/jacinto-ls nvim --headless -u editors/nvim/tests/minimal_init.lua -l editors/nvim/tests/smoke.lua

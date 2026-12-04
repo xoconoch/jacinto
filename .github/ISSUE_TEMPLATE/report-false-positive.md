@@ -1,8 +1,8 @@
 ---
 name: Report False Positive
-about: Harper flagged something that's actually correct
+about: Jacinto flagged something that's actually correct
 title: ''
-labels: bug, harper-core, linting, false-positive
+labels: bug, jacinto-core, linting, false-positive
 ---
 **What got flagged?**
 The text that was incorrectly flagged.

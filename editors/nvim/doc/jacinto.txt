@@ -1,0 +1,50 @@
+*jacinto.txt*  Spanish grammar and spelling checking for Neovim
+
+==============================================================================
+CONTENTS                                                     *jacinto-contents*
+
+1. Introduction ........................................... |jacinto-intro|
+2. Setup .................................................. |jacinto-setup|
+3. Commands ............................................... |jacinto-commands|
+4. Health ................................................. |jacinto-health|
+
+==============================================================================
+1. INTRODUCTION                                                 *jacinto-intro*
+
+Jacinto checks Spanish prose in Markdown, plain text, LaTeX, Typst, and Org
+buffers through the `jacinto-ls` language server. It is Spanish-only and runs
+entirely offline.
+
+==============================================================================
+2. SETUP                                                       *jacinto-setup*
+
+    require("jacinto").setup()
+
+Optional configuration: >lua
+    require("jacinto").setup({
+      cmd = { "jacinto-ls", "--stdio" },
+      filetypes = { "markdown", "text", "tex", "typst", "org" },
+      settings = {
+        jacinto = { diagnosticDelayMs = 400 },
+      },
+    })
+<
+Diagnostics presentation is controlled by `vim.diagnostic.config()`.
+
+==============================================================================
+3. COMMANDS                                                 *jacinto-commands*
+
+:JacintoFix             Show quickfix suggestions at the cursor.
+:JacintoNext            Jump to the next diagnostic.
+:JacintoPrev            Jump to the previous diagnostic.
+:JacintoAddWord         Add the word under the cursor to the user dictionary.
+:JacintoDiagnostics     Put diagnostics in the quickfix list.
+:JacintoInfo            Show Jacinto client information.
+
+==============================================================================
+4. HEALTH                                                     *jacinto-health*
+
+Run `:checkhealth jacinto` to verify that `jacinto-ls` is installed and that
+the client is attached.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

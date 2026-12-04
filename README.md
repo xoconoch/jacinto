@@ -1,17 +1,17 @@
 <div id="header" align="center">
     <img src="logo.svg" width="400px" />
-    <h1>Harper</h1>
+    <h1>Jacinto</h1>
 </div>
 
-[![Harper Binaries](https://github.com/automattic/harper/actions/workflows/binaries.yml/badge.svg)](https://github.com/automattic/harper/actions/workflows/binaries.yml)
-[![Website](https://github.com/automattic/harper/actions/workflows/build_web.yml/badge.svg)](https://github.com/automattic/harper/actions/workflows/build_web.yml)
-[![Checks](https://github.com/automattic/harper/actions/workflows/just_checks.yml/badge.svg)](https://github.com/automattic/harper/actions/workflows/just_checks.yml)
-[![Crates.io](https://img.shields.io/crates/v/harper-ls)](https://crates.io/crates/harper-ls)
-![NPM Version](https://img.shields.io/npm/v/harper.js)
-![Downloads](https://img.shields.io/github/downloads/automattic/harper/total?label=Binary+Downloads)
-![Obsidian Plugin Downloads](https://img.shields.io/github/downloads/automattic/harper-obsidian-plugin/total?label=Obsidian+Plugin+Downloads)
+[![Jacinto Binaries](https://github.com/xoconoch/jacinto/actions/workflows/binaries.yml/badge.svg)](https://github.com/xoconoch/jacinto/actions/workflows/binaries.yml)
+[![Website](https://github.com/xoconoch/jacinto/actions/workflows/build_web.yml/badge.svg)](https://github.com/xoconoch/jacinto/actions/workflows/build_web.yml)
+[![Checks](https://github.com/xoconoch/jacinto/actions/workflows/just_checks.yml/badge.svg)](https://github.com/xoconoch/jacinto/actions/workflows/just_checks.yml)
+[![Crates.io](https://img.shields.io/crates/v/jacinto-ls)](https://crates.io/crates/jacinto-ls)
+![NPM Version](https://img.shields.io/npm/v/jacinto.js)
+![Downloads](https://img.shields.io/github/downloads/xoconoch/jacinto/total?label=Binary+Downloads)
+![Obsidian Plugin Downloads](https://img.shields.io/github/downloads/xoconoch/jacinto-obsidian-plugin/total?label=Obsidian+Plugin+Downloads)
 
-Harper is an English grammar checker designed to be _just right._
+Jacinto is an English grammar checker designed to be _just right._
 I created it after years of dealing with the shortcomings of the competition.
 
 Grammarly was too expensive and too overbearing.
@@ -24,15 +24,15 @@ Not only that, but the round-trip-time of the network request makes revising you
 LanguageTool is great, if you have gigabytes of RAM to spare and are willing to download the ~16GB n-gram dataset.
 Besides the memory requirements, I found LanguageTool too slow: it would take several seconds to lint even a moderate-size document.
 
-That's why I created Harper: it is the grammar checker that fits my needs.
+That's why I created Jacinto: it is the grammar checker that fits my needs.
 Not only does it take milliseconds to lint a document, take less than 1/50th of LanguageTool's memory footprint,
 but it is also completely private.
 
-Harper is even small enough to load via [WebAssembly.](https://writewithharper.com)
+Jacinto is even small enough to load via [WebAssembly.](https://writewithjacinto.com)
 
 ## Language Support
 
-Harper currently only supports English, but the core is extensible to support other languages, so we welcome contributions that allow for other language support.
+Jacinto currently only supports English, but the core is extensible to support other languages, so we welcome contributions that allow for other language support.
 
 ## Performance Issues
 
@@ -40,28 +40,28 @@ We consider long lint times bugs.
 If you encounter any significant performance issues, please create an issue on the topic.
 
 If you find a fix to any performance issue, we would appreciate the contribution.
-Just please make sure to read [our contribution guidelines first.](https://writewithharper.com/docs/contributors/introduction)
+Just please make sure to read [our contribution guidelines first.](https://writewithjacinto.com/docs/contributors/introduction)
 
 ## Links
 
-- [Frequently Asked Questions](https://writewithharper.com/#faqs)
-- [Obsidian Documentation](https://writewithharper.com/docs/integrations/obsidian)
-- [`harper-ls` Documentation](https://writewithharper.com/docs/integrations/language-server)
+- [Frequently Asked Questions](https://writewithjacinto.com/#faqs)
+- [Obsidian Documentation](https://writewithjacinto.com/docs/integrations/obsidian)
+- [`jacinto-ls` Documentation](https://writewithjacinto.com/docs/integrations/language-server)
 - Supported Editors' Documentation
-  - [Visual Studio Code](https://writewithharper.com/docs/integrations/visual-studio-code)
-  - [Neovim](https://writewithharper.com/docs/integrations/neovim)
-  - [Helix](https://writewithharper.com/docs/integrations/helix)
-  - [Emacs](https://writewithharper.com/docs/integrations/emacs)
-  - [Zed](https://writewithharper.com/docs/integrations/zed)
-- [`harper.js` Documentation](https://writewithharper.com/docs/harperjs/introduction)
+  - [Visual Studio Code](https://writewithjacinto.com/docs/integrations/visual-studio-code)
+  - [Neovim](https://writewithjacinto.com/docs/integrations/neovim)
+  - [Helix](https://writewithjacinto.com/docs/integrations/helix)
+  - [Emacs](https://writewithjacinto.com/docs/integrations/emacs)
+  - [Zed](https://writewithjacinto.com/docs/integrations/zed)
+- [`jacinto.js` Documentation](https://writewithjacinto.com/docs/jacintojs/introduction)
 - [Official Discord Server](https://discord.com/invite/JBqcAaKrzQ)
 
 ## Huge Thanks
 
-This project would not be possible without the hard work from those who [contribute](https://writewithharper.com/docs/contributors/introduction).
+This project would not be possible without the hard work from those who [contribute](https://writewithjacinto.com/docs/contributors/introduction).
 
-<a href="https://github.com/automattic/harper/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=automattic/harper" />
+<a href="https://github.com/xoconoch/jacinto/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=xoconoch/jacinto" />
 </a>
 
-Harper's logo was designed by [Lukas Werner](https://lukaswerner.com/).
+Jacinto's logo was designed by [Lukas Werner](https://lukaswerner.com/).

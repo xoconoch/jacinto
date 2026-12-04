@@ -1,8 +1,8 @@
 ---
 name: Report Grammatical Error
-about: Harper missed a grammatical error
+about: Jacinto missed a grammatical error
 title: ''
-labels: enhancement, harper-core, linting
+labels: enhancement, jacinto-core, linting
 ---
 **The Error**
 Description of the error.
