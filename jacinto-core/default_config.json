@@ -3979,6 +3979,13 @@
 								"state": true,
 								"label": "Habían → había"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHabemos",
+								"state": true,
+								"label": "Habemos → hemos"
+							}
 						}
 					]
 				}
@@ -5493,6 +5500,13 @@
 								"name": "SpanishSinoSiNo",
 								"state": true,
 								"label": "Sino / si no"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPronounOrder",
+								"state": true,
+								"label": "Orden se me / me se"
 							}
 						}
 					]

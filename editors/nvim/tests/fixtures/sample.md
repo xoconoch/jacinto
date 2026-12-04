@@ -9,3 +9,5 @@ Vino sin mi y lo hizo si mismo.
 Habían muchas personas.
 ¿Porque no vienes?
 Sino quieres, no vayas.
+Me se olvidó.
+Habemos terminado.
