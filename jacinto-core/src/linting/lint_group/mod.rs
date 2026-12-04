@@ -21,12 +21,12 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishAbbreviation, SpanishAbriaHabria, SpanishAcronymCase, SpanishAdjectiveAgreement,
-    SpanishAhiHay, SpanishAngleQuoteSpacing, SpanishAnglicisms, SpanishApocope,
-    SpanishAppositiveAgreement, SpanishAunNo, SpanishCliticDuplication, SpanishCliticOrder,
-    SpanishCliticPlacement, SpanishClosingMarks, SpanishCommonAccents, SpanishComplexListSemicolon,
-    SpanishCompoundWords, SpanishConditionalProtasis, SpanishConque, SpanishContractions,
-    SpanishDeTilde, SpanishDecimalComma, SpanishDemonymCase, SpanishDequeismo,
+    SpanishAbbreviation, SpanishAbbreviationSpacing, SpanishAbriaHabria, SpanishAcronymCase,
+    SpanishAdjectiveAgreement, SpanishAhiHay, SpanishAngleQuoteSpacing, SpanishAnglicisms,
+    SpanishApocope, SpanishAppositiveAgreement, SpanishAunNo, SpanishCliticDuplication,
+    SpanishCliticOrder, SpanishCliticPlacement, SpanishClosingMarks, SpanishCommonAccents,
+    SpanishComplexListSemicolon, SpanishCompoundWords, SpanishConditionalProtasis, SpanishConque,
+    SpanishContractions, SpanishDeTilde, SpanishDecimalComma, SpanishDemonymCase, SpanishDequeismo,
     SpanishDeterminerAgreement, SpanishDialogueDash, SpanishEchoHecho, SpanishElAccent,
     SpanishElAgua, SpanishEllipsisQuoteSpacing, SpanishEllipsisSpacing, SpanishEnumerationComma,
     SpanishFeminineExceptions, SpanishGenderSuffix, SpanishGerundMisuse, SpanishGustarAgreement,
@@ -375,6 +375,7 @@ impl LintGroup {
             out.add("SpanishTitleCase", SpanishTitleCase);
             out.add("SpanishAcronymCase", SpanishAcronymCase);
             out.add("SpanishAbbreviation", SpanishAbbreviation);
+            out.add("SpanishAbbreviationSpacing", SpanishAbbreviationSpacing);
             out.add("SpanishUnitSpacing", SpanishUnitSpacing);
             out.add("SpanishPrefixHyphen", SpanishPrefixHyphen);
             out.add("SpanishQuoteHierarchy", SpanishQuoteHierarchy);
@@ -506,6 +507,7 @@ impl LintGroup {
                 "SpanishTitleCase",
                 "SpanishAcronymCase",
                 "SpanishAbbreviation",
+                "SpanishAbbreviationSpacing",
                 "SpanishUnitSpacing",
                 "SpanishPrefixHyphen",
                 "SpanishQuoteHierarchy",
@@ -827,6 +829,7 @@ mod spanish_tests {
             "SpanishTitleCase",
             "SpanishAcronymCase",
             "SpanishAbbreviation",
+            "SpanishAbbreviationSpacing",
             "SpanishUnitSpacing",
             "SpanishPrefixHyphen",
             "SpanishQuoteHierarchy",

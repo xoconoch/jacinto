@@ -138,6 +138,8 @@ The verb rules are:
 - `SpanishAcronymCase` lowercases lexicalized acronyms such as `sida` and `ovni`
   while leaving uppercase initialisms like `ONU` alone.
 - `SpanishAbbreviation` adds the missing period in `Sr`, `Ud`, and `etc`.
+- `SpanishAbbreviationSpacing` fixes compound abbreviations such as `EE.UU.`
+  and `nº`.
 - `SpanishUnitSpacing` separates numbers from units and percent signs.
 - `SpanishPrefixHyphen` removes an unnecessary hyphen after productive prefixes
   while preserving uppercase acronyms (`pro-UE`).

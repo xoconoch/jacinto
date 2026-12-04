@@ -789,6 +789,13 @@
 						},
 						{
 							"Bool": {
+								"name": "SpanishAbbreviationSpacing",
+								"state": true,
+								"label": "Abreviaturas compuestas (EE. UU., n.º)"
+							}
+						},
+						{
+							"Bool": {
 								"name": "SpanishUnitSpacing",
 								"state": true,
 								"label": "Espacio entre cifra y unidad"

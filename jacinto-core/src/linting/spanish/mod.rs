@@ -148,7 +148,9 @@ pub use month_day_case::SpanishMonthDayCase;
 pub use nominal_regime::SpanishNominalRegime;
 pub use opening_marks::SpanishOpeningMarks;
 pub use ordinal_marks::SpanishOrdinalMarks;
-pub use orthography_extra::{SpanishAbbreviation, SpanishPrefixHyphen, SpanishUnitSpacing};
+pub use orthography_extra::{
+    SpanishAbbreviation, SpanishAbbreviationSpacing, SpanishPrefixHyphen, SpanishUnitSpacing,
+};
 pub use participle_agreement::SpanishParticipleAgreement;
 pub use place_prepositions::SpanishPlacePrepositions;
 pub use por_para::SpanishPorPara;

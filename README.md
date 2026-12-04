@@ -9,7 +9,7 @@ It runs entirely offline. Nothing you write leaves your machine.
 ## Status
 
 Early development. The Spanish dictionary, tokenizer, morphology/POS layer, LSP,
-Neovim plugin, and 100 Spanish rules work. The engine includes a syllabifier and
+Neovim plugin, and 101 Spanish rules work. The engine includes a syllabifier and
 stress engine, a generated lexical accent table, the core diacritic rules, a
 full agreement block, a verb block covering subjunctive mood, conditional
 protasis, periphrasis, gerund misuse, `ser/estar`, clitics, imperatives,

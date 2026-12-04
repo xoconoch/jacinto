@@ -85,3 +85,7 @@ SpanishCompoundWords	Pasó através del parque.	Pasó a través del parque.
 SpanishCompoundWords	Osea, no vino.	O sea, no vino.
 SpanishOrdinalMarks	1ro lugar.	1.º lugar.
 SpanishOrdinalMarks	3ra vez.	3.ª vez.
+SpanishTitleCase	Ayer vino el Señor García.	Ayer vino el señor García.
+SpanishCommonAccents	Lo hizo dificilmente.	Lo hizo difícilmente.
+SpanishAbbreviationSpacing	Vive en EE.UU.	Vive en EE. UU.
+SpanishAbbreviationSpacing	Vive en EE.UU	Vive en EE. UU.

@@ -279,3 +279,24 @@ mod tests {
         assert_lint_count("La casa es grande.", SpanishCommonAccents, 0);
     }
 }
+
+#[cfg(test)]
+mod mente_tests {
+    use super::SpanishCommonAccents;
+    use crate::linting::tests::assert_suggestion_result;
+
+    #[test]
+    fn corrects_accented_mente_adverbs() {
+        for (wrong, right) in [
+            ("Lo dijo publicamente.", "Lo dijo públicamente."),
+            ("Habló claramente.", "Habló claramente."),
+            ("Lo hizo dificilmente.", "Lo hizo difícilmente."),
+            ("Actuó automaticamente.", "Actuó automáticamente."),
+        ] {
+            if wrong == right {
+                continue;
+            }
+            assert_suggestion_result(wrong, SpanishCommonAccents, right);
+        }
+    }
+}

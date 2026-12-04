@@ -127,6 +127,17 @@ static TITLES: &[&str] = &[
     "comandante",
     "obispo",
     "cardenal",
+    "don",
+    "doña",
+    "señor",
+    "señora",
+    "señorita",
+    "licenciado",
+    "licenciada",
+    "ingeniero",
+    "ingeniera",
+    "arquitecto",
+    "arquitecta",
 ];
 
 static ACRONYMS: &[(&str, &str)] = &[
@@ -384,6 +395,15 @@ mod tests {
             "La Presidenta habló.",
             SpanishTitleCase,
             "La presidenta habló.",
+        );
+    }
+
+    #[test]
+    fn lowercases_honorific() {
+        assert_suggestion_result(
+            "Ayer vino el Señor García.",
+            SpanishTitleCase,
+            "Ayer vino el señor García.",
         );
     }
 
