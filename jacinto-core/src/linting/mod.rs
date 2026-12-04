@@ -247,6 +247,7 @@ mod somewhat_something;
 mod soon_to_be;
 mod sought_after;
 mod spaces;
+mod spanish;
 mod spell_check;
 mod spelled_numbers;
 mod split_words;

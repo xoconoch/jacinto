@@ -8,7 +8,7 @@ use crate::ignored_lints_io::{load_ignored_lints, save_ignored_lints};
 use crate::io_utils::fileify_path;
 use anyhow::{Context, Result, anyhow};
 use jacinto_core::linting::LintGroup;
-use jacinto_core::parsers::{IsolateEnglish, Markdown, OrgMode, Parser, PlainEnglish};
+use jacinto_core::parsers::{Markdown, OrgMode, Parser, PlainEnglish};
 use jacinto_core::spell::{Dictionary, FstDictionary, MergedDictionary, MutableDictionary};
 use jacinto_core::{DictWordMetadata, Document, IgnoredLints};
 use jacinto_dictionary_wordlist::{load_dict, save_dict};
@@ -209,19 +209,11 @@ impl Backend {
         self.pull_config().await;
 
         // Copy necessary configuration to avoid holding lock.
-        let (
-            lint_config,
-            markdown_options,
-            isolate_english,
-            dialect,
-            max_file_length,
-            exclude_patterns,
-        ) = {
+        let (lint_config, markdown_options, dialect, max_file_length, exclude_patterns) = {
             let config = self.config.read().await;
             (
                 config.lint_config.clone(),
                 config.markdown_options,
-                config.isolate_english,
                 config.dialect,
                 config.max_file_length,
                 config.exclude_patterns.clone(),
@@ -288,11 +280,7 @@ impl Backend {
             None => {
                 doc_lock.remove(uri);
             }
-            Some(mut parser) => {
-                if isolate_english {
-                    parser = Box::new(IsolateEnglish::new(parser, doc_state.dict.clone()));
-                }
-
+            Some(parser) => {
                 // Don't lint on documents larger than the configured maximum length.
                 if text.len() <= max_file_length {
                     doc_state.document = Document::new(text, &parser, &doc_state.dict);

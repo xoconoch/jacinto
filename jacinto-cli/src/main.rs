@@ -14,7 +14,7 @@ use clap::{CommandFactory, Parser, ValueHint};
 use clap_complete::{Shell, generate};
 use dirs::{config_dir, data_local_dir};
 use jacinto_core::linting::LintGroup;
-use jacinto_core::parsers::{IsolateEnglish, MarkdownOptions};
+use jacinto_core::parsers::MarkdownOptions;
 use jacinto_core::weir::WeirLinter;
 use jacinto_core::{
     CharStringExt, Dialect, DictWordMetadata, OrthFlags, Span, TokenKind, TokenStringExt,
@@ -114,9 +114,6 @@ enum Args {
         /// How the document should be annotated.
         #[arg(short, long, value_enum, default_value_t = AnnotationType::Upos)]
         annotation_type: AnnotationType,
-        /// Attempt to detect and ignore non-English spans of text.
-        #[arg(short, long)]
-        isolate_english: bool,
     },
     /// Get the metadata associated with one or more words.
     Metadata {
@@ -340,19 +337,11 @@ fn main() -> anyhow::Result<()> {
         Args::Annotate {
             input,
             annotation_type,
-            isolate_english,
         } => {
             // Try to read from standard input if `input` was not provided.
             let input = input.unwrap_or_read_from_stdin();
 
-            let parser = if isolate_english {
-                Box::new(IsolateEnglish::new(
-                    input.get_parser(markdown_options),
-                    &curated_dictionary,
-                ))
-            } else {
-                input.get_parser(markdown_options)
-            };
+            let parser = input.get_parser(markdown_options);
 
             // Load the file/text.
             let (doc, source) = input.load_with_parser(&parser, &curated_dictionary)?;
@@ -363,11 +352,7 @@ fn main() -> anyhow::Result<()> {
                 .build_report(
                     &doc,
                     &input_identifier,
-                    &annotation_type.get_title_with_tags(if isolate_english {
-                        &["Isolate english"]
-                    } else {
-                        &[]
-                    }),
+                    &annotation_type.get_title_with_tags(&[]),
                 )
                 .print((&*input_identifier, Source::from(source)))?;
 

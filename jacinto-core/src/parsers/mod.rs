@@ -1,7 +1,6 @@
 //! Adds support for parsing various programming and markup languages through a unified trait: [`Parser`].
 
 mod collapse_identifiers;
-mod isolate_english;
 mod markdown;
 mod mask;
 mod oops_all_headings;
@@ -10,14 +9,13 @@ mod plain_english;
 
 use blanket::blanket;
 pub use collapse_identifiers::CollapseIdentifiers;
-pub use isolate_english::IsolateEnglish;
 pub use markdown::{Markdown, MarkdownOptions};
 pub use mask::Mask;
 pub use oops_all_headings::OopsAllHeadings;
 pub use org_mode::OrgMode;
 pub use plain_english::PlainEnglish;
 
-use crate::{LSend, Token, TokenStringExt};
+use crate::{LSend, Token};
 
 #[cfg_attr(feature = "concurrent", blanket(derive(Ref, Box, Arc)))]
 #[cfg_attr(not(feature = "concurrent"), blanket(derive(Ref, Box, Rc)))]

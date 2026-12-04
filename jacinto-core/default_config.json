@@ -3916,6 +3916,27 @@
 								"state": true,
 								"label": "Helped Past"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishDequeismo",
+								"state": true,
+								"label": "Dequeísmo"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishHubieron",
+								"state": true,
+								"label": "Hubieron → hubo"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishQueismo",
+								"state": true,
+								"label": "Queísmo"
+							}
 						}
 					]
 				}
@@ -5416,6 +5437,13 @@
 								"name": "ALittleOfPractice",
 								"state": true,
 								"label": "A Little of Practice"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishContractions",
+								"state": true,
+								"label": "Contracciones (a el → al, de el → del)"
 							}
 						}
 					]

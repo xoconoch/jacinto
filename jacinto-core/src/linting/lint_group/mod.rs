@@ -237,6 +237,7 @@ use super::somewhat_something::SomewhatSomething;
 use super::soon_to_be::SoonToBe;
 use super::sought_after::SoughtAfter;
 use super::spaces::Spaces;
+use super::spanish::{SpanishContractions, SpanishDequeismo, SpanishHubieron, SpanishQueismo};
 use super::spell_check::SpellCheck;
 use super::spelled_numbers::SpelledNumbers;
 use super::split_words::SplitWords;
@@ -522,7 +523,7 @@ impl LintGroup {
 
     /// Swap out [`Self::config`] with another [`FlatConfig`].
     pub fn with_lint_config(mut self, config: FlatConfig) -> Self {
-        self.config = config;
+        self.config.merge_from(config);
         self
     }
 
@@ -1196,6 +1197,13 @@ impl LintGroup {
         // Uses Dictionary and Dialect
         out.add("SpellCheck", SpellCheck::new(dictionary.clone(), dialect));
 
+        if !is_english {
+            out.add_chunk_expr_linter("SpanishContractions", SpanishContractions::default());
+            out.add_chunk_expr_linter("SpanishDequeismo", SpanishDequeismo::default());
+            out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
+            out.add_chunk_expr_linter("SpanishQueismo", SpanishQueismo::default());
+        }
+
         if is_english {
             // Uses Dictionary, and Sentence rather than Chunk
             out.add(
@@ -1213,7 +1221,20 @@ impl LintGroup {
             out.add("WrongApostrophe", WrongApostrophe::default());
         }
 
-        out.with_lint_config(StructuredConfig::curated().to_flat_config().unwrap())
+        let mut out = out.with_lint_config(StructuredConfig::curated().to_flat_config().unwrap());
+
+        if !is_english {
+            for name in [
+                "SpanishContractions",
+                "SpanishDequeismo",
+                "SpanishHubieron",
+                "SpanishQueismo",
+            ] {
+                out.config.set_rule_enabled_if_unset(name, true);
+            }
+        }
+
+        out
     }
 
     /// Create a new curated group with all config values cleared out.

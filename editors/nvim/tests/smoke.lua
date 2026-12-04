@@ -11,11 +11,11 @@ local function clients()
 end
 
 local ok = vim.wait(20000, function()
-	return #clients() > 0 and #vim.diagnostic.get(0) > 0
+	return #clients() > 0 and #vim.diagnostic.get(0) >= 3
 end, 200)
 
 if not ok then
-	print("jacinto smoke failed: no diagnostics")
+	print("jacinto smoke failed: expected at least 3 diagnostics, got " .. #vim.diagnostic.get(0))
 	vim.cmd("cquit 1")
 end
 

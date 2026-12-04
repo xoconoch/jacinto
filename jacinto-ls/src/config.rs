@@ -71,7 +71,6 @@ pub struct Config {
     pub lint_config: FlatConfig,
     pub diagnostic_severity: DiagnosticSeverity,
     pub code_action_config: CodeActionConfig,
-    pub isolate_english: bool,
     pub markdown_options: MarkdownOptions,
     pub dialect: Dialect,
     /// Maximum length (in bytes) a file can have before it's skipped.
@@ -160,14 +159,6 @@ impl Config {
             base.code_action_config = CodeActionConfig::from_lsp_config(v.clone())?;
         }
 
-        if let Some(v) = value.get("isolateEnglish") {
-            if let Value::Bool(v) = v {
-                base.isolate_english = *v;
-            } else {
-                bail!("isolateEnglish path must be a boolean.");
-            }
-        }
-
         if let Some(v) = value.get("maxFileLength") {
             base.max_file_length = serde_json::from_value(v.clone())?;
         }
@@ -209,7 +200,6 @@ impl Default for Config {
             lint_config: FlatConfig::default(),
             diagnostic_severity: DiagnosticSeverity::Hint,
             code_action_config: CodeActionConfig::default(),
-            isolate_english: false,
             markdown_options: MarkdownOptions::default(),
             dialect: Dialect::Spain,
             max_file_length: 120_000,
