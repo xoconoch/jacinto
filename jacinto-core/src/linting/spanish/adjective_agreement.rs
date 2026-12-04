@@ -35,6 +35,46 @@ fn with_suffix(adjective: &[char], suffix: &str) -> Option<Vec<char>> {
     Some(format!("{stem}{suffix}").chars().collect())
 }
 
+fn check_pair(noun: &Token, adjective: &Token, source: &[char]) -> Option<Lint> {
+    let noun_meta = noun.kind.as_word()?.as_ref()?;
+    let adjective_meta = adjective.kind.as_word()?.as_ref()?;
+
+    if noun_meta.noun.is_none() || adjective_meta.adjective.is_none() {
+        return None;
+    }
+
+    let (Some(noun_gender), Some(noun_number)) = (noun_meta.gender, noun_meta.grammatical_number)
+    else {
+        return None;
+    };
+    let (Some(adj_gender), Some(adj_number)) =
+        (adjective_meta.gender, adjective_meta.grammatical_number)
+    else {
+        return None;
+    };
+
+    if noun_gender == adj_gender && noun_number == adj_number {
+        return None;
+    }
+
+    let adjective_text = adjective.get_ch(source);
+    let Some(replacement) = with_suffix(adjective_text, target_suffix(noun_gender, noun_number))
+    else {
+        return None;
+    };
+
+    Some(Lint {
+        span: adjective.span,
+        lint_kind: LintKind::Agreement,
+        suggestions: vec![Suggestion::replace_with_match_case(
+            replacement,
+            adjective_text,
+        )],
+        message: "El adjetivo debe concordar en género y número con el sustantivo.".to_owned(),
+        ..Default::default()
+    })
+}
+
 impl Linter for SpanishAdjectiveAgreement {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let mut lints = Vec::new();
@@ -44,58 +84,12 @@ impl Linter for SpanishAdjectiveAgreement {
             let words: Vec<Token> = chunk.iter_words().cloned().collect();
 
             for pair in words.windows(2) {
-                let (noun, adjective) = (&pair[0], &pair[1]);
-
-                let Some(noun_meta) = noun.kind.as_word() else {
-                    continue;
-                };
-                let Some(noun_meta) = noun_meta.as_ref() else {
-                    continue;
-                };
-                let Some(adjective_meta) = adjective.kind.as_word() else {
-                    continue;
-                };
-                let Some(adjective_meta) = adjective_meta.as_ref() else {
-                    continue;
-                };
-
-                if noun_meta.noun.is_none() || adjective_meta.adjective.is_none() {
-                    continue;
+                if let Some(lint) = check_pair(&pair[0], &pair[1], source) {
+                    lints.push(lint);
                 }
-
-                let (Some(noun_gender), Some(noun_number)) =
-                    (noun_meta.gender, noun_meta.grammatical_number)
-                else {
-                    continue;
-                };
-                let (Some(adj_gender), Some(adj_number)) =
-                    (adjective_meta.gender, adjective_meta.grammatical_number)
-                else {
-                    continue;
-                };
-
-                if noun_gender == adj_gender && noun_number == adj_number {
-                    continue;
+                if let Some(lint) = check_pair(&pair[1], &pair[0], source) {
+                    lints.push(lint);
                 }
-
-                let adjective_text = adjective.get_ch(source);
-                let Some(replacement) =
-                    with_suffix(adjective_text, target_suffix(noun_gender, noun_number))
-                else {
-                    continue;
-                };
-
-                lints.push(Lint {
-                    span: adjective.span,
-                    lint_kind: LintKind::Agreement,
-                    suggestions: vec![Suggestion::replace_with_match_case(
-                        replacement,
-                        adjective_text,
-                    )],
-                    message: "El adjetivo debe concordar en género y número con el sustantivo."
-                        .to_owned(),
-                    ..Default::default()
-                });
             }
         }
 
@@ -229,6 +223,33 @@ mod tests {
     #[test]
     fn no_lint_for_adjective_before_noun() {
         assert_lint_count("La blanca casa es grande.", SpanishAdjectiveAgreement, 0);
+    }
+
+    #[test]
+    fn corrects_prenominal_blanco() {
+        assert_suggestion_result(
+            "La blanco casa es grande.",
+            SpanishAdjectiveAgreement,
+            "La blanca casa es grande.",
+        );
+    }
+
+    #[test]
+    fn corrects_prenominal_pequeno() {
+        assert_suggestion_result(
+            "La pequeño mesa es bonita.",
+            SpanishAdjectiveAgreement,
+            "La pequeña mesa es bonita.",
+        );
+    }
+
+    #[test]
+    fn corrects_prenominal_nueva() {
+        assert_suggestion_result(
+            "Los nueva libros son buenos.",
+            SpanishAdjectiveAgreement,
+            "Los nuevos libros son buenos.",
+        );
     }
 
     #[test]

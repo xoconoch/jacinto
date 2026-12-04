@@ -23,9 +23,10 @@ use super::spaces::Spaces;
 use super::spanish::{
     SpanishAdjectiveAgreement, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
     SpanishElAgua, SpanishFeminineExceptions, SpanishHabemos, SpanishHabianImpersonal,
-    SpanishHubieron, SpanishInterrogativeAccents, SpanishMasculineExceptions, SpanishMiAccent,
-    SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPronounOrder,
-    SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde, SpanishTuAccent,
+    SpanishHubieron, SpanishInterrogativeAccents, SpanishLanguageCase, SpanishMasculineExceptions,
+    SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion,
+    SpanishPronounOrder, SpanishQueismo, SpanishSiMismo, SpanishSinoSiNo, SpanishTeTilde,
+    SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -301,6 +302,7 @@ impl LintGroup {
                 SpanishMasculineExceptions::default(),
             );
             out.add_chunk_expr_linter("SpanishMiAccent", SpanishMiAccent::default());
+            out.add("SpanishLanguageCase", SpanishLanguageCase);
             out.add("SpanishMonthDayCase", SpanishMonthDayCase);
             out.add("SpanishOpeningMarks", SpanishOpeningMarks);
             out.add_chunk_expr_linter("SpanishPorqueQuestion", SpanishPorqueQuestion::default());
@@ -344,6 +346,7 @@ impl LintGroup {
                 "SpanishHubieron",
                 "SpanishInterrogativeAccents",
                 "SpanishMasculineExceptions",
+                "SpanishLanguageCase",
                 "SpanishMiAccent",
                 "SpanishMonthDayCase",
                 "SpanishOpeningMarks",

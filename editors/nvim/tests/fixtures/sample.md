@@ -19,3 +19,5 @@ La libro es bueno.
 La casa blanco es grande.
 Que es esto?
 Hoy es Lunes.
+Estudio Inglés.
+La blanco casa es grande.

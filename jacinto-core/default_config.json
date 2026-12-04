@@ -130,6 +130,13 @@
 								"state": true,
 								"label": "Meses y días en minúscula"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishLanguageCase",
+								"state": true,
+								"label": "Idiomas en minúscula"
+							}
 						}
 					]
 				}
