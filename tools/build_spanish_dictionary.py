@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the curated Spanish word list for Jacinto.
 
-Sources are public domain (olea/lemarios). The generated file is committed so
-that builds do not need network access.
+The base vocabulary is the public-domain olea/lemarios lemma list. To keep
+startup fast, inflected forms are selected from a Spanish frequency list instead
+of expanding every verb form. The frequency list is used at build time only and
+is not shipped.
 
 Usage:
     python3 tools/build_spanish_dictionary.py
@@ -16,10 +18,9 @@ import urllib.request
 from pathlib import Path
 
 LEMARIO_URL = "https://raw.githubusercontent.com/olea/lemarios/master/lemario-general-del-espanol.txt"
-VERBOS_URL = "https://raw.githubusercontent.com/olea/lemarios/master/verbos-espanol-conjugaciones.txt"
+FREQUENCY_URL = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt"
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "jacinto-core" / "dictionary.es.dict"
 SUPPLEMENT = ROOT / "tools" / "spanish_supplement.txt"
 
 
@@ -46,20 +47,36 @@ def main() -> int:
         default=ROOT / ".cache" / "spanish-dictionary",
         help="where downloaded source files are cached",
     )
+    parser.add_argument(
+        "--frequency-limit",
+        type=int,
+        default=50_000,
+        help="how many frequency-ranked forms to include",
+    )
     args = parser.parse_args()
 
     words: set[str] = set()
 
-    for source in (fetch(LEMARIO_URL, args.cache_dir), fetch(VERBOS_URL, args.cache_dir)):
-        for line in read_words(source):
-            word = line.strip()
-            if not word:
-                continue
-            # The lexer splits on whitespace, hyphens, and punctuation, so only
-            # single alphabetic tokens can ever match a source word.
-            if not word.isalpha():
-                continue
+    # Keep every lemma from the public-domain source.
+    for line in read_words(fetch(LEMARIO_URL, args.cache_dir)):
+        word = line.strip()
+        if word and word.isalpha():
             words.add(word.lower())
+
+    # Add the most frequent surface forms so common conjugations and plurals
+    # are recognized without expanding the entire verb paradigm.
+    frequency_words: list[str] = []
+    for line in read_words(fetch(FREQUENCY_URL, args.cache_dir)):
+        parts = line.split()
+        if not parts:
+            continue
+        word = parts[0].strip()
+        if word and word.isalpha():
+            frequency_words.append(word.lower())
+            if len(frequency_words) >= args.frequency_limit:
+                break
+
+    words.update(frequency_words)
 
     for line in read_words(SUPPLEMENT):
         word = line.strip()
@@ -69,15 +86,17 @@ def main() -> int:
             words.add(word.lower())
 
     ordered = sorted(words)
-    with OUTPUT.open("w", encoding="utf-8") as output:
-        output.write(f"{len(ordered)}\n")
-        output.write("# Spanish word list derived from the public-domain olea/lemarios project.\n")
-        output.write("# https://github.com/olea/lemarios\n")
-        output.write("# Regenerate with tools/build_spanish_dictionary.py\n")
+    output = ROOT / "jacinto-core" / "dictionary.es.dict"
+    with output.open("w", encoding="utf-8") as f:
+        f.write(f"{len(ordered)}\n")
+        f.write("# Spanish word list derived from the public-domain olea/lemarios project.\n")
+        f.write("# Common inflected forms selected using a build-time frequency list.\n")
+        f.write("# https://github.com/olea/lemarios\n")
+        f.write("# Regenerate with tools/build_spanish_dictionary.py\n")
         for word in ordered:
-            output.write(word + "\n")
+            f.write(word + "\n")
 
-    print(f"wrote {len(ordered):,} words to {OUTPUT}")
+    print(f"wrote {len(ordered):,} words to {output}")
     return 0
 
 

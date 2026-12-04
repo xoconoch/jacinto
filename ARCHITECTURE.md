@@ -31,8 +31,10 @@ There is no completion, hover, or formatting support.
 ## Dictionary pipeline
 
 `tools/build_spanish_dictionary.py` downloads the public-domain `olea/lemarios`
-lemma list and verb conjugations, adds `tools/spanish_supplement.txt`, normalizes,
-deduplicates, and writes `jacinto-core/dictionary.es.dict`.
+lemma list and a Spanish frequency list, keeps every lemma plus the most frequent
+surface forms, adds `tools/spanish_supplement.txt`, normalizes, deduplicates, and
+writes `jacinto-core/dictionary.es.dict`. The frequency list is used at build time
+only and is not shipped.
 
 Spelling uses the curated dictionary plus a conservative Spanish plural fallback
 (`-s`, `-es`, `-ces` → `-z`) so plurals of known lemmas are accepted without

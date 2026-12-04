@@ -68,11 +68,11 @@ impl FstDictionary {
                 .expect("Insertion not in lexicographical order!");
         }
 
-        let mut mutable_dict = MutableDictionary::new();
-        mutable_dict.extend_words(words.iter().cloned());
-
         let fst_bytes = builder.into_inner().unwrap();
         let word_map = FstMap::new(fst_bytes).expect("Unable to build FST map.");
+
+        let mut mutable_dict = MutableDictionary::new();
+        mutable_dict.extend_words(words.iter().cloned());
 
         FstDictionary {
             mutable_dict: Arc::new(mutable_dict),
