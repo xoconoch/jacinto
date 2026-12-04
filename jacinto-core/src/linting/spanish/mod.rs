@@ -6,6 +6,7 @@ mod anglicisms;
 mod apocope;
 mod appositive_agreement;
 mod aun_no;
+mod capitalization_extra;
 mod clitic_duplication;
 mod clitic_order;
 mod clitic_placement;
@@ -55,6 +56,7 @@ mod month_day_case;
 mod nominal_regime;
 mod opening_marks;
 mod ordinal_marks;
+mod orthography_extra;
 mod participle_agreement;
 mod place_prepositions;
 mod por_para;
@@ -64,6 +66,7 @@ mod preposition_regime;
 mod prepositional_locutions;
 mod preterite_endings;
 mod pronoun_order;
+mod punctuation_style;
 mod quantifier_agreement;
 mod queismo;
 mod redundancy;
@@ -91,6 +94,9 @@ pub use anglicisms::SpanishAnglicisms;
 pub use apocope::SpanishApocope;
 pub use appositive_agreement::SpanishAppositiveAgreement;
 pub use aun_no::SpanishAunNo;
+pub use capitalization_extra::{
+    SpanishAcronymCase, SpanishDemonymCase, SpanishSeasonCase, SpanishTitleCase,
+};
 pub use clitic_duplication::SpanishCliticDuplication;
 pub use clitic_order::SpanishCliticOrder;
 pub use clitic_placement::SpanishCliticPlacement;
@@ -140,6 +146,7 @@ pub use month_day_case::SpanishMonthDayCase;
 pub use nominal_regime::SpanishNominalRegime;
 pub use opening_marks::SpanishOpeningMarks;
 pub use ordinal_marks::SpanishOrdinalMarks;
+pub use orthography_extra::{SpanishAbbreviation, SpanishPrefixHyphen, SpanishUnitSpacing};
 pub use participle_agreement::SpanishParticipleAgreement;
 pub use place_prepositions::SpanishPlacePrepositions;
 pub use por_para::SpanishPorPara;
@@ -149,6 +156,10 @@ pub use preposition_regime::SpanishPrepositionRegime;
 pub use prepositional_locutions::SpanishPrepositionalLocutions;
 pub use preterite_endings::SpanishPreteriteEndings;
 pub use pronoun_order::SpanishPronounOrder;
+pub use punctuation_style::{
+    SpanishAngleQuoteSpacing, SpanishComplexListSemicolon, SpanishDialogueDash,
+    SpanishQuoteHierarchy, SpanishQuoteStyle,
+};
 pub use quantifier_agreement::SpanishQuantifierAgreement;
 pub use queismo::SpanishQueismo;
 pub use redundancy::SpanishRedundancy;

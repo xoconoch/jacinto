@@ -1,38 +1,26 @@
-default:
-    @just --list
+# Spanish regression corpus
 
-# Format all Rust code.
-format:
-    cargo fmt --all
+## Gold corpus
 
-# Type-check the workspace.
-check:
-    cargo check --workspace
+`gold/` contains clean Spanish prose used as a zero-lint false-positive gate.
 
-# Run clippy with warnings denied.
-lint:
-    cargo clippy --workspace --all-targets -- -D warnings
+- `manana.md`, `viaje.md`, `tecnologia.md`, `receta.md` are hand-written.
+- `generado-*.md` is a deterministic synthetic regression corpus covering
+  everyday declarative prose and common noun/verb/adjective combinations.
+- The gate requires at least 10,000 words and zero lints.
 
-# Build the language server and the development CLI.
-build:
-    cargo build --release -p jacinto-ls -p jacinto-cli
+The hand-written samples are original text written for Jacinto and may be reused
+under the repository's Apache-2.0 license.
 
-# Rebuild the curated dictionary, accent lexicon, and verb maps.
-dictionary-es:
-    python3 tools/build_spanish_dictionary.py
-    python3 tools/build_spanish_accent_lexicon.py
-    python3 tools/build_spanish_verb_maps.py
+## Error corpus
 
-# Run the headless Neovim smoke test against a locally built jacinto-ls.
-test-nvim:
-    cargo build -p jacinto-ls
-    JACINTO_LS={{justfile_directory()}}/target/debug/jacinto-ls nvim --headless -u editors/nvim/tests/minimal_init.lua -l editors/nvim/tests/smoke.lua
+`error/cases.tsv` contains `rule`, `wrong`, and `right` columns and currently
+has 79 curated cases. The `error_corpus` test requires every case to be detected
+by the named rule and, when a correction is provided, the correction to be exact
+and the corrected sentence to produce zero lints.
 
-# Run the Rust test suite.
-test-rust:
-    cargo test --workspace
+Together these form the precision/recall gate:
 
-# Run the clean-prose false-positive gate.
-test-corpus:
-    cargo test -p jacinto-core --test corpus
-    cargo test -p jacinto-core --test error_corpus
+- gold corpus: zero false positives, minimum 10,000 words
+- error corpus: every curated error detected, every correction exact, corrected
+  sentences clean

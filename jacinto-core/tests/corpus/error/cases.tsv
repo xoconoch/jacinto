@@ -67,3 +67,14 @@ SpanishWordiness	En el día de hoy, llueve.	Hoy, llueve.
 SpanishLightVerb	Voy a hacer una pregunta.	Voy a preguntar.
 SpanishLongNounChain	La gestión recursos humanos es buena.	La gestión de recursos humanos es buena.
 SpanishMenteStacking	Habló lentamente y claramente.	
+SpanishDemonymCase	El médico es Madrileño.	El médico es madrileño.
+SpanishSeasonCase	En Verano hace calor.	En verano hace calor.
+SpanishTitleCase	El Presidente habló.	El presidente habló.
+SpanishAcronymCase	El SIDA es grave.	El sida es grave.
+SpanishAbbreviation	El Sr García llegó.	El Sr. García llegó.
+SpanishUnitSpacing	Pesa 5kg.	Pesa 5 kg.
+SpanishPrefixHyphen	Es anti-virus.	Es antivirus.
+SpanishQuoteHierarchy	Dijo: «Él me dijo «hola»».	Dijo: «Él me dijo “hola”».
+SpanishAngleQuoteSpacing	Dijo « hola ».	Dijo «hola».
+SpanishDialogueDash	-- Hola, dijo.	— Hola, dijo.
+SpanishComplexListSemicolon	Compré pan, leche y huevos, arroz, carne y pescado.	Compré pan, leche y huevos; arroz, carne y pescado.

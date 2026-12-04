@@ -131,6 +131,33 @@ The verb rules are:
 - Punctuation rules cover vocative commas, enumeration commas, decimal commas,
   ordinal marks (`1.º`, `2.ª`), and ellipsis spacing.
 
+## Capitalization and orthography
+
+- `SpanishDemonymCase`, `SpanishSeasonCase`, and `SpanishTitleCase` lowercase
+  demonyms, seasons, and common titles in the middle of a sentence.
+- `SpanishAcronymCase` lowercases lexicalized acronyms such as `sida` and `ovni`
+  while leaving uppercase initialisms like `ONU` alone.
+- `SpanishAbbreviation` adds the missing period in `Sr`, `Ud`, and `etc`.
+- `SpanishUnitSpacing` separates numbers from units and percent signs.
+- `SpanishPrefixHyphen` removes an unnecessary hyphen after productive prefixes
+  while preserving uppercase acronyms (`pro-UE`).
+
+## Punctuation style
+
+- `SpanishQuoteHierarchy` switches nested quotes to the next typographic level:
+  `«… “…” …»` and `“…” → ‘…’`.
+- `SpanishAngleQuoteSpacing` removes spaces just inside `«»`.
+- `SpanishDialogueDash` normalizes `--` and spaced hyphens used as dashes to an
+  em dash.
+- `SpanishComplexListSemicolon` separates coordinated groups in long lists with
+  a semicolon.
+- `SpanishQuoteStyle` is a disabled-by-default, dialect-aware rule that suggests
+  `«»` in Spain and `“”` elsewhere. It never touches source text that already
+  uses smart or angle quotes, which keeps Typst and similar smart-quote parsers
+  safe.
+- The lexer treats ASCII quotes, smart quotes, and `«»` as quotation tokens, and
+  quote matching supports nesting.
+
 ## Style and dialect
 
 - `SpanishAnglicisms`, `SpanishWordiness`, `SpanishLightVerb`,

@@ -158,6 +158,34 @@
 								"state": true,
 								"label": "Idiomas en minúscula"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishDemonymCase",
+								"state": true,
+								"label": "Gentilicios en minúscula"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishSeasonCase",
+								"state": true,
+								"label": "Estaciones en minúscula"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishTitleCase",
+								"state": true,
+								"label": "Títulos y cargos en minúscula"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAcronymCase",
+								"state": true,
+								"label": "Acrónimos lexicalizados en minúscula"
+							}
 						}
 					]
 				}
@@ -743,6 +771,62 @@
 								"name": "SpanishEllipsisSpacing",
 								"state": true,
 								"label": "Espacio antes de puntos suspensivos"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAbbreviation",
+								"state": true,
+								"label": "Punto en abreviaturas"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishUnitSpacing",
+								"state": true,
+								"label": "Espacio entre cifra y unidad"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishPrefixHyphen",
+								"state": true,
+								"label": "Guion tras prefijos"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishQuoteHierarchy",
+								"state": true,
+								"label": "Comillas anidadas por niveles"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishAngleQuoteSpacing",
+								"state": true,
+								"label": "Sin espacios dentro de « »"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishDialogueDash",
+								"state": true,
+								"label": "Raya en diálogos e incisos"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishComplexListSemicolon",
+								"state": true,
+								"label": "Punto y coma en enumeraciones complejas"
+							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishQuoteStyle",
+								"state": false,
+								"label": "Comillas tipográficas según variante"
 							}
 						}
 					]

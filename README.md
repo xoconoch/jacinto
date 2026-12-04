@@ -9,13 +9,16 @@ It runs entirely offline. Nothing you write leaves your machine.
 ## Status
 
 Early development. The Spanish dictionary, tokenizer, morphology/POS layer, LSP,
-Neovim plugin, and 86 Spanish rules work. The engine includes a syllabifier and
+Neovim plugin, and 98 Spanish rules work. The engine includes a syllabifier and
 stress engine, a generated lexical accent table, the core diacritic rules, a
 full agreement block, a verb block covering subjunctive mood, conditional
 protasis, periphrasis, gerund misuse, `ser/estar`, clitics, imperatives,
 irregular forms, and impersonal `haber`, plus a preposition/régime block,
-homophone rules, expanded punctuation, style/anglicism checks, and
-dialect-aware voseo/leísmo handling. The English rule set has been removed.
+homophone rules, capitalization and orthography rules for demonyms, seasons,
+titles, acronyms, abbreviations, units, and prefixes, punctuation-style rules
+for nested quotes, angle-quote spacing, dashes, and complex lists, style and
+anglicism checks, and dialect-aware voseo/leísmo handling. The English rule set
+has been removed.
 
 ## Requirements
 

@@ -326,7 +326,7 @@ and test names, not necessarily the final `default_config.json` keys.
 |---|---|---|---|---|---|---|---|---|
 | `P0-CAP-01` | CAP | meses en minúscula | En Enero hace frío. → En enero hace frío. | Alta. Muy común. | Bajo: nombres de meses. | — | Weir | Exists |
 | `P0-CAP-02` | CAP | días en minúscula | El Lunes voy. → El lunes voy. | Alta. | Bajo: nombres de días. | — | Weir | Exists |
-| `P0-CAP-03` | CAP | idiomas y gentilicios en minúscula | Hablo Español. Soy Madrileño. → Hablo español. Soy madrileño. | Alta. En español son nombres comunes. | Bajo/Medio: nombres propios en títulos. | POS | Expr | Extend |
+| `P0-CAP-03` | CAP | idiomas y gentilicios en minúscula | Hablo Español. Soy Madrileño. → Hablo español. Soy madrileño. | Alta. En español son nombres comunes. | Bajo/Medio: nombres propios en títulos. | POS | Expr | Exists |
 
 
 ### 4.2 P1 — Common errors
@@ -399,6 +399,8 @@ and test names, not necessarily the final `default_config.json` keys.
 
 #### Punctuation
 
+> **Status (2026-12):** nested quote hierarchy, angle-quote spacing, dialogue dashes, complex-list semicolons, and dialect-aware quote style are implemented. The quote-style rule is disabled by default and leaves smart quotes untouched.
+
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
 | `P1-PUN-01` | PUN | coma tras adverbio oracional | Sin embargo llegó tarde. Además no vino. → Sin embargo, llegó tarde. Además, no vino. | Alta. | Medio: adverbios cortos y énfasis. | POS | Weir/Expr | New |
@@ -406,15 +408,15 @@ and test names, not necessarily the final `default_config.json` keys.
 | `P1-PUN-03` | PUN | coma con es decir, por ejemplo, o sea | Es decir no vino. Por ejemplo Juan. → Es decir, no vino. Por ejemplo, Juan. | Alta. | Bajo: marcadores fijos. | — | Weir | New |
 | `P1-PUN-04` | PUN | separador de miles | 1,000 personas. → 1.000 personas. | Media en España; variable en América. | Alto: México y otros usan coma; dialecto. | — | Expr/Ctx | New |
 | `P1-PUN-05` | PUN | espacio antes de % | 50 % de la población. → 50% de la población. | Media. | Bajo. | — | Expr | New |
-| `P1-PUN-06` | PUN | puntos de abreviaturas (Sr., etc., EE. UU., a. C., n.º, Ud.) | Sr Garcia. etc. EE.UU. a.C. nº 5 Ud → Sr. García. etc. EE. UU. a. C. n.º 5 Ud. | Media. | Medio: abreviaturas variables. | — | Expr | New |
+| `P1-PUN-06` | PUN | puntos de abreviaturas (Sr., etc., EE. UU., a. C., n.º, Ud.) | Sr Garcia. etc. EE.UU. a.C. nº 5 Ud → Sr. García. etc. EE. UU. a. C. n.º 5 Ud. | Media. | Medio: abreviaturas variables. | — | Expr | Exists |
 
 #### Capitalization
 
 | ID | Cat. | Rule | Wrong → correct | Why it matters / frequency | FP risk | Needs | Impl. | Status |
 |---|---|---|---|---|---|---|---|---|
-| `P1-CAP-01` | CAP | estaciones en minúscula | En Verano hace calor. → En verano hace calor. | Media. | Bajo. | — | Weir | New |
+| `P1-CAP-01` | CAP | estaciones en minúscula | En Verano hace calor. → En verano hace calor. | Media. | Bajo. | — | Weir | Exists |
 | `P1-CAP-02` | CAP | religiones en minúscula | Es Católico. → Es católico. | Media. | Bajo. | POS | Weir | New |
-| `P1-CAP-03` | CAP | títulos y cargos en minúscula | El Presidente llegó. → El presidente llegó. | Media. | Medio: mayúscula en títulos oficiales. | POS | Ctx | New |
+| `P1-CAP-03` | CAP | títulos y cargos en minúscula | El Presidente llegó. → El presidente llegó. | Media. | Medio: mayúscula en títulos oficiales. | POS | Ctx | Exists |
 | `P1-CAP-04` | CAP | grados académicos en minúscula | Es Doctor en Filosofía. → Es doctor en filosofía. | Baja. | Medio: uso protocolario. | POS | Ctx | New |
 
 #### Style

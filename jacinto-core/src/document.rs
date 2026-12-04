@@ -455,27 +455,20 @@ impl Document {
             }
 
             while let Some(open_idx) = open_quote_indices.pop() {
-                let Some(close_idx) = pg[open_idx + 1..].iter_quote_indices().next() else {
+                // Find the next quote that has not already been paired. This
+                // lets nested quotes inside an outer pair be matched first
+                // without stranding the outer pair.
+                let close_idx = pg[open_idx + 1..]
+                    .iter_quote_indices()
+                    .map(|offset| offset + open_idx + 1)
+                    .find(|&index| pg[index].kind.as_quote().unwrap().twin_loc.is_none());
+
+                let Some(close_idx) = close_idx else {
                     continue;
                 };
 
-                if pg[close_idx + open_idx + 1]
-                    .kind
-                    .as_quote()
-                    .unwrap()
-                    .twin_loc
-                    .is_some()
-                {
-                    continue;
-                }
-
-                pg[open_idx].kind.as_mut_quote().unwrap().twin_loc =
-                    Some(close_idx + open_idx + start + 1);
-                pg[close_idx + open_idx + 1]
-                    .kind
-                    .as_mut_quote()
-                    .unwrap()
-                    .twin_loc = Some(open_idx + start);
+                pg[open_idx].kind.as_mut_quote().unwrap().twin_loc = Some(close_idx + start);
+                pg[close_idx].kind.as_mut_quote().unwrap().twin_loc = Some(open_idx + start);
             }
         }
     }

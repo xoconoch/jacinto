@@ -21,28 +21,30 @@ use super::repeated_words::RepeatedWords;
 use super::sentence_capitalization::SentenceCapitalization;
 use super::spaces::Spaces;
 use super::spanish::{
-    SpanishAbriaHabria, SpanishAdjectiveAgreement, SpanishAhiHay, SpanishAnglicisms,
-    SpanishApocope, SpanishAppositiveAgreement, SpanishAunNo, SpanishCliticDuplication,
-    SpanishCliticOrder, SpanishCliticPlacement, SpanishClosingMarks, SpanishCommonAccents,
+    SpanishAbbreviation, SpanishAbriaHabria, SpanishAcronymCase, SpanishAdjectiveAgreement,
+    SpanishAhiHay, SpanishAngleQuoteSpacing, SpanishAnglicisms, SpanishApocope,
+    SpanishAppositiveAgreement, SpanishAunNo, SpanishCliticDuplication, SpanishCliticOrder,
+    SpanishCliticPlacement, SpanishClosingMarks, SpanishCommonAccents, SpanishComplexListSemicolon,
     SpanishConditionalProtasis, SpanishConque, SpanishContractions, SpanishDeTilde,
-    SpanishDecimalComma, SpanishDequeismo, SpanishDeterminerAgreement, SpanishEchoHecho,
-    SpanishElAccent, SpanishElAgua, SpanishEllipsisSpacing, SpanishEnumerationComma,
-    SpanishFeminineExceptions, SpanishGenderSuffix, SpanishGerundMisuse, SpanishGustarAgreement,
-    SpanishHaParticiple, SpanishHabemos, SpanishHaberImpersonal, SpanishHaberSi,
-    SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHayaHallaAlla,
+    SpanishDecimalComma, SpanishDemonymCase, SpanishDequeismo, SpanishDeterminerAgreement,
+    SpanishDialogueDash, SpanishEchoHecho, SpanishElAccent, SpanishElAgua, SpanishEllipsisSpacing,
+    SpanishEnumerationComma, SpanishFeminineExceptions, SpanishGenderSuffix, SpanishGerundMisuse,
+    SpanishGustarAgreement, SpanishHaParticiple, SpanishHabemos, SpanishHaberImpersonal,
+    SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi, SpanishHayaHallaAlla,
     SpanishHubieron, SpanishImperativeClitics, SpanishImpersonalSeAgreement, SpanishInclusiveStyle,
     SpanishIndirectInterrogatives, SpanishInterrogativeAccents, SpanishIrregularForms,
     SpanishLaGente, SpanishLaismoLoismo, SpanishLanguageCase, SpanishLeismo, SpanishLightVerb,
     SpanishLongNounChain, SpanishMasTilde, SpanishMasculineExceptions, SpanishMenteStacking,
     SpanishMiAccent, SpanishMonthDayCase, SpanishNominalRegime, SpanishOpeningMarks,
     SpanishOrdinalMarks, SpanishParticipleAgreement, SpanishPlacePrepositions, SpanishPorPara,
-    SpanishPorQueFamily, SpanishPredicateAdjectiveAgreement, SpanishPrepositionRegime,
-    SpanishPrepositionalLocutions, SpanishPreteriteEndings, SpanishPronounOrder,
-    SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy, SpanishRegimeQueismo,
-    SpanishSeQue, SpanishSerEstar, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo,
-    SpanishStressAccent, SpanishSubjectVerbAgreement, SpanishSubjunctiveMood, SpanishTeTilde,
-    SpanishTuAccent, SpanishTuboTuvo, SpanishVayaVallaBaya, SpanishVerbPeriphrasis,
-    SpanishVocativeComma, SpanishVoseo, SpanishWordiness,
+    SpanishPorQueFamily, SpanishPredicateAdjectiveAgreement, SpanishPrefixHyphen,
+    SpanishPrepositionRegime, SpanishPrepositionalLocutions, SpanishPreteriteEndings,
+    SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishQuoteHierarchy,
+    SpanishQuoteStyle, SpanishRedundancy, SpanishRegimeQueismo, SpanishSeQue, SpanishSeasonCase,
+    SpanishSerEstar, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo, SpanishStressAccent,
+    SpanishSubjectVerbAgreement, SpanishSubjunctiveMood, SpanishTeTilde, SpanishTitleCase,
+    SpanishTuAccent, SpanishTuboTuvo, SpanishUnitSpacing, SpanishVayaVallaBaya,
+    SpanishVerbPeriphrasis, SpanishVocativeComma, SpanishVoseo, SpanishWordiness,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -366,6 +368,18 @@ impl LintGroup {
             out.add("SpanishMasTilde", SpanishMasTilde);
             out.add("SpanishLanguageCase", SpanishLanguageCase);
             out.add("SpanishMonthDayCase", SpanishMonthDayCase);
+            out.add("SpanishDemonymCase", SpanishDemonymCase);
+            out.add("SpanishSeasonCase", SpanishSeasonCase);
+            out.add("SpanishTitleCase", SpanishTitleCase);
+            out.add("SpanishAcronymCase", SpanishAcronymCase);
+            out.add("SpanishAbbreviation", SpanishAbbreviation);
+            out.add("SpanishUnitSpacing", SpanishUnitSpacing);
+            out.add("SpanishPrefixHyphen", SpanishPrefixHyphen);
+            out.add("SpanishQuoteHierarchy", SpanishQuoteHierarchy);
+            out.add("SpanishAngleQuoteSpacing", SpanishAngleQuoteSpacing);
+            out.add("SpanishDialogueDash", SpanishDialogueDash);
+            out.add("SpanishComplexListSemicolon", SpanishComplexListSemicolon);
+            out.add("SpanishQuoteStyle", SpanishQuoteStyle::new(dialect));
             out.add_chunk_expr_linter("SpanishNominalRegime", SpanishNominalRegime::default());
             out.add("SpanishOpeningMarks", SpanishOpeningMarks);
             out.add("SpanishOrdinalMarks", SpanishOrdinalMarks);
@@ -483,6 +497,17 @@ impl LintGroup {
                 "SpanishLanguageCase",
                 "SpanishMiAccent",
                 "SpanishMonthDayCase",
+                "SpanishDemonymCase",
+                "SpanishSeasonCase",
+                "SpanishTitleCase",
+                "SpanishAcronymCase",
+                "SpanishAbbreviation",
+                "SpanishUnitSpacing",
+                "SpanishPrefixHyphen",
+                "SpanishQuoteHierarchy",
+                "SpanishAngleQuoteSpacing",
+                "SpanishDialogueDash",
+                "SpanishComplexListSemicolon",
                 "SpanishNominalRegime",
                 "SpanishOpeningMarks",
                 "SpanishOrdinalMarks",
@@ -792,11 +817,23 @@ mod spanish_tests {
             "SpanishVoseo",
             "SpanishLeismo",
             "SpanishLaismoLoismo",
+            "SpanishDemonymCase",
+            "SpanishSeasonCase",
+            "SpanishTitleCase",
+            "SpanishAcronymCase",
+            "SpanishAbbreviation",
+            "SpanishUnitSpacing",
+            "SpanishPrefixHyphen",
+            "SpanishQuoteHierarchy",
+            "SpanishAngleQuoteSpacing",
+            "SpanishDialogueDash",
+            "SpanishComplexListSemicolon",
         ] {
             assert!(group.contains_key(name), "{name} is not registered");
             assert!(group.config.is_rule_enabled(name), "{name} is disabled");
         }
         assert!(!group.config.is_rule_enabled("SpanishInclusiveStyle"));
+        assert!(!group.config.is_rule_enabled("SpanishQuoteStyle"));
     }
 
     #[test]
