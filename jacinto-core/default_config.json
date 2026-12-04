@@ -82,6 +82,13 @@
 								"state": true,
 								"label": "Cierre de ¿ ¡"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishIndirectInterrogatives",
+								"state": true,
+								"label": "Interrogativas indirectas"
+							}
 						}
 					]
 				}

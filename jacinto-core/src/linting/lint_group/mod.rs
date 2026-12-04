@@ -25,11 +25,12 @@ use super::spanish::{
     SpanishCommonAccents, SpanishContractions, SpanishDequeismo, SpanishDeterminerAgreement,
     SpanishEchoHecho, SpanishElAgua, SpanishFeminineExceptions, SpanishHaParticiple,
     SpanishHabemos, SpanishHaberSi, SpanishHabianImpersonal, SpanishHanHabido, SpanishHayAhi,
-    SpanishHubieron, SpanishInterrogativeAccents, SpanishIrregularForms, SpanishLanguageCase,
-    SpanishMasculineExceptions, SpanishMiAccent, SpanishMonthDayCase, SpanishOpeningMarks,
-    SpanishPorqueQuestion, SpanishPrepositionRegime, SpanishPronounOrder,
-    SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy, SpanishSeQue, SpanishSiMismo,
-    SpanishSinoSiNo, SpanishSubjectVerbAgreement, SpanishTeTilde, SpanishTuAccent,
+    SpanishHubieron, SpanishIndirectInterrogatives, SpanishInterrogativeAccents,
+    SpanishIrregularForms, SpanishLanguageCase, SpanishMasculineExceptions, SpanishMiAccent,
+    SpanishMonthDayCase, SpanishOpeningMarks, SpanishPorqueQuestion, SpanishPrepositionRegime,
+    SpanishPronounOrder, SpanishQuantifierAgreement, SpanishQueismo, SpanishRedundancy,
+    SpanishSeQue, SpanishSiMismo, SpanishSinoSiNo, SpanishSubjectVerbAgreement, SpanishTeTilde,
+    SpanishTuAccent,
 };
 use super::spell_check::SpellCheck;
 use super::unclosed_quotes::UnclosedQuotes;
@@ -305,6 +306,10 @@ impl LintGroup {
                 SpanishHabianImpersonal::default(),
             );
             out.add_chunk_expr_linter("SpanishHubieron", SpanishHubieron::default());
+            out.add_chunk_expr_linter(
+                "SpanishIndirectInterrogatives",
+                SpanishIndirectInterrogatives::default(),
+            );
             out.add_chunk_expr_linter(
                 "SpanishInterrogativeAccents",
                 SpanishInterrogativeAccents::default(),
