@@ -1,67 +1,83 @@
-<div id="header" align="center">
-    <img src="logo.svg" width="400px" />
-    <h1>Jacinto</h1>
-</div>
+# Jacinto
 
-[![Jacinto Binaries](https://github.com/xoconoch/jacinto/actions/workflows/binaries.yml/badge.svg)](https://github.com/xoconoch/jacinto/actions/workflows/binaries.yml)
-[![Website](https://github.com/xoconoch/jacinto/actions/workflows/build_web.yml/badge.svg)](https://github.com/xoconoch/jacinto/actions/workflows/build_web.yml)
-[![Checks](https://github.com/xoconoch/jacinto/actions/workflows/just_checks.yml/badge.svg)](https://github.com/xoconoch/jacinto/actions/workflows/just_checks.yml)
-[![Crates.io](https://img.shields.io/crates/v/jacinto-ls)](https://crates.io/crates/jacinto-ls)
-![NPM Version](https://img.shields.io/npm/v/jacinto.js)
-![Downloads](https://img.shields.io/github/downloads/xoconoch/jacinto/total?label=Binary+Downloads)
-![Obsidian Plugin Downloads](https://img.shields.io/github/downloads/xoconoch/jacinto-obsidian-plugin/total?label=Obsidian+Plugin+Downloads)
+Jacinto is a Spanish grammar and spelling checker for Neovim. It is a hard fork
+of [Harper](https://github.com/automattic/harper), trimmed to a single language
+and a single editor.
 
-Jacinto is an English grammar checker designed to be _just right._
-I created it after years of dealing with the shortcomings of the competition.
+It runs entirely offline. Nothing you write leaves your machine.
 
-Grammarly was too expensive and too overbearing.
-Its suggestions lacked context, and were often just plain _wrong_.
-Not to mention: it's a privacy nightmare.
-Everything you write with Grammarly is sent to their servers.
-Their privacy policy claims they don't sell the data, but that doesn't mean they don't use it to train large language models and god knows what else.
-Not only that, but the round-trip-time of the network request makes revising your work all the more tedious.
+## Status
 
-LanguageTool is great, if you have gigabytes of RAM to spare and are willing to download the ~16GB n-gram dataset.
-Besides the memory requirements, I found LanguageTool too slow: it would take several seconds to lint even a moderate-size document.
+Early development. The Spanish dictionary, tokenizer, LSP, and Neovim plugin
+work. The Spanish grammar rule set is still being built; today most checks are
+spelling plus language-neutral rules.
 
-That's why I created Jacinto: it is the grammar checker that fits my needs.
-Not only does it take milliseconds to lint a document, take less than 1/50th of LanguageTool's memory footprint,
-but it is also completely private.
+## Requirements
 
-Jacinto is even small enough to load via [WebAssembly.](https://writewithjacinto.com)
+- Neovim 0.11+ (the plugin has a best-effort 0.10 fallback).
+- A Rust toolchain, or the Nix dev shell in `flake.nix`.
 
-## Language Support
+## Build
 
-Jacinto currently only supports English, but the core is extensible to support other languages, so we welcome contributions that allow for other language support.
+```sh
+nix develop --command cargo build --release -p jacinto-ls
+```
 
-## Performance Issues
+Put `target/release/jacinto-ls` on your `PATH`.
 
-We consider long lint times bugs.
-If you encounter any significant performance issues, please create an issue on the topic.
+## Neovim setup
 
-If you find a fix to any performance issue, we would appreciate the contribution.
-Just please make sure to read [our contribution guidelines first.](https://writewithjacinto.com/docs/contributors/introduction)
+With `lazy.nvim`:
 
-## Links
+```lua
+{
+  dir = "/path/to/jacinto/editors/nvim",
+  config = function()
+    require("jacinto").setup()
+  end,
+}
+```
 
-- [Frequently Asked Questions](https://writewithjacinto.com/#faqs)
-- [Obsidian Documentation](https://writewithjacinto.com/docs/integrations/obsidian)
-- [`jacinto-ls` Documentation](https://writewithjacinto.com/docs/integrations/language-server)
-- Supported Editors' Documentation
-  - [Visual Studio Code](https://writewithjacinto.com/docs/integrations/visual-studio-code)
-  - [Neovim](https://writewithjacinto.com/docs/integrations/neovim)
-  - [Helix](https://writewithjacinto.com/docs/integrations/helix)
-  - [Emacs](https://writewithjacinto.com/docs/integrations/emacs)
-  - [Zed](https://writewithjacinto.com/docs/integrations/zed)
-- [`jacinto.js` Documentation](https://writewithjacinto.com/docs/jacintojs/introduction)
-- [Official Discord Server](https://discord.com/invite/JBqcAaKrzQ)
+Or use the bundled `lsp/jacinto.lua` config directly with Neovim 0.11+.
 
-## Huge Thanks
+Commands: `:JacintoFix`, `:JacintoNext`, `:JacintoPrev`, `:JacintoAddWord`,
+`:JacintoDiagnostics`, `:JacintoInfo`, `:JacintoLanguage` is intentionally absent
+(Jacinto is Spanish-only). See `editors/nvim/README.md` for details.
 
-This project would not be possible without the hard work from those who [contribute](https://writewithjacinto.com/docs/contributors/introduction).
+## Development
 
-<a href="https://github.com/xoconoch/jacinto/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=xoconoch/jacinto" />
-</a>
+```sh
+just check        # cargo check --workspace
+just format       # cargo fmt --all
+just test-nvim    # headless Neovim smoke test
+just build        # release binaries
+just dictionary-es # regenerate the Spanish dictionary
+```
 
-Jacinto's logo was designed by [Lukas Werner](https://lukaswerner.com/).
+The Nix shell provides Rust and the rest of the toolchain:
+
+```sh
+nix develop
+```
+
+## Workspace
+
+- `jacinto-core` — engine: lexing, spans, edits, dictionaries, lints.
+- `jacinto-ls` — language server consumed by Neovim.
+- `jacinto-cli` — developer/debug CLI.
+- `jacinto-dictionary-wordlist` — dictionary load/save helpers.
+- `jacinto-typst`, `jacinto-tex` — prose parsers.
+- `jacinto-brill`, `jacinto-pos-utils` — POS tagging primitives.
+- `editors/nvim` — the `jacinto.nvim` Lua plugin.
+- `tools` — dictionary build and supplement data.
+
+## Dictionary data
+
+The curated word list is generated from the public-domain
+[olea/lemarios](https://github.com/olea/lemarios) project. See
+`tools/build_spanish_dictionary.py`.
+
+## Acknowledgements
+
+Jacinto builds on Harper by Automattic and contributors, used under the
+Apache-2.0 license.

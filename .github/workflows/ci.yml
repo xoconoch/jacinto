@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Check
+        run: cargo check --workspace
+      - name: Build language server
+        run: cargo build -p jacinto-ls
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+      - name: Neovim smoke test
+        env:
+          JACINTO_LS: ${{ github.workspace }}/target/debug/jacinto-ls
+        run: nvim --headless -u editors/nvim/tests/minimal_init.lua -l editors/nvim/tests/smoke.lua
