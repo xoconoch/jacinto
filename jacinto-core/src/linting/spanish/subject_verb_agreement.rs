@@ -1,7 +1,8 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
 use super::agreement::{
-    Subject, change_verb_number, is_clitic, is_haber_form, is_relative_pronoun, subject_after,
-    subject_before, verb_agreement, word_in, word_is,
+    Subject, change_verb_number, is_clitic, is_dative_clitic, is_haber_form, is_psych_verb,
+    is_relative_pronoun, subject_after, subject_after_clitic, subject_before, verb_agreement,
+    word_in, word_is,
 };
 use crate::{CharStringExt, Document, GrammaticalNumber, Person, Token, TokenStringExt};
 
@@ -67,24 +68,6 @@ static INVERTED_SUBJECT_VERBS: &[&str] = &[
     "desaparecen",
     "desapareció",
     "desaparecieron",
-    "es",
-    "son",
-    "era",
-    "eran",
-    "fue",
-    "fueron",
-    "está",
-    "están",
-    "estaba",
-    "estaban",
-    "parece",
-    "parecen",
-    "parecía",
-    "parecían",
-    "resulta",
-    "resultan",
-    "resultó",
-    "resultaron",
     "gusta",
     "gustan",
     "encanta",
@@ -206,10 +189,19 @@ fn has_de_complement(words: &[&Token], subject: &Subject, source: &[char]) -> bo
         .is_some_and(|word| word_is(word, source, "de"))
 }
 
+/// First- and third-person singular share these endings (`yo tenía`,
+/// `él tenía`), so a person mismatch there is not a reliable error.
+fn is_first_third_syncretic(verb: &Token, source: &[char]) -> bool {
+    let text: String = verb.get_ch(source).iter().collect();
+    text.ends_with("ía")
+}
+
 fn mismatch(
     subject: &Subject,
     verb_person: Person,
     verb_number: GrammaticalNumber,
+    verb: &Token,
+    source: &[char],
 ) -> Option<String> {
     if subject.number != verb_number {
         return Some(match subject.number {
@@ -221,6 +213,9 @@ fn mismatch(
     if let Some(person) = subject.person
         && person != verb_person
     {
+        if subject.number == verb_number && is_first_third_syncretic(verb, source) {
+            return None;
+        }
         return Some("El verbo debe concordar con la persona del sujeto.".to_owned());
     }
 
@@ -257,18 +252,30 @@ impl Linter for SpanishSubjectVerbAgreement {
                     continue;
                 }
 
-                let subject = subject_before(&words, index, source).or_else(|| {
-                    if verb_person != Person::Third
-                        || !word_in(word, source, INVERTED_SUBJECT_VERBS)
-                        || (index > 0
-                            && (is_clitic(words[index - 1], source)
-                                || word_is(words[index - 1], source, "se")))
-                    {
-                        None
-                    } else {
-                        subject_after(&words, index, source)
-                    }
-                });
+                // With a dative clitic and an affection verb, the subject is
+                // normally postverbal: `me sorprenden los límites`. Prefer it
+                // over a preceding noun that may belong to an adverbial, as in
+                // `cada día me sorprenden los límites`.
+                let psych_inversion = index > 0
+                    && is_dative_clitic(words[index - 1], source)
+                    && is_psych_verb(word, source);
+                let subject = if psych_inversion {
+                    subject_after_clitic(&words, index, source)
+                        .or_else(|| subject_before(&words, index, source))
+                } else {
+                    subject_before(&words, index, source).or_else(|| {
+                        if verb_person != Person::Third
+                            || !word_in(word, source, INVERTED_SUBJECT_VERBS)
+                            || (index > 0
+                                && (is_clitic(words[index - 1], source)
+                                    || word_is(words[index - 1], source, "se")))
+                        {
+                            None
+                        } else {
+                            subject_after(&words, index, source)
+                        }
+                    })
+                };
                 let Some(subject) = subject else {
                     continue;
                 };
@@ -289,7 +296,8 @@ impl Linter for SpanishSubjectVerbAgreement {
                     continue;
                 }
 
-                let Some(message) = mismatch(&subject, verb_person, verb_number) else {
+                let Some(message) = mismatch(&subject, verb_person, verb_number, word, source)
+                else {
                     continue;
                 };
 
@@ -534,5 +542,182 @@ mod tests {
     #[test]
     fn no_lint_without_explicit_subject() {
         assert_lint_count("Hablo.", SpanishSubjectVerbAgreement, 0);
+    }
+
+    #[test]
+    fn lints_psych_verb_with_adverbial_and_postverbal_subject() {
+        assert_suggestion_result(
+            "Cada día me sorprende más los límites.",
+            SpanishSubjectVerbAgreement,
+            "Cada día me sorprenden más los límites.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_psych_verb_with_adverbial_and_plural_subject() {
+        assert_lint_count(
+            "Cada día me sorprenden más los límites.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn lints_psych_verb_with_preverbal_plural_subject() {
+        assert_suggestion_result(
+            "Los límites me sorprende.",
+            SpanishSubjectVerbAgreement,
+            "Los límites me sorprenden.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_psych_verb_with_preverbal_plural_subject() {
+        assert_lint_count("Los límites me sorprenden.", SpanishSubjectVerbAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_psych_verb_with_singular_subject() {
+        assert_lint_count("Me sorprende el resultado.", SpanishSubjectVerbAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_non_psych_verb_with_dative_clitic() {
+        assert_lint_count("El niño me habla.", SpanishSubjectVerbAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_proper_name_ending_in_s() {
+        assert_lint_count(
+            "Santos recibe en su casa a niños y adolescentes.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_prepositional_time_phrase() {
+        assert_lint_count(
+            "En solo dos semanas llegará el estreno.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_clause_after_comma() {
+        assert_lint_count(
+            "Como no podía ser de otra manera, terminamos el trabajo.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_relative_clause_with_non_linking_verb() {
+        assert_lint_count(
+            "Las imágenes del macrojuicio que comenzó en El Salvador contra más de 500 miembros.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_de_complement_before_head_noun() {
+        assert_lint_count(
+            "La riqueza combinada de los multimillonarios del mundo asciende.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_ni_coordination() {
+        assert_lint_count(
+            "Ni Tom Cruise, ni los superhéroes, ni una aventura lograron atraer al público.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_psych_verb_with_infinitive_subject() {
+        assert_lint_count(
+            "Me interesa considerar que los caracteres sean válidos.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_first_person_conditional() {
+        assert_lint_count(
+            "Yo esperaría hacer algo como esto.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_appositive_coordination() {
+        assert_lint_count(
+            "La escritora y activista canadiense cree que es posible.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn lints_plural_consideraciones_with_deberia() {
+        assert_suggestion_result(
+            "¿Qué consideraciones debería tener en cuenta?",
+            SpanishSubjectVerbAgreement,
+            "¿Qué consideraciones deberían tener en cuenta?",
+        );
+    }
+
+    #[test]
+    fn lints_singular_postverbal_object_with_importan() {
+        assert_suggestion_result(
+            "Acá importan un archivo.",
+            SpanishSubjectVerbAgreement,
+            "Acá importa un archivo.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_coordinated_nouns_with_one_possessive() {
+        assert_lint_count(
+            "Su vegetación y paisaje cambian.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_second_noun_phrase_after_first() {
+        assert_lint_count(
+            "Este carnaval tus hijos llevarán los trajes.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_fronted_prepositional_phrase() {
+        assert_lint_count(
+            "Bajo el techo de la Catedral yacen los restos.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn lints_plural_predicate_with_singular_precio() {
+        assert_suggestion_result(
+            "El precio serían 100 euros.",
+            SpanishSubjectVerbAgreement,
+            "El precio sería 100 euros.",
+        );
     }
 }

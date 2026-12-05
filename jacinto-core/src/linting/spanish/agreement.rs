@@ -1,4 +1,7 @@
-use crate::{CharStringExt, DictWordMetadata, Gender, GrammaticalNumber, Person, Token};
+use crate::{
+    CharStringExt, DictWordMetadata, Gender, GrammaticalNumber, NonFiniteVerbForm, Person, Token,
+};
+use jacinto_brill::UPOS;
 
 /// A subject found around a verb.
 #[derive(Debug, Clone, Copy)]
@@ -8,6 +11,34 @@ pub(super) struct Subject {
     pub number: GrammaticalNumber,
     pub gender: Option<Gender>,
     pub is_noun: bool,
+}
+
+/// Singular/plural pairs for affection verbs that take a dative experiencer
+/// and a postverbal subject, as in `me sorprenden los límites`.
+pub(super) static PSYCH_VERB_PAIRS: &[(&str, &str)] = &[
+    ("gusta", "gustan"),
+    ("encanta", "encantan"),
+    ("duele", "duelen"),
+    ("interesa", "interesan"),
+    ("falta", "faltan"),
+    ("molesta", "molestan"),
+    ("importa", "importan"),
+    ("sorprende", "sorprenden"),
+    ("sorprendió", "sorprendieron"),
+    ("sorprendía", "sorprendían"),
+    ("sorprenda", "sorprendan"),
+    ("sorprenderá", "sorprenderán"),
+    ("sorprendería", "sorprenderían"),
+];
+
+pub(super) fn is_psych_verb(token: &Token, source: &[char]) -> bool {
+    PSYCH_VERB_PAIRS.iter().any(|(singular, plural)| {
+        word_is(token, source, singular) || word_is(token, source, plural)
+    })
+}
+
+pub(super) fn is_dative_clitic(token: &Token, source: &[char]) -> bool {
+    word_in(token, source, &["me", "te", "le", "les", "nos", "os"])
 }
 
 pub(super) fn metadata(token: &Token) -> Option<&DictWordMetadata> {
@@ -28,6 +59,15 @@ pub(super) fn word_in(token: &Token, source: &[char], words: &[&str]) -> bool {
 
 pub(super) fn is_noun(token: &Token) -> bool {
     metadata(token).is_some_and(|meta| meta.noun.is_some())
+}
+
+fn is_proper_noun(token: &Token) -> bool {
+    token.kind.is_proper_noun()
+        || metadata(token).and_then(|meta| meta.pos_tag) == Some(UPOS::PROPN)
+}
+
+fn is_subject_noun(token: &Token) -> bool {
+    is_noun(token) || is_proper_noun(token)
 }
 
 pub(super) fn is_adjective(token: &Token) -> bool {
@@ -528,34 +568,76 @@ pub(super) fn change_verb_number(word: &[char], plural: bool) -> Option<Vec<char
     }
 }
 
-fn noun_is_in_subject_position(words: &[&Token], index: usize, source: &[char]) -> bool {
-    let start = if index > 0 && is_determiner(words[index - 1], source) {
-        index - 1
-    } else if index > 1 && is_adjective(words[index - 1]) && is_determiner(words[index - 2], source)
-    {
-        index - 2
-    } else {
-        index
-    };
-
-    if start == 0 {
-        return true;
+fn determiner_number(token: &Token, source: &[char]) -> Option<GrammaticalNumber> {
+    if word_in(
+        token,
+        source,
+        &[
+            "los", "las", "unos", "unas", "estos", "estas", "esos", "esas", "aquellos", "aquellas",
+            "mis", "tus", "sus", "nuestros", "nuestras", "vuestros", "vuestras", "muchos",
+            "muchas", "pocos", "pocas", "otros", "otras", "ambos", "ambas", "varios", "varias",
+            "todos", "todas",
+        ],
+    ) {
+        return Some(GrammaticalNumber::Plural);
     }
 
-    if verb_agreement(words[start - 1]).is_some()
-        || metadata(words[start - 1])
-            .and_then(|meta| meta.verb)
-            .and_then(|verb| verb.spanish)
-            .is_some()
-    {
-        return false;
+    if word_in(
+        token,
+        source,
+        &[
+            "el", "la", "un", "una", "este", "esta", "ese", "esa", "aquel", "aquella", "mi", "tu",
+            "su", "nuestro", "nuestra", "vuestro", "vuestra", "cada", "todo", "toda", "mucho",
+            "mucha", "poco", "poca", "otro", "otra", "ningún", "ninguna", "algún", "alguna",
+        ],
+    ) {
+        return Some(GrammaticalNumber::Singular);
     }
 
-    if is_preposition(words[start - 1]) {
-        return false;
-    }
+    metadata(token).and_then(|meta| meta.grammatical_number)
+}
 
-    true
+fn is_de_preposition(token: &Token, source: &[char]) -> bool {
+    word_is(token, source, "de") || word_is(token, source, "del")
+}
+
+fn is_preposition_word(token: &Token, source: &[char]) -> bool {
+    is_preposition(token)
+        || word_in(
+            token,
+            source,
+            &[
+                "a", "al", "ante", "bajo", "con", "contra", "de", "del", "desde", "durante", "en",
+                "entre", "hacia", "hasta", "mediante", "para", "por", "según", "sin", "sobre",
+                "tras",
+            ],
+        )
+}
+
+fn has_gap_boundary(source: &[char], left: &Token, right: &Token) -> bool {
+    source[left.span.end..right.span.start].iter().any(|c| {
+        matches!(
+            c,
+            ',' | ';' | ':' | '.' | '?' | '!' | '(' | ')' | '[' | ']' | '—' | '–'
+        )
+    })
+}
+
+fn is_numeral(token: &Token) -> bool {
+    token.kind.is_number() || metadata(token).and_then(|meta| meta.pos_tag) == Some(UPOS::NUM)
+}
+
+fn nominal_to_left(words: &[&Token], index: usize, source: &[char]) -> bool {
+    let mut cursor = index;
+    while cursor > 0 {
+        cursor -= 1;
+        let word = words[cursor];
+        if is_adjective(word) || is_numeral(word) {
+            continue;
+        }
+        return is_subject_noun(word) || subject_from_pronoun(word, source, cursor).is_some();
+    }
+    false
 }
 
 fn inside_prepositional_phrase(words: &[&Token], index: usize, source: &[char]) -> bool {
@@ -587,15 +669,24 @@ fn subject_from_noun(words: &[&Token], index: usize, source: &[char]) -> Option<
     let meta = metadata(words[index]);
 
     let inferred = infer_gender_number(text);
-    let number = meta
-        .and_then(|meta| meta.grammatical_number)
-        .unwrap_or_else(|| {
-            if lower.last() == Some(&'s') {
-                GrammaticalNumber::Plural
+    // Prefer dictionary number. For unknown proper nouns, a capitalized word
+    // that does not end in `-s` is safe to treat as singular; lowercase
+    // unknowns ending in `-s` are ambiguous (`análisis`, `paréntesis`) and
+    // must not be guessed.
+    let number = meta.and_then(|meta| meta.grammatical_number).or_else(|| {
+        if is_proper_noun(words[index]) {
+            // Proper names are normally singular in Spanish, and guessing
+            // from a final `-s` would misread names like `Santos`.
+            Some(GrammaticalNumber::Singular)
+        } else {
+            let first = text.first()?;
+            if first.is_uppercase() && lower.last() != Some(&'s') {
+                Some(GrammaticalNumber::Singular)
             } else {
-                GrammaticalNumber::Singular
+                None
             }
-        });
+        }
+    })?;
     let gender = meta
         .and_then(|meta| meta.gender)
         .or_else(|| inferred.map(|(gender, _)| gender));
@@ -680,58 +771,31 @@ fn subject_from_pronoun(token: &Token, source: &[char], index: usize) -> Option<
     })
 }
 
-fn coordinated_subject(words: &[&Token], index: usize, source: &[char]) -> Option<Subject> {
-    if index < 2 || !word_is(words[index - 1], source, "y") {
-        return None;
-    }
-
-    let second = words[index];
-    let first = if is_noun(words[index - 2])
-        || subject_from_pronoun(words[index - 2], source, index - 2).is_some()
+fn combined_person(pronouns: &[Subject]) -> Option<Person> {
+    if pronouns
+        .iter()
+        .any(|subject| subject.person == Some(Person::First))
     {
-        Some(index - 2)
-    } else if index >= 3 && is_determiner(words[index - 2], source) && is_noun(words[index - 3]) {
-        Some(index - 3)
-    } else {
+        Some(Person::First)
+    } else if pronouns
+        .iter()
+        .all(|subject| subject.person == Some(Person::Second))
+    {
+        Some(Person::Second)
+    } else if pronouns
+        .iter()
+        .any(|subject| subject.person == Some(Person::Second))
+    {
         None
-    }?;
-
-    let first_pronoun = subject_from_pronoun(words[first], source, first);
-    let second_pronoun = subject_from_pronoun(second, source, index);
-    let first_gender = first_pronoun
-        .and_then(|subject| subject.gender)
-        .or_else(|| subject_from_noun(words, first, source).and_then(|subject| subject.gender));
-    let second_gender = second_pronoun
-        .and_then(|subject| subject.gender)
-        .or_else(|| subject_from_noun(words, index, source).and_then(|subject| subject.gender));
-    let gender = match (first_gender, second_gender) {
-        (Some(Gender::Feminine), Some(Gender::Feminine)) => Some(Gender::Feminine),
-        (Some(Gender::Masculine), _) | (_, Some(Gender::Masculine)) => Some(Gender::Masculine),
-        _ => None,
-    };
-
-    let first_person = first_pronoun.and_then(|subject| subject.person);
-    let second_person = second_pronoun.and_then(|subject| subject.person);
-    let person = match (first_person, second_person) {
-        (Some(Person::First), _) | (_, Some(Person::First)) => Some(Person::First),
-        (Some(Person::Second), Some(Person::Second)) => Some(Person::Second),
-        (Some(Person::Second), Some(Person::Third))
-        | (Some(Person::Third), Some(Person::Second)) => None,
-        (Some(Person::Third), Some(Person::Third)) => Some(Person::Third),
-        _ => Some(Person::Third),
-    };
-
-    Some(Subject {
-        index,
-        person,
-        number: GrammaticalNumber::Plural,
-        gender,
-        is_noun: is_noun(words[first]) || is_noun(second),
-    })
+    } else {
+        Some(Person::Third)
+    }
 }
 
-/// Find the subject immediately before a verb, crossing object relative
-/// clauses and prepositional complements conservatively.
+/// Find the subject immediately before a verb by parsing the contiguous noun
+/// phrase that ends there. Prepositional adjuncts, other clauses and finite
+/// verbs are treated as boundaries so that an unrelated noun cannot be
+/// mistaken for the subject.
 pub(super) fn subject_before(
     words: &[&Token],
     verb_index: usize,
@@ -741,51 +805,234 @@ pub(super) fn subject_before(
         return None;
     }
 
-    let limit = verb_index.saturating_sub(14);
-    for index in (limit..verb_index).rev() {
-        if index + 1 < words.len() && sentence_boundary(source, words[index], words[index + 1]) {
+    if has_gap_boundary(source, words[verb_index - 1], words[verb_index]) {
+        return None;
+    }
+
+    let mut cursor = verb_index;
+    while cursor > 0 {
+        if cursor > 1 && has_gap_boundary(source, words[cursor - 2], words[cursor - 1]) {
             break;
         }
-
-        if let Some(subject) = coordinated_subject(words, index, source) {
-            return Some(subject);
-        }
-
-        if let Some(subject) = subject_from_pronoun(words[index], source, index) {
-            return Some(subject);
-        }
-
-        if is_relative_pronoun(words[index], source) {
-            continue;
-        }
-
-        if is_noun(words[index])
-            && !is_adjective(words[index])
-            && !inside_prepositional_phrase(words, index, source)
-        {
-            if noun_is_in_subject_position(words, index, source) {
-                if let Some(subject) = subject_from_noun(words, index, source) {
-                    return Some(subject);
-                }
-            } else {
-                break;
-            }
-        }
-
-        if verb_agreement(words[index]).is_some() {
-            // Only cross a relative-clause verb when it is directly introduced
-            // by `que`/`quien` (object relatives), not when it has its own
-            // explicit subject.
-            let relative_before = index > 0 && is_relative_pronoun(words[index - 1], source);
-            let relative_two_before = index > 1 && is_relative_pronoun(words[index - 2], source);
-            if relative_before || relative_two_before {
-                continue;
-            }
+        let previous = words[cursor - 1];
+        if (is_clitic(previous, source) || is_adverb(previous)) && !previous.kind.is_conjunction() {
+            cursor -= 1;
+        } else {
             break;
         }
     }
 
-    None
+    if cursor > 0
+        && !(cursor > 1 && word_is(words[cursor - 2], source, "y"))
+        && let Some(subject) = subject_from_pronoun(words[cursor - 1], source, cursor - 1)
+    {
+        return Some(subject);
+    }
+
+    let mut relative = false;
+    if cursor > 1
+        && is_linking_verb(words[verb_index], source)
+        && is_relative_pronoun(words[cursor - 2], source)
+        && verb_agreement(words[cursor - 1]).is_some()
+    {
+        // Linking verbs can have their subject before an object relative
+        // clause: `Los libros que compré son buenos`.
+        cursor -= 2;
+        relative = true;
+    } else if cursor > 0 && is_relative_pronoun(words[cursor - 1], source) {
+        // Only cross a relative pronoun for linking verbs. In other relative
+        // clauses the antecedent is often an object or a distant noun, and a
+        // wrong antecedent is worse than a missed lint.
+        if !is_linking_verb(words[verb_index], source) {
+            return None;
+        }
+        // If the verb has its own postverbal subject, `que` is an object
+        // relative pronoun and its antecedent is not the subject.
+        if subject_after_clitic(words, verb_index, source).is_some() {
+            return None;
+        }
+        relative = true;
+        cursor -= 1;
+    }
+
+    let end = cursor;
+    let mut index = cursor;
+    let mut nouns: Vec<usize> = Vec::new();
+    let mut pronouns: Vec<Subject> = Vec::new();
+    let mut determiner = None;
+    let mut determiner_count = 0usize;
+    let mut has_coord = false;
+
+    while index > 0 {
+        if index > 1 && has_gap_boundary(source, words[index - 2], words[index - 1]) {
+            return None;
+        }
+
+        let word = words[index - 1];
+
+        if is_determiner(word, source) {
+            determiner = determiner_number(word, source).or(determiner);
+            determiner_count += 1;
+            index -= 1;
+            // A determiner marks the left edge of the noun phrase unless it
+            // belongs to a `de` complement (`la casa` in `niños de la casa`).
+            let before = index.checked_sub(1).map(|i| words[i]);
+            let continues_phrase = before.is_some_and(|before| {
+                is_de_preposition(before, source)
+                    || before.kind.is_conjunction()
+                    || word_in(before, source, &["ni", "y", "o", "u"])
+            });
+            if !continues_phrase {
+                break;
+            }
+            continue;
+        }
+
+        if word_is(word, source, "y") {
+            let left_nominal = index >= 2 && nominal_to_left(words, index - 1, source);
+            let right_nominal = index < end
+                && (is_subject_noun(words[index])
+                    || subject_from_pronoun(words[index], source, index).is_some());
+            if left_nominal && right_nominal {
+                has_coord = true;
+                index -= 1;
+                continue;
+            }
+        }
+
+        if word.kind.is_conjunction()
+            || word_in(
+                word,
+                source,
+                &[
+                    "ni", "o", "u", "pero", "sino", "aunque", "mientras", "cuando", "si", "porque",
+                    "como",
+                ],
+            )
+        {
+            return None;
+        }
+
+        if is_adverb(word) {
+            index -= 1;
+            continue;
+        }
+
+        if is_subject_noun(word) && !is_adjective(word) {
+            if subject_from_noun(words, index - 1, source).is_some() {
+                nouns.push(index - 1);
+            }
+            index -= 1;
+            continue;
+        }
+
+        if is_adjective(word) || is_numeral(word) {
+            index -= 1;
+            continue;
+        }
+
+        if is_de_preposition(word, source) {
+            if relative {
+                break;
+            }
+            determiner = None;
+            determiner_count = 0;
+            index -= 1;
+            continue;
+        }
+
+        if let Some(pronoun) = subject_from_pronoun(word, source, index - 1) {
+            pronouns.push(pronoun);
+            index -= 1;
+            continue;
+        }
+
+        break;
+    }
+
+    if nouns.is_empty() && pronouns.is_empty() {
+        return None;
+    }
+
+    if index > 0 {
+        let before = words[index - 1];
+        let blocked = (is_preposition_word(before, source) && !is_de_preposition(before, source))
+            || verb_agreement(before).is_some()
+            || metadata(before).is_some_and(|meta| meta.verb.is_some())
+            || word_in(
+                before,
+                source,
+                &[
+                    "pero", "sino", "aunque", "mientras", "cuando", "si", "porque", "como",
+                ],
+            );
+        if blocked {
+            return None;
+        }
+    }
+
+    let number = if has_coord {
+        if determiner_count == 1 {
+            // `La escritora y activista` (one person) and `su vegetación y
+            // paisaje` (two things) cannot be distinguished here reliably.
+            return None;
+        } else {
+            GrammaticalNumber::Plural
+        }
+    } else if let Some(determiner) = determiner {
+        determiner
+    } else if let Some(head) = nouns.last() {
+        subject_from_noun(words, *head, source)?.number
+    } else {
+        pronouns.last()?.number
+    };
+
+    let person = if pronouns.is_empty() {
+        Some(Person::Third)
+    } else {
+        combined_person(&pronouns)
+    };
+
+    let subject_index = nouns
+        .last()
+        .copied()
+        .or_else(|| pronouns.last().map(|subject| subject.index))?;
+    let mut gender = pronouns.iter().find_map(|subject| subject.gender);
+    if gender.is_none() {
+        if has_coord {
+            let mut feminine = false;
+            let mut masculine = false;
+            for index in &nouns {
+                if let Some(subject) = subject_from_noun(words, *index, source) {
+                    match subject.gender {
+                        Some(Gender::Feminine) => feminine = true,
+                        Some(Gender::Masculine) => masculine = true,
+                        None => {}
+                    }
+                }
+            }
+            gender = if masculine {
+                Some(Gender::Masculine)
+            } else if feminine {
+                Some(Gender::Feminine)
+            } else {
+                None
+            };
+        } else {
+            gender = nouns
+                .last()
+                .and_then(|index| subject_from_noun(words, *index, source))
+                .and_then(|subject| subject.gender);
+        }
+    }
+
+    Some(Subject {
+        index: subject_index,
+        person,
+        number,
+        gender,
+        is_noun: !nouns.is_empty(),
+    })
 }
 
 /// Find a postverbal subject in inverted constructions.
@@ -794,7 +1041,27 @@ pub(super) fn subject_after(
     verb_index: usize,
     source: &[char],
 ) -> Option<Subject> {
-    if verb_index > 0
+    find_subject_after(words, verb_index, source, false)
+}
+
+/// Find a postverbal subject after a dative clitic, as in
+/// `me sorprenden los límites`.
+pub(super) fn subject_after_clitic(
+    words: &[&Token],
+    verb_index: usize,
+    source: &[char],
+) -> Option<Subject> {
+    find_subject_after(words, verb_index, source, true)
+}
+
+fn find_subject_after(
+    words: &[&Token],
+    verb_index: usize,
+    source: &[char],
+    allow_clitic: bool,
+) -> Option<Subject> {
+    if !allow_clitic
+        && verb_index > 0
         && (word_is(words[verb_index - 1], source, "se")
             || is_clitic(words[verb_index - 1], source))
     {
@@ -815,7 +1082,7 @@ pub(super) fn subject_after(
             return None;
         }
 
-        if is_noun(words[index])
+        if is_subject_noun(words[index])
             && !is_adjective(words[index])
             && !inside_prepositional_phrase(words, index, source)
             && (index == 0 || !is_adjective(words[index - 1]))
@@ -824,7 +1091,13 @@ pub(super) fn subject_after(
             return Some(subject);
         }
 
-        if verb_agreement(words[index]).is_some() && !is_adjective(words[index]) {
+        if verb_agreement(words[index]).is_some()
+            || metadata(words[index])
+                .and_then(|meta| meta.verb)
+                .and_then(|verb| verb.spanish)
+                .and_then(|spanish| spanish.non_finite)
+                == Some(NonFiniteVerbForm::Infinitive)
+        {
             break;
         }
     }

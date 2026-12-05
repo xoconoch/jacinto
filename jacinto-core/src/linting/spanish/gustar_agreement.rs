@@ -1,18 +1,8 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
+use super::agreement::PSYCH_VERB_PAIRS;
 use crate::{CharStringExt, Document, GrammaticalNumber, Token, TokenStringExt};
 
 static PRONOUNS: &[&str] = &["me", "te", "le", "nos", "os", "les"];
-
-/// singular -> plural pairs for verbs of affection.
-static VERBS: &[(&str, &str)] = &[
-    ("gusta", "gustan"),
-    ("encanta", "encantan"),
-    ("duele", "duelen"),
-    ("interesa", "interesan"),
-    ("falta", "faltan"),
-    ("molesta", "molestan"),
-    ("importa", "importan"),
-];
 
 /// Checks `gustar`-type verbs against the number of their subject noun.
 pub struct SpanishGustarAgreement;
@@ -33,7 +23,7 @@ impl Linter for SpanishGustarAgreement {
 
                 let verb = &words[i + 1];
                 let verb_text = verb.get_ch(source);
-                let Some((singular, plural)) = VERBS
+                let Some((singular, plural)) = PSYCH_VERB_PAIRS
                     .iter()
                     .find(|(s, p)| verb_text.eq_str(s) || verb_text.eq_str(p))
                 else {
@@ -85,7 +75,7 @@ impl Linter for SpanishGustarAgreement {
     }
 
     fn description(&self) -> &'static str {
-        "Concuerda verbos como `gustar`, `encantar` y `doler` con su sujeto."
+        "Concuerda verbos como `gustar`, `encantar`, `doler` y `sorprender` con su sujeto."
     }
 }
 
@@ -195,5 +185,111 @@ mod tests {
     #[test]
     fn no_lint_for_other_verb() {
         assert_lint_count("Me habla las personas.", SpanishGustarAgreement, 0);
+    }
+
+    #[test]
+    fn corrects_sorprende_with_adverb_before_plural_subject() {
+        assert_suggestion_result(
+            "Cada día me sorprende más los límites.",
+            SpanishGustarAgreement,
+            "Cada día me sorprenden más los límites.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_sorprenden_with_adverb_before_plural_subject() {
+        assert_lint_count(
+            "Cada día me sorprenden más los límites.",
+            SpanishGustarAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn corrects_sorprende_plural_subject() {
+        assert_suggestion_result(
+            "Me sorprende los resultados.",
+            SpanishGustarAgreement,
+            "Me sorprenden los resultados.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_sorprenden_plural_subject() {
+        assert_lint_count("Me sorprenden los resultados.", SpanishGustarAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_sorprende_singular_subject() {
+        assert_lint_count("Me sorprende el resultado.", SpanishGustarAgreement, 0);
+    }
+
+    #[test]
+    fn corrects_sorprende_with_third_person_dative() {
+        assert_suggestion_result(
+            "Le sorprende las noticias.",
+            SpanishGustarAgreement,
+            "Le sorprenden las noticias.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_sorprende_singular_news() {
+        assert_lint_count("Nos sorprende la noticia.", SpanishGustarAgreement, 0);
+    }
+
+    #[test]
+    fn corrects_sorprendio_plural_subject() {
+        assert_suggestion_result(
+            "Me sorprendió los resultados.",
+            SpanishGustarAgreement,
+            "Me sorprendieron los resultados.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_sorprendieron_plural_subject() {
+        assert_lint_count(
+            "Me sorprendieron los resultados.",
+            SpanishGustarAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn corrects_sorprendia_plural_subject() {
+        assert_suggestion_result(
+            "Me sorprendía los resultados.",
+            SpanishGustarAgreement,
+            "Me sorprendían los resultados.",
+        );
+    }
+
+    #[test]
+    fn corrects_sorprendera_plural_subject() {
+        assert_suggestion_result(
+            "Me sorprenderá los resultados.",
+            SpanishGustarAgreement,
+            "Me sorprenderán los resultados.",
+        );
+    }
+
+    #[test]
+    fn corrects_sorprenderia_plural_subject() {
+        assert_suggestion_result(
+            "Me sorprendería los resultados.",
+            SpanishGustarAgreement,
+            "Me sorprenderían los resultados.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_sorprende_infinitive_subject() {
+        assert_lint_count("Me sorprende comer.", SpanishGustarAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_sorprende_without_dative_pronoun() {
+        assert_lint_count("Sorprende los resultados.", SpanishGustarAgreement, 0);
     }
 }

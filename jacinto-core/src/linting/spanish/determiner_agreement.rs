@@ -66,6 +66,30 @@ static AMBIGUOUS_GENDER: &[&str] = &[
     "turistas",
     "dentista",
     "dentistas",
+    "app",
+    "apps",
+    "web",
+    "webs",
+    "demo",
+    "demos",
+    "review",
+    "reviews",
+    "sauna",
+    "saunas",
+    "selfie",
+    "selfies",
+    "test",
+    "tests",
+    "software",
+    "hardware",
+    "marketing",
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo",
 ];
 
 static EL_SINGULAR_EXCEPTIONS: &[&str] = &[
@@ -100,6 +124,9 @@ impl ExprLinter for SpanishDeterminerAgreement {
         let metadata = noun.kind.as_word()?.as_ref()?;
         metadata.noun?;
         let noun_text = noun.get_ch(source);
+        if noun_text.first().is_some_and(|c| c.is_uppercase()) {
+            return None;
+        }
         if EL_SINGULAR_EXCEPTIONS
             .iter()
             .any(|word| noun_text.eq_str(word))
@@ -328,5 +355,28 @@ mod tests {
     #[test]
     fn no_lint_for_unknown_noun() {
         assert_lint_count("El xyzzy.", SpanishDeterminerAgreement::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_foreign_borrowing_app() {
+        assert_lint_count("La app es buena.", SpanishDeterminerAgreement::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_ambiguous_day_number() {
+        assert_lint_count(
+            "El lunes no hay clase.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_proper_noun() {
+        assert_lint_count(
+            "El CES 2012 fue importante.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
     }
 }

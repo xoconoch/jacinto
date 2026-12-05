@@ -1,6 +1,6 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
 use super::agreement::is_haber_form;
-use crate::{Document, Gender, GrammaticalNumber, Token, TokenStringExt};
+use crate::{Document, Gender, GrammaticalNumber, NonFiniteVerbForm, Token, TokenStringExt};
 
 /// Checks gender/number agreement between a noun and a following adjective.
 pub struct SpanishAdjectiveAgreement;
@@ -31,11 +31,72 @@ fn with_suffix(adjective: &[char], suffix: &str) -> Option<Vec<char>> {
     Some(format!("{stem}{suffix}").chars().collect())
 }
 
-fn check_pair(noun: &Token, adjective: &Token, source: &[char]) -> Option<Lint> {
+static AMBIGUOUS_GENDER_NOUNS: &[&str] = &[
+    "app", "apps", "web", "webs", "demo", "demos", "review", "reviews", "sauna", "saunas",
+    "selfie", "selfies",
+];
+
+fn same_agreement(left: &crate::DictWordMetadata, right: &crate::DictWordMetadata) -> bool {
+    left.gender.is_some()
+        && left.gender == right.gender
+        && left.grammatical_number.is_some()
+        && left.grammatical_number == right.grammatical_number
+}
+
+fn check_pair(
+    noun: &Token,
+    adjective: &Token,
+    source: &[char],
+    adjacent_noun: Option<&Token>,
+) -> Option<Lint> {
     let noun_meta = noun.kind.as_word()?.as_ref()?;
     let adjective_meta = adjective.kind.as_word()?.as_ref()?;
 
     adjective_meta.adjective?;
+
+    // A participle can act as an adjective, and a noun can have an adjective
+    // homograph. Both are too ambiguous for a reliable agreement suggestion.
+    if noun_meta.adjective.is_some()
+        || super::agreement::word_in(noun, source, AMBIGUOUS_GENDER_NOUNS)
+    {
+        return None;
+    }
+
+    // An adjective that agrees with the noun on its other side belongs to that
+    // noun phrase, not to this one: `la campaña Pequeños cambios`.
+    if let Some(other) = adjacent_noun {
+        let low = adjective.span.start.min(other.span.start);
+        let high = adjective.span.end.max(other.span.end);
+        if source
+            .get(low..high)
+            .is_some_and(|slice| slice.contains(&'-'))
+        {
+            return None;
+        }
+        if let Some(other_meta) = other.kind.as_word().and_then(|word| word.as_ref())
+            && other_meta.noun.is_some()
+            && same_agreement(other_meta, adjective_meta)
+        {
+            return None;
+        }
+    }
+
+    if adjective.get_ch(source).contains(&'-') {
+        return None;
+    }
+
+    let past_participle = |meta: &crate::DictWordMetadata| {
+        meta.verb
+            .and_then(|verb| verb.spanish)
+            .and_then(|spanish| spanish.non_finite)
+            == Some(NonFiniteVerbForm::PastParticiple)
+    };
+    if past_participle(noun_meta)
+        || past_participle(adjective_meta)
+        || (noun_meta.adjective.is_some() && adjective_meta.noun.is_some())
+    {
+        return None;
+    }
 
     let inferred = super::agreement::infer_gender_number(noun.get_ch(source));
     if noun_meta.noun.is_none() && inferred.is_none() {
@@ -105,10 +166,12 @@ impl Linter for SpanishAdjectiveAgreement {
                     continue;
                 }
 
-                if let Some(lint) = check_pair(left, right, source) {
+                let next = words.get(index + 2);
+                let before = index.checked_sub(1).and_then(|i| words.get(i));
+                if let Some(lint) = check_pair(left, right, source, next) {
                     lints.push(lint);
                 }
-                if let Some(lint) = check_pair(right, left, source) {
+                if let Some(lint) = check_pair(right, left, source, before) {
                     lints.push(lint);
                 }
             }
@@ -326,5 +389,46 @@ mod tests {
     #[test]
     fn no_lint_for_unknown_noun() {
         assert_lint_count("El xyz nuevo es bueno.", SpanishAdjectiveAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_passive_participle() {
+        assert_lint_count(
+            "Las casas pueden ser pintadas blancas.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_noun_noun_pair() {
+        assert_lint_count(
+            "Los formularios web guardan información.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adjective_agreeing_with_following_noun() {
+        assert_lint_count(
+            "La campaña pequeños cambios funciona.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_hyphenated_adjective() {
+        assert_lint_count(
+            "La jurisprudencia contencioso-administrativa es amplia.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_ambiguous_app_gender() {
+        assert_lint_count("La nueva app funciona.", SpanishAdjectiveAgreement, 0);
     }
 }

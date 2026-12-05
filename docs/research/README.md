@@ -10,4 +10,6 @@ pipeline. They are reference material, not user documentation.
 - `syllables-spec.md` — Spanish syllabification, stress, and accentuation spec.
 - `corpus-strategy.md` — Spanish QA corpus sources, layout, and gates.
 - `pos-tagging.md` — Spanish POS tagging evaluation and esMorph recommendation.
+- `human-corpus-audit-2026-12.md` — audit of real human prose against Jacinto's
+  diagnostics, with the subject-verb precision fix it motivated.
 - `../harper` upstream attribution remains in `LICENSE` and `README.md`.
