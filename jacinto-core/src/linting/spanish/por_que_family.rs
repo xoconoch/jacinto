@@ -309,7 +309,9 @@ fn suggestion_for(
 
 fn message_for(suggestion: &str) -> &'static str {
     match suggestion {
-        "por qué" => "En una pregunta se escribe `por qué`, separado y con tilde.",
+        "por qué" => {
+            "En preguntas directas e indirectas se escribe `por qué`, separado y con tilde."
+        }
         "porque" => "`Porque` es la conjunción causal; se escribe junto y sin tilde.",
         "porqué" => "`Porqué` es el sustantivo («el motivo»); se escribe junto y con tilde.",
         "porqués" => "El plural del sustantivo `porqué` es `porqués`.",
