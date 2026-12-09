@@ -209,20 +209,28 @@ fn add_variants(forms: &mut HashSet<String>, base: &str) {
 
 fn lowercase_mid_sentence(
     document: &Document,
-    is_candidate: impl Fn(&str) -> bool,
+    is_candidate: impl Fn(
+        &str,
+        Option<&crate::Token>,
+        Option<&crate::Token>,
+        Option<crate::names::NameSpan>,
+    ) -> bool,
     message: &str,
 ) -> Vec<Lint> {
     let mut lints = Vec::new();
     let source = document.get_source();
 
     for sentence in document.iter_sentences() {
-        let mut words = sentence.iter_words();
-        let _ = words.next();
-        for word in words {
+        let words: Vec<&crate::Token> = sentence.iter_words().collect();
+        let name_spans = crate::names::word_name_spans(&words, source);
+        for (index, word) in words.iter().enumerate().skip(1) {
             let text = word.get_ch(source);
             let lower = text.to_lower();
             let lower_text: String = lower.iter().collect();
-            if !is_candidate(&lower_text) {
+            let previous = index.checked_sub(1).and_then(|i| words.get(i)).copied();
+            let next = words.get(index + 1).copied();
+            let name = crate::names::in_name_span(&name_spans, index);
+            if !is_candidate(&lower_text, previous, next, name) {
                 continue;
             }
             let Some(first) = text.first() else {
@@ -253,7 +261,19 @@ impl Linter for SpanishDemonymCase {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         lowercase_mid_sentence(
             document,
-            |word| DEMONYMS.contains(word),
+            |word, previous, _next, name| {
+                if let Some(span) = name {
+                    if span.len() > 1 {
+                        return false;
+                    }
+                    let previous_allows = previous
+                        .is_some_and(|token| token.kind.is_verb() || token.kind.is_determiner());
+                    if !previous_allows {
+                        return false;
+                    }
+                }
+                DEMONYMS.contains(word)
+            },
             "Los gentilicios se escriben con minúscula.",
         )
     }
@@ -270,7 +290,7 @@ impl Linter for SpanishSeasonCase {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         lowercase_mid_sentence(
             document,
-            |word| SEASONS.contains(&word),
+            |word, _, _, _| SEASONS.contains(&word),
             "Las estaciones se escriben con minúscula.",
         )
     }
@@ -285,9 +305,27 @@ pub struct SpanishTitleCase;
 
 impl Linter for SpanishTitleCase {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
         lowercase_mid_sentence(
             document,
-            |word| TITLES.contains(&word),
+            |word, _previous, next, name| {
+                if let Some(span) = name {
+                    if span.len() > 1 {
+                        let next_is_title = next.is_some_and(|token| {
+                            let text: String = token.get_ch(source).iter().collect();
+                            TITLES.contains(&text.to_lowercase().as_str())
+                        });
+                        let honorific =
+                            matches!(word, "señor" | "señora" | "señorita" | "don" | "doña");
+                        if !honorific || next_is_title {
+                            return false;
+                        }
+                    } else if !TITLES.contains(&word) {
+                        return false;
+                    }
+                }
+                TITLES.contains(&word)
+            },
             "Los títulos se escriben con minúscula cuando son nombres comunes.",
         )
     }
@@ -369,6 +407,25 @@ mod tests {
     #[test]
     fn no_lint_for_demonym_start() {
         assert_lint_count("Español es un idioma.", SpanishDemonymCase, 0);
+    }
+
+    #[test]
+    fn no_lint_for_country_named_like_demonym() {
+        assert_lint_count("Vivió en Filipinas y en Argentina.", SpanishDemonymCase, 0);
+    }
+
+    #[test]
+    fn no_lint_for_institution_name() {
+        assert_lint_count(
+            "La Real Academia Española publicó el diccionario.",
+            SpanishDemonymCase,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_dominican_republic() {
+        assert_lint_count("Viajó a la República Dominicana.", SpanishDemonymCase, 0);
     }
 
     #[test]

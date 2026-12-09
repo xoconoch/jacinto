@@ -23,11 +23,21 @@ static ACCEPTED_VARIANTS: &[&str] = &["guión", "truhán"];
 /// Old hypercorrect spellings of monosyllables.
 static HYPERCORRECTED: &[&str] = &["fuí", "fué", "dió", "vió"];
 
+/// Interrogative and exclamative words keep their accent even when the general
+/// stress rule would not require it.
+static KEEP_ACCENT: &[&str] = &[
+    "cómo", "cuándo", "dónde", "adónde", "qué", "quién", "quiénes", "cuál", "cuáles", "cuánto",
+    "cuánta", "cuántos", "cuántas", "porqué",
+];
+
 fn is_unnecessary_accent(word: &[char], accent_index: usize) -> bool {
     let lower: Vec<char> = word.iter().flat_map(|c| c.to_lowercase()).collect();
 
     // Old hypercorrect spellings of monosyllables.
     let lower_string: String = lower.iter().collect();
+    if KEEP_ACCENT.contains(&lower_string.as_str()) {
+        return false;
+    }
     if HYPERCORRECTED.iter().any(|word| lower_string == *word) {
         return true;
     }
@@ -289,5 +299,20 @@ mod tests {
     #[test]
     fn no_lint_for_truhan() {
         assert_lint_count("Es un truhán.", SpanishStressAccent, 0);
+    }
+
+    #[test]
+    fn no_lint_for_interrogative_como() {
+        assert_lint_count("No sé cómo hacerlo.", SpanishStressAccent, 0);
+    }
+
+    #[test]
+    fn no_lint_for_interrogative_quien() {
+        assert_lint_count("¿Quién vino?", SpanishStressAccent, 0);
+    }
+
+    #[test]
+    fn no_lint_for_interrogative_donde() {
+        assert_lint_count("¿Dónde está?", SpanishStressAccent, 0);
     }
 }

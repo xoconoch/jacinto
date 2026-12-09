@@ -73,6 +73,41 @@ subject discovery (before and after the verb), coordinated and relative
 subjects, prepositional-complement skipping, gender/number inflection, and a
 conservative third-person verb number change.
 
+A named-entity layer lives in `jacinto-core/src/names/`. It groups capitalized
+sequences, acronyms, URL-like tokens and multiword names such as
+`Real Academia Española` or `Estados Unidos`, and exposes reliable name spans
+for `SpellCheck`, `SpanishDemonymCase`, `SpanishTitleCase` and
+`SpanishMisplacedSpaces`. `SpellCheck` treats an unknown capitalized word as a
+proper name and does not report it; capitalized typos are the accepted cost of
+not flagging the open class of Spanish names.
+
+A document-zone layer lives in `jacinto-core/src/zones/`. It classifies
+sentences as prose, heading, table, reference, URL or foreign text, recognizes
+common abbreviations and symbolic/IPA tokens, and lets rules skip material that
+is not Spanish prose. It also detects quoted or parenthetical material,
+deliberately starred reconstructions, hyphen chains and domain fragments.
+
+A lexical-plausibility layer lives in `jacinto-core/src/lexicon/`. Spanish has
+productive inflection, derivation and clitics, so absence from the dictionary
+is not evidence of a misspelling. The layer accepts gender/number inflection,
+`-mente`, `-ción`, `-ísimo`, diminutives, agent and quality suffixes, productive
+prefixes, compounds, gerunds and clitic forms. It also recognizes
+Latin/Italian/French/German/English orthographic signatures. `SpellCheck` only
+reports a lowercase word when a correction one edit away exists; otherwise the
+word is treated as a loanword, regionalism or technical term. This keeps the
+checker high-precision and leaves unknown vocabulary to future lexicon growth.
+
+The lexer also guards plural-digit forms (`1990s`) so that a word beginning with
+a letter and `s` before an accented vowel (`así`, `isótopo`) is not split into
+two tokens.
+
+A shallow syntax layer lives in `jacinto-core/src/syntax/`. It builds noun,
+preposition and adjective phrases, finds their heads, segments clauses, groups
+coordinations and exposes `subject_of`, `modifier_target` and
+`appositive_head` for agreement rules. It is deliberately shallow and abstains
+when the structure is ambiguous. `jacinto-cli syntax` prints the analysis for
+debugging.
+
 The agreement rules are:
 
 - `SpanishSubjectVerbAgreement` — explicit pronouns, noun phrases, inverted

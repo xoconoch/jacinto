@@ -1,5 +1,6 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
 use super::agreement::is_haber_form;
+use crate::syntax::SentenceSyntax;
 use crate::{Document, Gender, GrammaticalNumber, NonFiniteVerbForm, Token, TokenStringExt};
 
 /// Checks gender/number agreement between a noun and a following adjective.
@@ -53,6 +54,15 @@ fn check_pair(
     let adjective_meta = adjective.kind.as_word()?.as_ref()?;
 
     adjective_meta.adjective?;
+
+    if adjective
+        .get_ch(source)
+        .first()
+        .is_some_and(|first| first.is_uppercase())
+        || noun_meta.adverb.is_some()
+    {
+        return None;
+    }
 
     // A participle can act as an adjective, and a noun can have an adjective
     // homograph. Both are too ambiguous for a reliable agreement suggestion.
@@ -139,6 +149,8 @@ impl Linter for SpanishAdjectiveAgreement {
 
         for chunk in document.iter_chunks() {
             let words: Vec<Token> = chunk.iter_words().cloned().collect();
+            let word_refs: Vec<&Token> = words.iter().collect();
+            let syntax = SentenceSyntax::new(&word_refs, source);
 
             for index in 0..words.len().saturating_sub(1) {
                 let left = &words[index];
@@ -168,10 +180,31 @@ impl Linter for SpanishAdjectiveAgreement {
 
                 let next = words.get(index + 2);
                 let before = index.checked_sub(1).and_then(|i| words.get(i));
-                if let Some(lint) = check_pair(left, right, source, next) {
+                let conjunction = |word: &&Token| {
+                    super::agreement::word_in(word, source, &["y", "e", "o", "u", "ni"])
+                };
+                let coordinated_left = before.is_some_and(|word| {
+                    conjunction(&word)
+                        || (super::agreement::is_adjective(left)
+                            && super::agreement::is_adjective(word))
+                });
+                let coordinated_right = next.is_some_and(|word| {
+                    conjunction(&word)
+                        || (super::agreement::is_adjective(right)
+                            && super::agreement::is_adjective(word))
+                });
+                let right_target = syntax.modifier_target(index + 1);
+                let left_target = syntax.modifier_target(index);
+                if !coordinated_left
+                    && right_target.is_none_or(|target| target == index)
+                    && let Some(lint) = check_pair(left, right, source, next)
+                {
                     lints.push(lint);
                 }
-                if let Some(lint) = check_pair(right, left, source, before) {
+                if !coordinated_right
+                    && left_target.is_none_or(|target| target == index + 1)
+                    && let Some(lint) = check_pair(right, left, source, before)
+                {
                     lints.push(lint);
                 }
             }
@@ -422,6 +455,15 @@ mod tests {
     fn no_lint_for_hyphenated_adjective() {
         assert_lint_count(
             "La jurisprudencia contencioso-administrativa es amplia.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_coordinated_nouns_and_adjective() {
+        assert_lint_count(
+            "La lengua y cultura españolas son importantes.",
             SpanishAdjectiveAgreement,
             0,
         );

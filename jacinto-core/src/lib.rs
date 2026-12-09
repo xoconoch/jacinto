@@ -13,9 +13,11 @@ pub mod expr;
 mod fat_token;
 mod ignored_lints;
 mod indefinite_article;
+pub mod lexicon;
 mod lexing;
 pub mod linting;
 mod mask;
+pub mod names;
 mod number;
 mod offsets;
 pub mod parsers;
@@ -27,12 +29,14 @@ mod span;
 pub mod spell;
 pub mod syllables;
 mod sync;
+pub mod syntax;
 mod token;
 mod token_kind;
 mod token_string_ext;
 mod vec_ext;
 pub mod weir;
 pub mod weirpack;
+pub mod zones;
 
 use render_markdown::render_markdown;
 use std::collections::{BTreeMap, VecDeque};
@@ -224,7 +228,7 @@ mod tests {
         remove_overlaps(&mut lints);
         dbg!(&lints);
 
-        assert_eq!(lints.len(), 3);
+        assert_eq!(lints.len(), 2);
     }
 
     #[test]

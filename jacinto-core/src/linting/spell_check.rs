@@ -40,7 +40,7 @@ impl<T: Dictionary> SpellCheck<T> {
     }
     fn uncached_suggest_correct_spelling(&self, word: &[char]) -> Vec<CharString> {
         // Back off until we find a match.
-        for dist in 2..5 {
+        for dist in 1..5 {
             let suggestions: Vec<CharString> =
                 suggest_correct_spelling(word, 200, dist, &self.dictionary)
                     .into_iter()
@@ -64,117 +64,165 @@ impl<T: Dictionary> SpellCheck<T> {
         // no suggestions found
         Vec::new()
     }
-}
 
-/// Return whether `word` is a plausible Spanish plural whose singular is known.
-///
-/// This is deliberately conservative: it only checks common plural endings and
-/// requires the singular to already exist in the dictionary.
-fn is_known_spanish_plural(word: &[char], dictionary: &impl Dictionary) -> bool {
-    let lower = word.to_lower();
-    let lower = lower.as_ref();
-
-    if lower.last() != Some(&'s') || lower.len() < 2 {
-        return false;
+    /// Whether the dictionary has a correction within a single edit.
+    ///
+    /// Absence of a near correction means the word is more likely a proper
+    /// name, a loanword, a technical term or a regionalism than a typo, so it
+    /// should not be reported.
+    fn has_near_correction(&self, word: &[char]) -> bool {
+        self.dictionary
+            .fuzzy_match(word, 1, 64)
+            .into_iter()
+            .any(|matched| matched.metadata.dialects.is_dialect_enabled(self.dialect))
     }
-
-    let without_s = &lower[..lower.len() - 1];
-    if dictionary.contains_exact_word(without_s) {
-        return true;
-    }
-
-    if lower.len() >= 3 && lower[lower.len() - 2..].eq_str("es") {
-        let without_es = &lower[..lower.len() - 2];
-        if !without_es.is_empty() && dictionary.contains_exact_word(without_es) {
-            return true;
-        }
-
-        if lower.len() >= 4 && lower[lower.len() - 3..].eq_str("ces") {
-            let mut singular = lower[..lower.len() - 3].to_vec();
-            singular.push('z');
-            if dictionary.contains_exact_word(&singular) {
-                return true;
-            }
-        }
-    }
-
-    false
 }
 
 impl<T: Dictionary> Linter for SpellCheck<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let mut lints = Vec::new();
 
-        for word in document.iter_words() {
-            let word_chars = document.get_span_content(&word.span);
-
-            // Ordinal marks `º` and `ª` are valid even though they are not
-            // standalone dictionary words.
-            if word_chars == ['º'] || word_chars == ['ª'] {
-                continue;
-            }
-
-            if let Some(metadata) = word.kind.as_word().unwrap()
-                && metadata.dialects.is_dialect_enabled(self.dialect)
-                && (self.dictionary.contains_exact_word(word_chars)
-                    || self.dictionary.contains_exact_word(&word_chars.to_lower()))
-            {
-                continue;
-            };
-
-            // Spanish nouns, adjectives, and determiners commonly inflect for plural.
-            // Accept a plural when its singular is in the dictionary, rather than
-            // expanding every plural form into the curated word list.
+        let source = document.get_source();
+        for sentence in document.iter_sentences() {
             if self.dialect.language() == Language::Spanish
-                && is_known_spanish_plural(word_chars, &self.dictionary)
+                && (!crate::zones::is_prose(sentence, source)
+                    || crate::zones::mentions_foreign_language(sentence, source))
             {
                 continue;
             }
-
-            let mut possibilities = self.suggest_correct_spelling(word_chars);
-
-            // If the misspelled word is capitalized, capitalize the results too.
-            if let Some(mis_f) = word_chars.first()
-                && mis_f.is_uppercase()
-            {
-                for sug_f in possibilities.iter_mut().filter_map(|w| {
-                    // Skip words that have uppercase chars in any position except the first.
-                    // (For words with specific capitalization, like 'macOS')
-                    w.iter()
-                        .skip(1)
-                        .all(|c| !c.is_uppercase())
-                        .then_some(w.first_mut())
-                        .flatten()
-                }) {
-                    *sug_f = sug_f.to_uppercase().next().unwrap();
+            let name_spans = crate::names::strong_name_char_spans(sentence, source);
+            let words: Vec<&crate::Token> = sentence.iter_words().collect();
+            for (index, word) in words.iter().enumerate() {
+                if name_spans.iter().any(|span| span.overlaps_with(word.span)) {
+                    continue;
                 }
+                let word_chars = document.get_span_content(&word.span);
+                if crate::zones::is_abbreviation(word, source)
+                    || crate::zones::is_symbol_like(word, source)
+                    || crate::zones::has_non_spanish_letters(word, source)
+                    || crate::zones::is_word_artifact(word, source)
+                    || word_chars.contains(&'/')
+                    || word_chars.iter().any(|c| c.is_ascii_digit())
+                {
+                    continue;
+                }
+
+                // Ordinal marks `º` and `ª` are valid even though they are not
+                // standalone dictionary words.
+                if word_chars == ['º'] || word_chars == ['ª'] {
+                    continue;
+                }
+
+                if let Some(metadata) = word.kind.as_word().unwrap()
+                    && metadata.dialects.is_dialect_enabled(self.dialect)
+                    && (self.dictionary.contains_exact_word(word_chars)
+                        || self.dictionary.contains_exact_word(&word_chars.to_lower()))
+                {
+                    continue;
+                };
+
+                if self.dialect.language() == Language::Spanish {
+                    // Capitalized unknown words are treated as proper names.
+                    // Spanish names are an open class and suppressing them is
+                    // preferable to flagging `Galatea`, `Villena` or `Chiapas`.
+                    if word_chars.first().is_some_and(|c| c.is_uppercase()) {
+                        continue;
+                    }
+                    // Short unknown tokens are notation, abbreviations or
+                    // phonetic fragments, not reviewable prose words.
+                    if word_chars.len() <= 3 {
+                        continue;
+                    }
+                    if word_chars.contains(&'\'')
+                        || crate::zones::inside_quotation_or_parenthesis(sentence, source, word)
+                        || crate::zones::is_hyphen_chain_member(word, source)
+                        || crate::zones::is_marked_form(word, source)
+                        || crate::zones::is_in_domain(word, source)
+                    {
+                        continue;
+                    }
+
+                    // Lowercase parts of a binomial or personal name, such as
+                    // `Vitis vinifera` or `Ahura Mazda`.
+                    let adjacent_name = |offset: isize| -> bool {
+                        let Some(other_index) = index.checked_add_signed(offset) else {
+                            return false;
+                        };
+                        let Some(other) = words.get(other_index) else {
+                            return false;
+                        };
+                        let other_chars = other.get_ch(source);
+                        let other_is_sentence_initial = offset == -1 && other_index == 0;
+                        other_chars.first().is_some_and(|c| c.is_uppercase())
+                            && !self.dictionary.contains_exact_word(other_chars)
+                            && !self.dictionary.contains_exact_word(&other_chars.to_lower())
+                            && !(other_is_sentence_initial && self.has_near_correction(other_chars))
+                    };
+                    if adjacent_name(-1) || adjacent_name(1) {
+                        continue;
+                    }
+
+                    // Accept productive Spanish morphology: inflection,
+                    // derivation, clitics, compounds and prefixed forms.
+                    if crate::lexicon::is_known_spanish_form(word_chars, &self.dictionary)
+                        || crate::lexicon::is_likely_foreign(word_chars)
+                    {
+                        continue;
+                    }
+
+                    // Only report a word when we can offer a correction one
+                    // edit away. Otherwise it is an unknown lexical item, not a
+                    // demonstrable misspelling.
+                    if !self.has_near_correction(word_chars) {
+                        continue;
+                    }
+                }
+
+                let mut possibilities = self.suggest_correct_spelling(word_chars);
+
+                // If the misspelled word is capitalized, capitalize the results too.
+                if let Some(mis_f) = word_chars.first()
+                    && mis_f.is_uppercase()
+                {
+                    for sug_f in possibilities.iter_mut().filter_map(|w| {
+                        // Skip words that have uppercase chars in any position except the first.
+                        // (For words with specific capitalization, like 'macOS')
+                        w.iter()
+                            .skip(1)
+                            .all(|c| !c.is_uppercase())
+                            .then_some(w.first_mut())
+                            .flatten()
+                    }) {
+                        *sug_f = sug_f.to_uppercase().next().unwrap();
+                    }
+                }
+
+                let suggestions: Vec<_> = possibilities
+                    .iter()
+                    .map(|sug| Suggestion::ReplaceWith(sug.to_vec()))
+                    .collect();
+
+                // If there's only one suggestion, save the user a step in the GUI
+                let message = if suggestions.len() == 1 {
+                    format!(
+                        "¿Querías decir `{}`?",
+                        possibilities.first().unwrap().iter().collect::<String>()
+                    )
+                } else {
+                    format!(
+                        "¿Seguro que `{}` se escribe así?",
+                        document.get_span_content_str(&word.span)
+                    )
+                };
+
+                lints.push(Lint {
+                    span: word.span,
+                    lint_kind: LintKind::Spelling,
+                    suggestions,
+                    message,
+                    priority: 63,
+                })
             }
-
-            let suggestions: Vec<_> = possibilities
-                .iter()
-                .map(|sug| Suggestion::ReplaceWith(sug.to_vec()))
-                .collect();
-
-            // If there's only one suggestion, save the user a step in the GUI
-            let message = if suggestions.len() == 1 {
-                format!(
-                    "¿Querías decir `{}`?",
-                    possibilities.first().unwrap().iter().collect::<String>()
-                )
-            } else {
-                format!(
-                    "¿Seguro que `{}` se escribe así?",
-                    document.get_span_content_str(&word.span)
-                )
-            };
-
-            lints.push(Lint {
-                span: word.span,
-                lint_kind: LintKind::Spelling,
-                suggestions,
-                message,
-                priority: 63,
-            })
         }
 
         lints
@@ -252,8 +300,37 @@ mod tests {
     }
 
     #[test]
-    fn flags_unknown_word() {
-        assert_lint_count("xyzzy", spanish(), 1);
+    fn ignores_unknown_gibberish_without_a_near_correction() {
+        assert_lint_count("xyzzy", spanish(), 0);
+    }
+
+    #[test]
+    fn ignores_unknown_capitalized_word_as_name() {
+        assert_lint_count("Galatea es una novela.", spanish(), 0);
+    }
+
+    #[test]
+    fn ignores_foreign_quotation() {
+        assert_lint_count("Publicó su obra De lingua latina.", spanish(), 0);
+    }
+
+    #[test]
+    fn ignores_domain_fragment() {
+        assert_lint_count(
+            "Visite oesi.cervantes.es para más información.",
+            spanish(),
+            0,
+        );
+    }
+
+    #[test]
+    fn ignores_regionalism_derived_from_known_word() {
+        assert_lint_count("Preparó cochinita pibil.", spanish(), 0);
+    }
+
+    #[test]
+    fn ignores_technical_term_with_suffix() {
+        assert_lint_count("El rasgo es continuante.", spanish(), 0);
     }
 
     #[test]
@@ -264,5 +341,33 @@ mod tests {
     #[test]
     fn suggests_word_with_extra_letter() {
         assert_suggestion_result("Una pruebba.", spanish(), "Una prueba.");
+    }
+
+    #[test]
+    fn accepts_toponym() {
+        assert_no_lints("Vivió en Jalisco.", spanish());
+    }
+
+    #[test]
+    fn accepts_multiword_institution() {
+        assert_no_lints(
+            "La Real Academia Española publicó el diccionario.",
+            spanish(),
+        );
+    }
+
+    #[test]
+    fn accepts_acronym() {
+        assert_no_lints("La ASALE publicó el diccionario.", spanish());
+    }
+
+    #[test]
+    fn accepts_mixed_case_brand() {
+        assert_no_lints("ChatGPT es útil.", spanish());
+    }
+
+    #[test]
+    fn still_flags_lowercase_typo_next_to_capitalized_word() {
+        assert_lint_count("Quieroh acer algo.", spanish(), 1);
     }
 }

@@ -92,14 +92,12 @@ def main() -> int:
             continue
         if not person or not number:
             continue
-        ra_form = next(
-            (
-                sub
-                for sub in by_key.get((lemma, "Sub", "Imp", person, number), set())
-                if "ra" in sub
-            ),
-            None,
+        ra_forms = sorted(
+            sub
+            for sub in by_key.get((lemma, "Sub", "Imp", person, number), set())
+            if "ra" in sub
         )
+        ra_form = ra_forms[0] if ra_forms else None
         if ra_form is None:
             continue
         for form in forms:

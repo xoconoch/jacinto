@@ -10,6 +10,9 @@ impl Linter for Spaces {
         let mut output = Vec::new();
 
         for sentence in document.iter_sentences() {
+            if !crate::zones::is_prose(sentence, document.get_source()) {
+                continue;
+            }
             for space_idx in sentence.iter_space_indices() {
                 if space_idx == 0 {
                     continue;

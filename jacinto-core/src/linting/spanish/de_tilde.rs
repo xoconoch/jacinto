@@ -66,10 +66,7 @@ static SUBJUNCTIVE_TRIGGERS: &[&str] = &[
 ];
 
 /// Words that can introduce a subjunctive clause directly before `de`.
-static DIRECT_TRIGGERS: &[&str] = &[
-    "ojalá", "quizás", "quizá", "acaso", "tal", "vez", "para", "aunque", "cuando", "mientras",
-    "sin", "antes", "después",
-];
+static DIRECT_TRIGGERS: &[&str] = &["ojalá", "quizás", "quizá", "acaso"];
 
 static CLITICS: &[&str] = &[
     "me", "te", "le", "nos", "os", "les", "se", "lo", "la", "los", "las",
@@ -475,5 +472,15 @@ mod tests {
     #[test]
     fn no_lint_for_dame() {
         assert_lint_count("Dame el libro.", SpanishDeTilde, 0);
+    }
+
+    #[test]
+    fn no_lint_after_despues() {
+        assert_lint_count("Después de México llegó.", SpanishDeTilde, 0);
+    }
+
+    #[test]
+    fn no_lint_after_antes() {
+        assert_lint_count("Antes de la cena.", SpanishDeTilde, 0);
     }
 }

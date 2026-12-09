@@ -147,3 +147,70 @@ English identifiers, which is expected for web text. The next iteration should
 sample by rule rather than by corpus size: take the remaining adjective,
 determiner, appositive and participle clusters, label 50–100 examples per rule,
 and fix only the categories with a clear false-positive mechanism.
+
+## Spell-check precision pass (10-article Wikipedia sample)
+
+`SpellCheck` was the largest false-positive cluster: 638 reports on the same
+10 Spanish Wikipedia articles, dominated by proper names, Latin/Italian titles,
+English loanwords, Nahuatl and Mexican regionalisms, taxonomic epithets and
+phonetic notation.
+
+The pass added four layers rather than word-by-word exceptions:
+
+- unknown capitalized words are treated as proper names;
+- quoted, parenthetical, hyphenated, starred and domain-fragment contexts are
+  skipped;
+- a lexical-plausibility layer accepts productive Spanish inflection,
+  derivation, compounds, gerunds and clitic forms;
+- a report requires a correction one edit away; otherwise the token is treated
+  as unknown vocabulary, not a demonstrable misspelling.
+
+The pass also fixed a lexer bug: `lex_plural_digit` matched any word whose second
+character was `s` followed by a non-ASCII letter, splitting `así`, `usó`,
+`esófago` and `isótopo` into two tokens.
+
+Result on the 10 articles:
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| `SpellCheck` reports | 638 | 5 |
+| Total reports | 1,291 | 668 |
+
+All five remaining `SpellCheck` reports are genuine errors in the source text:
+`difunfir` → `difundir`, `concumir` → `consumir`, `musíca` → `música`,
+`méxicana` → `mexicana`, and `cósidos` → `cosidos`. The false-positive count for
+this rule on this sample is zero.
+
+## Fresh corpus from the Wikipedia dump (December 2026)
+
+The first 10-article sample was retired to avoid tuning against the same texts.
+The replacement corpus comes from `eswiki-latest-pages-articles6.xml-p8794873p10294872.bz2`
+(733 MB, from the public Spanish Wikipedia dump), converted with pandoc and
+cleaned of templates, tables, references and image captions. The 10 articles are
+listed in `/tmp/opencode/wikipedia-jacinto/manifest.json`.
+
+| Metric | Value |
+| --- | ---: |
+| Articles | 10 |
+| Characters | ~165,000 |
+| Total diagnostics | 192 |
+| `SpellCheck` | 0 |
+
+This pass also fixed two false-positive mechanisms found on the new texts:
+
+- `SpellCheck` was flagging accented finite verb forms (`archivó`, `recaudó`,
+  `anticipaba`, `especializó`, `tituló`) and agent nouns (`impulsora`,
+  `agregador`). The lexical layer now recognizes these compositionally.
+- `SpanishMisplacedSpaces` was flagging valid pairs such as `colocarlos en`
+  because shifting the final `s` produced `colocarlo sen`. The rule now checks
+  whether both fragments are already plausible Spanish forms, including clitics
+  and inflections.
+
+The remaining diagnostics are dominated by style/typography policy
+(`LongSentences` 35, `NumericRangeEnDash` 28, `SpanishPrefixHyphen` 8,
+`SpanishUnitSpacing` 8, `SpanishDecimalComma` 6), foreign titles and proper
+names (`SpanishCommonAccents` 17), and residual POS/attachment ambiguity
+(`SpanishAdjectiveAgreement` 16, `SpanishSubjectVerbAgreement` 7,
+`SpanishDeterminerAgreement` 7). The syntax cluster is mostly false positives
+on common-gender nouns, predicate adjectives, postverbal subjects and copula +
+infinitive predicates.

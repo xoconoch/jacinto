@@ -91,6 +91,9 @@ impl Linter for SpanishPredicateAdjectiveAgreement {
                 let Some(subject) = subject_before(&words, index, source) else {
                     continue;
                 };
+                if subject.index.abs_diff(index) > 6 {
+                    continue;
+                }
 
                 let mut adjective_index = index + 1;
                 while adjective_index < words.len()

@@ -1,5 +1,5 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
-use super::agreement::is_noun;
+use super::agreement::{is_noun, verb_agreement};
 use crate::{CharStringExt, Dialect, Document, Punctuation, Span, TokenKind, TokenStringExt};
 
 /// The typographic level of a quotation mark.
@@ -314,6 +314,15 @@ impl Linter for SpanishComplexListSemicolon {
 
             let first = conjunctions[0];
             let last = *conjunctions.last().unwrap();
+
+            // A complex enumeration is a list of noun groups, not a long
+            // sentence with several clauses and finite verbs.
+            if tokens[first..=last]
+                .iter()
+                .any(|token| verb_agreement(token).is_some())
+            {
+                continue;
+            }
             let Some(&comma) = commas.iter().find(|&&comma| {
                 if !(first < comma && comma < last) {
                     return false;

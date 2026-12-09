@@ -255,7 +255,7 @@ fn lex_plural_digit(src: &[char]) -> Option<FoundToken> {
     let l = src.len();
     let mut i = 0;
 
-    if src.is_empty() || !src[i].is_ascii_alphanumeric() {
+    if src.is_empty() || !src[i].is_ascii_digit() {
         return None;
     }
     i += 1;
@@ -966,5 +966,15 @@ mod tests {
 
         let tok = lex_number(&source).unwrap();
         assert_eq!(tok.next_index, 3);
+    }
+
+    #[test]
+    fn does_not_split_word_before_accented_vowel() {
+        for text in ["así", "esófago", "isótopo", "usó"] {
+            let source: Vec<char> = text.chars().collect();
+            let token = lex_english_token(&source);
+            assert_eq!(token.next_index, source.len(), "split {text}");
+            assert!(matches!(token.token, TokenKind::Word(_)));
+        }
     }
 }

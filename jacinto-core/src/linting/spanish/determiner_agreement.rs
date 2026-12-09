@@ -90,11 +90,14 @@ static AMBIGUOUS_GENDER: &[&str] = &[
     "viernes",
     "sábado",
     "domingo",
+    "estatus",
+    "robot",
+    "robots",
 ];
 
 static EL_SINGULAR_EXCEPTIONS: &[&str] = &[
     "agua", "águila", "aula", "ala", "alma", "arma", "hambre", "hada", "hacha", "área", "ánima",
-    "asa", "asta", "haba", "ánfora", "áncora", "álgebra", "alga", "alba",
+    "asa", "asta", "haba", "ánfora", "áncora", "álgebra", "alga", "alba", "acta", "actas",
 ];
 
 /// Checks determiner gender/number against the noun's dictionary metadata.
@@ -123,6 +126,9 @@ impl ExprLinter for SpanishDeterminerAgreement {
 
         let metadata = noun.kind.as_word()?.as_ref()?;
         metadata.noun?;
+        if metadata.adjective.is_some() {
+            return None;
+        }
         let noun_text = noun.get_ch(source);
         if noun_text.first().is_some_and(|c| c.is_uppercase()) {
             return None;
@@ -375,6 +381,15 @@ mod tests {
     fn no_lint_for_proper_noun() {
         assert_lint_count(
             "El CES 2012 fue importante.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adjective_used_as_noun() {
+        assert_lint_count(
+            "La catalana es una modalidad.",
             SpanishDeterminerAgreement::default(),
             0,
         );

@@ -15,6 +15,7 @@ use clap_complete::{Shell, generate};
 use dirs::{config_dir, data_local_dir};
 use jacinto_core::linting::{DEFAULT_MAX_SENTENCE_WORDS, LintGroup};
 use jacinto_core::parsers::MarkdownOptions;
+use jacinto_core::syntax::{PhraseKind, SentenceSyntax};
 use jacinto_core::weir::WeirLinter;
 use jacinto_core::{
     CharStringExt, Dialect, DictWordMetadata, OrthFlags, Span, TokenKind, TokenStringExt,
@@ -98,6 +99,11 @@ enum Args {
     Parse {
         /// The text or file you wish to parse. If not provided, it will be read from standard
         /// input.
+        input: Option<SingleInput>,
+    },
+    /// Parse a provided document and print its shallow syntax.
+    Syntax {
+        /// The file or text you wish to analyze. If not provided, it will be read from stdin.
         input: Option<SingleInput>,
     },
     /// Parse a provided document and show the spans of the detected tokens.
@@ -289,6 +295,59 @@ fn main() -> anyhow::Result<()> {
                 println!("{json}");
             }
 
+            Ok(())
+        }
+        Args::Syntax { input } => {
+            let input = input.unwrap_or_read_from_stdin();
+            let (doc, source) = input.load(markdown_options, &curated_dictionary)?;
+            let source_chars: Vec<char> = source.chars().collect();
+
+            for sentence in doc.iter_sentences() {
+                let words: Vec<_> = sentence
+                    .iter()
+                    .filter(|token| token.kind.is_word_like())
+                    .collect();
+                if words.is_empty() {
+                    continue;
+                }
+                let sentence_text = sentence
+                    .span()
+                    .map(|span| span.get_content_string(&source_chars))
+                    .unwrap_or_default();
+                println!("SENTENCE: {sentence_text}");
+                let syntax = SentenceSyntax::new(&words, &source_chars);
+                for phrase in syntax.phrases() {
+                    let kind = match phrase.kind {
+                        PhraseKind::Noun => "NP",
+                        PhraseKind::Preposition => "PP",
+                        PhraseKind::Adjective => "AdjP",
+                    };
+                    let text = words[phrase.start..phrase.end]
+                        .iter()
+                        .map(|word| word.get_str(&source_chars))
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    let head = phrase
+                        .head
+                        .and_then(|head| words.get(head))
+                        .map(|word| word.get_str(&source_chars))
+                        .unwrap_or_default();
+                    println!("  {kind} [{text}] head={head}");
+                }
+                for coordination in syntax.coordinations() {
+                    let text = words[coordination.start..coordination.end]
+                        .iter()
+                        .map(|word| word.get_str(&source_chars))
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    println!(
+                        "  COORD [{text}] number={:?} gender={:?} ambiguous={}",
+                        coordination.number,
+                        coordination.gender,
+                        coordination.ambiguous_single_determiner
+                    );
+                }
+            }
             Ok(())
         }
         Args::Spans {

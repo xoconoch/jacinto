@@ -21,6 +21,14 @@ impl<T: Dictionary> SpanishMisplacedSpaces<T> {
     fn is_known(&self, word: &[char]) -> bool {
         !word.is_empty() && self.dictionary.contains_word(word)
     }
+
+    /// Whether the fragment is a normal Spanish form, including inflections,
+    /// clitics and derived words. If both sides are plausible, the space is not
+    /// misplaced, even when shifting a letter would produce two dictionary
+    /// words by coincidence (`colocarlos en` → `colocarlo sen`).
+    fn is_plausible(&self, word: &[char]) -> bool {
+        crate::lexicon::is_known_spanish_form(word, &self.dictionary)
+    }
 }
 
 impl<T: Dictionary> Linter for SpanishMisplacedSpaces<T> {
@@ -29,6 +37,10 @@ impl<T: Dictionary> Linter for SpanishMisplacedSpaces<T> {
         let source = document.get_source();
 
         for sentence in document.iter_sentences() {
+            if !crate::zones::is_prose(sentence, source) {
+                continue;
+            }
+            let name_spans = crate::names::strong_name_char_spans(sentence, source);
             for window in sentence.windows(3) {
                 let [left, space, right] = window else {
                     continue;
@@ -40,6 +52,12 @@ impl<T: Dictionary> Linter for SpanishMisplacedSpaces<T> {
                 {
                     continue;
                 }
+                if name_spans
+                    .iter()
+                    .any(|span| span.overlaps_with(left.span) || span.overlaps_with(right.span))
+                {
+                    continue;
+                }
 
                 let left_chars = left.get_ch(source);
                 let right_chars = right.get_ch(source);
@@ -48,8 +66,15 @@ impl<T: Dictionary> Linter for SpanishMisplacedSpaces<T> {
                     continue;
                 }
 
-                // If both fragments are known, there is no misspelling to fix.
+                // If both fragments are normal Spanish forms, there is no
+                // misspelling to fix.
                 if self.is_known(left_chars) && self.is_known(right_chars) {
+                    continue;
+                }
+                if self.is_plausible(left_chars)
+                    && self.is_plausible(right_chars)
+                    && (left_chars.len() >= 4 || right_chars.len() >= 4)
+                {
                     continue;
                 }
 

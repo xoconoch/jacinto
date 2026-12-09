@@ -1,7 +1,7 @@
 use super::super::expr_linter::Chunk;
 use super::super::{ExprLinter, Lint, LintKind, Suggestion};
 use crate::expr::{Expr, SequenceExpr};
-use crate::{CharStringExt, NonFiniteVerbForm, Person, Token};
+use crate::{CharStringExt, Person, Token};
 
 /// Flags `él` before a noun and `el` before a finite verb.
 pub struct SpanishElAccent {
@@ -56,9 +56,12 @@ impl ExprLinter for SpanishElAccent {
             if metadata.noun.is_some() {
                 return None;
             }
+            if metadata.adjective.is_some() {
+                return None;
+            }
             let verb = metadata.verb?;
             let spanish = verb.spanish?;
-            if spanish.non_finite == Some(NonFiniteVerbForm::Infinitive) {
+            if spanish.non_finite.is_some() {
                 return None;
             }
             "él"
@@ -76,6 +79,31 @@ impl ExprLinter for SpanishElAccent {
             message: "`Él` es pronombre; `el` es artículo.".to_owned(),
             ..Default::default()
         })
+    }
+
+    fn match_to_lint_with_context(
+        &self,
+        matched_tokens: &[Token],
+        source: &[char],
+        context: Option<(&[Token], &[Token])>,
+    ) -> Option<Lint> {
+        let first = matched_tokens.first()?;
+        let next = matched_tokens.last()?;
+        if first.get_ch(source).to_lower().as_ref().eq_str("el")
+            && next
+                .get_ch(source)
+                .to_lower()
+                .as_ref()
+                .eq_any_ignore_ascii_case_str(&["habla"])
+        {
+            let follows_with_nominal = context
+                .and_then(|(_, after)| after.iter().find(|token| !token.kind.is_whitespace()))
+                .is_some_and(|token| token.kind.is_adjective() || token.kind.is_noun());
+            if follows_with_nominal {
+                return None;
+            }
+        }
+        self.match_to_lint(matched_tokens, source)
     }
 
     fn description(&self) -> &'static str {
@@ -181,5 +209,28 @@ mod tests {
     #[test]
     fn no_lint_for_other_pronoun() {
         assert_lint_count("Ella es médica.", SpanishElAccent::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_article_before_adjective_noun() {
+        assert_lint_count(
+            "El acelerado desarrollo preocupa.",
+            SpanishElAccent::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_article_before_habla_noun() {
+        assert_lint_count("El habla relajada es común.", SpanishElAccent::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_article_before_participle_noun() {
+        assert_lint_count(
+            "El encargado de la tienda llegó.",
+            SpanishElAccent::default(),
+            0,
+        );
     }
 }

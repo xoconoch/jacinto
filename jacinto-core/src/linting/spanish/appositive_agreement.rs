@@ -1,5 +1,6 @@
 use super::super::{Lint, LintKind, Linter, Suggestion};
 use super::agreement::{inflect_gender_number, is_adjective, is_adverb, noun_agreement, word_in};
+use crate::syntax::SentenceSyntax;
 use crate::{Document, Gender, GrammaticalNumber, Token, TokenStringExt};
 
 static DEGREE_ADVERBS: &[&str] = &[
@@ -37,6 +38,15 @@ fn check_adjective(
         return None;
     }
     let text = adjective.get_ch(source);
+    if text.first().is_some_and(|first| first.is_uppercase())
+        || adjective
+            .kind
+            .as_word()
+            .and_then(|word| word.as_ref())
+            .is_some_and(|meta| meta.noun.is_some())
+    {
+        return None;
+    }
     let replacement = inflect_gender_number(text, Some(gender), number)?;
     Some(Lint {
         span: adjective.span,
@@ -57,6 +67,7 @@ impl Linter for SpanishAppositiveAgreement {
 
         for sentence in document.iter_sentences() {
             let words: Vec<&Token> = sentence.iter().filter(|t| t.kind.is_word_like()).collect();
+            let syntax = SentenceSyntax::new(&words, source);
 
             for (index, noun) in words.iter().enumerate() {
                 let Some((gender, number)) = noun_agreement(noun) else {
@@ -81,6 +92,27 @@ impl Linter for SpanishAppositiveAgreement {
                     continue;
                 }
                 if word_in(adjective, source, DEGREE_ADVERBS) {
+                    continue;
+                }
+                if syntax.appositive_head(cursor).is_none() {
+                    continue;
+                }
+
+                // A true appositive is set off by commas on both sides (or
+                // closes the sentence). This rejects unrelated adjectives
+                // later in the same sentence.
+                let mut last_adjective = cursor;
+                let mut probe = cursor + 1;
+                while probe + 1 < words.len()
+                    && word_in(words[probe], source, &["y", "e", "o", "u", "ni"])
+                    && is_adjective(words[probe + 1])
+                {
+                    last_adjective = probe + 1;
+                    probe += 2;
+                }
+                if let Some(after) = words.get(last_adjective + 1)
+                    && !comma_between(source, words[last_adjective], after)
+                {
                     continue;
                 }
 
@@ -199,6 +231,15 @@ mod tests {
     fn no_lint_for_non_appositive_comma() {
         assert_lint_count(
             "La niña, según su madre, durmió.",
+            SpanishAppositiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_coordinated_language_names() {
+        assert_lint_count(
+            "El inglés, francés y portugués son idiomas.",
             SpanishAppositiveAgreement,
             0,
         );

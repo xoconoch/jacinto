@@ -181,16 +181,11 @@ impl SpanishSiTilde {
 
         // "Sí que lo sabía" / "Sí que es verdad": emphatic affirmation, not a
         // condition. Conditional clauses use "si" without "que".
-        if index == 0
+        index == 0
             && next.is_some_and(|next| word_is(next, source, "que"))
             && words.get(2).is_some_and(|word| {
                 is_finite_verb(word) || word.get_ch(source).eq_any_ignore_ascii_case_str(CLITICS)
             })
-        {
-            return true;
-        }
-
-        false
     }
 
     fn accented_should_be_plain(words: &[&Token], index: usize, source: &[char]) -> bool {

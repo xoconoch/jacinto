@@ -4,6 +4,7 @@ use super::agreement::{
     is_relative_pronoun, subject_after, subject_after_clitic, subject_before, verb_agreement,
     word_in, word_is,
 };
+use crate::syntax::{PhraseKind, SentenceSyntax};
 use crate::{CharStringExt, Document, GrammaticalNumber, Person, Token, TokenStringExt};
 
 /// Singular collective nouns that normally take a singular verb.
@@ -236,6 +237,7 @@ impl Linter for SpanishSubjectVerbAgreement {
 
         for sentence in document.iter_sentences() {
             let words: Vec<&Token> = sentence.iter().filter(|t| t.kind.is_word_like()).collect();
+            let syntax = SentenceSyntax::new(&words, source);
 
             for (index, word) in words.iter().enumerate() {
                 let Some((verb_person, verb_number)) = verb_agreement(word) else {
@@ -279,6 +281,22 @@ impl Linter for SpanishSubjectVerbAgreement {
                 let Some(subject) = subject else {
                     continue;
                 };
+
+                if syntax
+                    .phrase_containing(subject.index)
+                    .is_some_and(|phrase| phrase.kind == PhraseKind::Preposition)
+                {
+                    continue;
+                }
+                let clause = syntax.clause_containing(index);
+                let relative_antecedent = subject.index < clause.start
+                    && clause.start > 0
+                    && word_is(words[clause.start], source, "que");
+                if (subject.index < clause.start && !relative_antecedent)
+                    || subject.index >= clause.end
+                {
+                    continue;
+                }
 
                 // A noun subject requires a third-person verb; otherwise the
                 // preceding noun is almost certainly an object in a pro-drop
@@ -707,6 +725,15 @@ mod tests {
     fn no_lint_for_fronted_prepositional_phrase() {
         assert_lint_count(
             "Bajo el techo de la Catedral yacen los restos.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_pronoun_after_de() {
+        assert_lint_count(
+            "Una de ellas es importante.",
             SpanishSubjectVerbAgreement,
             0,
         );

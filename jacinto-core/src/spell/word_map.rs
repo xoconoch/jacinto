@@ -1,14 +1,36 @@
 use hashbrown::{HashMap, hash_map::IntoValues};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::{CharString, DictWordMetadata};
 
 use super::WordId;
 
 /// The underlying data structure for the `MutableDictionary`.
-#[derive(Debug, Clone, Eq, PartialEq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Eq, PartialEq, Default)]
 pub struct WordMap {
     inner: HashMap<WordId, WordMapEntry>,
+}
+
+/// Serialize entries in spelling order so the generated dictionary blob is
+/// byte-for-byte reproducible despite the hash map's random iteration order.
+impl Serialize for WordMap {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut entries: Vec<&WordMapEntry> = self.inner.values().collect();
+        entries.sort_unstable_by(|a, b| a.canonical_spelling.cmp(&b.canonical_spelling));
+        entries.serialize(serializer)
+    }
+}
+
+impl<'de> Deserialize<'de> for WordMap {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let entries = Vec::<WordMapEntry>::deserialize(deserializer)?;
+        let mut inner = HashMap::with_capacity(entries.len());
+        for entry in entries {
+            let id = WordId::from_word_chars(&entry.canonical_spelling);
+            inner.insert(id, entry);
+        }
+        Ok(Self { inner })
+    }
 }
 
 #[derive(Debug, Clone, Eq, PartialEq, Hash, Serialize, Deserialize)]
@@ -102,4 +124,49 @@ impl IntoIterator for WordMap {
     }
 
     type IntoIter = IntoValues<WordId, WordMapEntry>;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn entry(spelling: &str) -> WordMapEntry {
+        WordMapEntry {
+            metadata: DictWordMetadata::default(),
+            canonical_spelling: spelling.chars().collect(),
+        }
+    }
+
+    #[test]
+    fn serialization_is_independent_of_insertion_order() {
+        let mut first = WordMap::default();
+        for spelling in ["casa", "perro", "gato"] {
+            first.insert(entry(spelling));
+        }
+
+        let mut second = WordMap::default();
+        for spelling in ["gato", "casa", "perro"] {
+            second.insert(entry(spelling));
+        }
+
+        let encode = |map: &WordMap| {
+            bincode::serde::encode_to_vec(map, bincode::config::standard()).unwrap()
+        };
+        assert_eq!(encode(&first), encode(&second));
+    }
+
+    #[test]
+    fn serialization_round_trips() {
+        let mut map = WordMap::default();
+        map.insert(entry("casa"));
+        map.insert(entry("perro"));
+
+        let bytes = bincode::serde::encode_to_vec(&map, bincode::config::standard()).unwrap();
+        let (decoded, consumed) =
+            bincode::serde::decode_from_slice::<WordMap, _>(&bytes, bincode::config::standard())
+                .unwrap();
+
+        assert_eq!(consumed, bytes.len());
+        assert_eq!(decoded, map);
+    }
 }

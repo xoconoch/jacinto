@@ -1,4 +1,4 @@
-163652
+164595
 # Spanish word list derived from the public-domain olea/lemarios project.
 # Common inflected forms selected using a build-time frequency list.
 # https://github.com/olea/lemarios
@@ -469,6 +469,7 @@ abofeteado
 abofeteador
 abofetear
 abofeteó
+aboga
 abogacía
 abogada
 abogaderas
@@ -548,6 +549,7 @@ abordaremos/Vi1p
 abordaren/Vu3p
 abordares/Vu2s
 abordaron/Vi3p
+abordarse
 abordará/Vi3s
 abordarán/Vi3p
 abordarás/Vi2s
@@ -731,6 +733,7 @@ abrevadero
 abrevador
 abrevar
 abreviación
+abreviada
 abreviadamente
 abreviado
 abreviador
@@ -836,6 +839,7 @@ abrumada
 abrumado
 abrumador
 abrumadora
+abrumadoramente
 abrumar
 abrumarse
 abrunal
@@ -843,6 +847,7 @@ abruno
 abrupción
 abruptamente
 abrupto
+abruptos
 abrutado
 abruzarse
 abruzo
@@ -1296,6 +1301,7 @@ académico/MSA
 académicos/MPA
 acaecedero
 acaecer
+acaecido
 acaecimiento
 acafresna
 acaguasarse
@@ -1461,6 +1467,7 @@ acarreado
 acarreador
 acarreamiento
 acarrear
+acarreará
 acarreo
 acarretar
 acarreto
@@ -1733,11 +1740,15 @@ acensuar
 acento/MSN
 acentos/MPN
 acentuación
+acentuada
 acentuadamente
+acentuadas
 acentual
 acentuamiento
 acentuar
+acentuó
 acepar
+acepciones
 acepción
 acepilladura
 acepillar
@@ -2198,6 +2209,7 @@ aclaraba/Vifs
 aclarabais/Vif2p
 aclaraban/Vif3p
 aclarabas/Vif2s
+aclaraciones
 aclaración
 aclarad/Vm2p
 aclarada/VdsFS
@@ -2240,6 +2252,7 @@ aclarasen/Vuf3p
 aclarases/Vuf2s
 aclaraste/Vi2s
 aclarasteis/Vi2p
+aclaratoria
 aclaratorio
 aclare/Ves
 aclarecer
@@ -2646,6 +2659,7 @@ acopiador
 acopiamiento
 acopiar
 acopio
+acopladas
 acoplado
 acoplador
 acopladura
@@ -2969,13 +2983,16 @@ acrecencia
 acrecentador
 acrecentamiento
 acrecentar
+acrecentó
 acrecer
 acrecimiento
 acreción
+acredita
 acreditación
 acreditado
 acreditante
 acreditar
+acreditasen
 acreditativo
 acreedor
 acreedores
@@ -3415,6 +3432,7 @@ acumularemos/Vi1p
 acumularen/Vu3p
 acumulares/Vu2s
 acumularon/Vi3p
+acumularse
 acumulará/Vi3s
 acumularán/Vi3p
 acumularás/Vi2s
@@ -3550,8 +3568,10 @@ acuéstese
 acuícola
 acuífero
 acuñación
+acuñada
 acuñador
 acuñar
+acuñó
 acá
 acábalo
 acábate/Vm2s
@@ -3658,6 +3678,8 @@ adaptasen/Vuf3p
 adaptases/Vuf2s
 adaptaste/Vi2s
 adaptasteis/Vi2p
+adaptativa
+adaptativas
 adaptativo
 adapte/Ves
 adaptemos/Ve1p
@@ -3700,6 +3722,7 @@ adecuadas/FPA
 adecuado/MSA
 adecuados/MPA
 adecuar
+adecuarse
 adefera
 adefesio
 adefina
@@ -3811,14 +3834,17 @@ adenoso
 adenovirus
 adensar
 adentellar
+adentra
 adentramiento
 adentrarse
 adentro
 adepto
+adeptos
 aderezado
 aderezamiento
 aderezar
 aderezo
+aderezos
 aderra
 aderredor
 adestrado
@@ -3852,7 +3878,9 @@ adicción/FSN
 adicionador
 adicional
 adicionales
+adicionalmente
 adicionar
+adiciones
 adición
 adicta
 adictiva
@@ -4560,6 +4588,7 @@ adverbial
 adverbialización
 adverbializar
 adverbio
+adverbios
 adversador
 adversar
 adversario/MSN
@@ -4724,6 +4753,7 @@ aerovía
 aeryn
 aerífero
 aeróbic
+aeróbicas
 aeróbico
 aeródromo
 aerófobo
@@ -4751,6 +4781,7 @@ afanosamente
 afanoso
 afantasmar
 afaníptero
+afanó
 afarallonado
 afarolado
 afascalar
@@ -4792,6 +4823,7 @@ afectareis/Vu2p
 afectaremos/Vi1p
 afectaren/Vu3p
 afectares/Vu2s
+afectarlo
 afectaron/Vi3p
 afectará/Vi3s
 afectarán/Vi3p
@@ -4980,7 +5012,9 @@ afganos
 afghanistan
 afianzador
 afianzamiento
+afianzando
 afianzar
+afianzó
 afiar
 afiblar
 afiche
@@ -5065,6 +5099,7 @@ afirmaremos/Vi1p
 afirmaren/Vu3p
 afirmares/Vu2s
 afirmaron/Vi3p
+afirmarse
 afirmará/Vi3s
 afirmarán/Vi3p
 afirmarás/Vi2s
@@ -5246,6 +5281,7 @@ afresado
 afretar
 afreñir
 africa
+africadas
 africado
 africana/FSA
 africanas/FPA
@@ -5622,6 +5658,7 @@ agitareis/Vu2p
 agitaremos/Vi1p
 agitaren/Vu3p
 agitares/Vu2s
+agitarlo
 agitaron/Vi3p
 agitará/Vi3s
 agitarán/Vi3p
@@ -5981,6 +6018,7 @@ agraviar
 agravio
 agravios
 agravioso
+agravó
 agraz
 agrazada
 agrazar
@@ -6381,6 +6419,7 @@ aguará
 aguas/FPN
 aguasal
 aguascalentense
+aguascalientes
 aguasol
 aguatarse
 aguate
@@ -6846,6 +6885,7 @@ ahurragado
 ahusado
 ahusar
 ahuyama
+ahuyentaba
 ahuyentador
 ahuyentar
 ahá
@@ -7268,6 +7308,7 @@ alacranado
 alacrancillo
 alacranera
 alacranero
+alacranes
 alacre
 alacridad
 alacrán
@@ -7309,6 +7350,7 @@ alambicamiento
 alambicar
 alambique
 alambiquero
+alambiques
 alambor
 alamborado
 alambrada
@@ -7353,6 +7395,7 @@ alardeando
 alardear
 alardoso
 alarga
+alargada
 alargadamente
 alargadera
 alargado
@@ -7362,6 +7405,7 @@ alargar
 alargas
 alargue
 alarguez
+alargó
 alaria
 alaric
 alarida
@@ -7417,6 +7461,7 @@ albacara
 albacea
 albaceato
 albaceazgo
+albacete
 albacetense
 albaceteño
 albacora
@@ -7529,6 +7574,7 @@ alberga
 albergada
 albergador
 albergadura
+albergan
 albergar
 alberge
 albergero
@@ -7796,6 +7842,7 @@ alcanzativo
 alcanzo/Vie1s
 alcanzábamos/Vif1p
 alcanzáis/Vie2p
+alcanzándose
 alcanzáramos/Vuf1p
 alcanzáremos/Vu1p
 alcanzásemos/Vuf1p
@@ -8131,8 +8178,10 @@ alegáremos/Vu1p
 alegásemos/Vuf1p
 alegó/Vi3s
 alegón
+alegórica
 alegóricamente
 alegórico
+alegóricos
 aleja/Ves
 alejaba/Vifs
 alejabais/Vif2p
@@ -8148,6 +8197,7 @@ alejamos/Vie1p
 alejan/Vie3p
 alejando/Vg
 alejandra
+alejandrina
 alejandrinismo
 alejandrino
 alejandrita
@@ -8475,6 +8525,7 @@ algo
 algodonal
 algodonar
 algodoncillo
+algodonera
 algodonero
 algodones/MPN
 algodonosa
@@ -8931,6 +8982,7 @@ allanador
 allanamiento/MSN
 allanamientos/MPN
 allanar
+allanaron
 allariz
 allegadera
 allegadizo
@@ -9113,6 +9165,7 @@ almendrón
 almenilla
 almenos
 almeriense
+almería
 almete
 almez
 almeza
@@ -9652,6 +9705,7 @@ alternadamente
 alternado
 alternador
 alternancia
+alternando
 alternante
 alternar
 alternativa/FSAN
@@ -9744,6 +9798,7 @@ alucín
 alucón
 alud
 aluda
+alude
 aludel
 aludido
 aludir
@@ -9760,6 +9815,7 @@ alumbrar
 alumbre
 alumbrera
 alumbroso
+alumbró
 aluminado
 aluminar
 aluminato
@@ -10216,6 +10272,8 @@ ambiciosos/MPA
 ambición/FSN
 ambidextro
 ambientación
+ambientada
+ambientadas
 ambientador
 ambiental
 ambientales
@@ -10633,6 +10691,7 @@ amoyote
 ampalaba
 ampalagua
 ampanga
+ampara
 amparador
 amparamiento
 amparar
@@ -10683,6 +10742,7 @@ ampliaremos/Vi1p
 ampliaren/Vu3p
 ampliares/Vu2s
 ampliaron/Vi3p
+ampliarse
 ampliará/Vi3s
 ampliarán/Vi3p
 ampliarás/Vi2s
@@ -10703,6 +10763,7 @@ ampliasteis/Vi2p
 ampliativo
 ampliatorio
 ampliemos/Ve1p
+amplifica
 amplificación
 amplificador
 amplificadores
@@ -10884,6 +10945,7 @@ analfabetismo
 analfabeto
 analfabetos
 analgesia
+analgésicas
 analgésico
 analgésicos
 analice/Ves
@@ -11166,6 +11228,7 @@ andesita
 andestre
 andi
 andie
+andina
 andinismo
 andinista
 andino
@@ -11296,6 +11359,7 @@ anestesiar
 anestesiología
 anestesista
 anestesiólogo
+anestésicas
 anestésico
 aneto
 aneurisma
@@ -11406,6 +11470,8 @@ anglohablante
 anglomanía
 anglonormando
 angloparlante
+angloparlantes
+anglosajona
 anglosajón
 angloíndio
 anglística
@@ -11424,6 +11490,7 @@ angor
 angora
 angorina
 angorra
+angosta
 angostamente
 angostamiento
 angostar
@@ -11597,6 +11664,7 @@ animéis/Vue2p
 animó/Vi3s
 aniquilable
 aniquilación
+aniquilada
 aniquilado
 aniquilador
 aniquilados
@@ -11766,6 +11834,7 @@ anquilosar
 anquilosis
 anquilostoma
 anquilostomiasis
+anquilosó
 anquirredondo
 anquiseco
 ansa
@@ -11968,6 +12037,7 @@ anticelulítico
 anticiclón
 anticiclónico
 anticientífico
+anticipa
 anticipación
 anticipada/FSA
 anticipadamente
@@ -12106,6 +12176,7 @@ antihigiénico
 antihipertensivo
 antihistamínico
 antihistérico
+antihiática
 antihiático
 antihumano
 antihéroe
@@ -12305,6 +12376,7 @@ antropogenético
 antropografía
 antropográfico
 antropogénesis
+antropogénico
 antropoide
 antropoideo
 antropologismo
@@ -13902,6 +13974,7 @@ apreciaban/Vif3p
 apreciabas/Vif2s
 apreciabilidad
 apreciable
+apreciablemente
 apreciación
 apreciad/Vm2p
 apreciada/VdsFS
@@ -13925,6 +13998,7 @@ apreciaren/Vu3p
 apreciares/Vu2s
 apreciarlo
 apreciaron/Vi3p
+apreciarse
 apreciará/Vi3s
 apreciarán/Vi3p
 apreciarás/Vi2s
@@ -14039,6 +14113,7 @@ aprensadura
 aprensar
 aprensivo
 aprensión
+apresada
 apresado
 apresador
 apresamiento
@@ -14445,6 +14520,7 @@ apuntado/VdsMS
 apuntador
 apuntados/VdpMP
 apuntalamiento
+apuntalan
 apuntalar
 apuntamiento
 apuntamos/Vie1p
@@ -14653,6 +14729,7 @@ apócema
 apócima
 apócopa
 apócope
+apócrifa
 apócrifamente
 apócrifo
 apódosis
@@ -14768,6 +14845,7 @@ arador
 arados/VdpMP
 aradro
 aradura
+aragonesa
 aragonesismo
 aragonito
 aragonés
@@ -14776,6 +14854,7 @@ araguato
 aragón
 aragüeño
 aragüirá
+arahuacas
 arahuaco
 aralia
 araliáceo
@@ -14930,6 +15009,7 @@ arcadio
 arcador
 arcaduz
 arcaduzar
+arcaicas
 arcaico
 arcaizante
 arcaizar
@@ -14979,6 +15059,7 @@ architriclino
 archivado
 archivador
 archivar
+archive
 archivero
 archivista
 archivo/MSN
@@ -15196,6 +15277,7 @@ argayo
 argaña
 argel
 argelia
+argelina
 argelino
 argemone
 argent
@@ -15244,6 +15326,7 @@ argumentaba/Vifs
 argumentabais/Vif2p
 argumentaban/Vif3p
 argumentabas/Vif2s
+argumentaciones
 argumentación
 argumentad/Vm2p
 argumentada/VdsFS
@@ -15376,6 +15459,7 @@ aristoloquia
 aristoloquiáceo
 aristoso
 aristotelismo
+aristotélicas
 aristotélico
 aristín
 aristócrata
@@ -15385,6 +15469,7 @@ aristóteles
 aritenoides
 aritmética
 aritmético
+aritméticos
 aritmómetro
 arizona
 arjorán
@@ -15506,6 +15591,8 @@ armonioso
 armonista
 armonizable
 armonización
+armonizada
+armonizadas
 armonizador
 armonizar
 armonía/FSN
@@ -15559,6 +15646,8 @@ aromas/MPN
 aromaterapia
 aromaticidad
 aromatización
+aromatizada
+aromatizado
 aromatizante
 aromatizar
 aromatoterapia
@@ -16268,6 +16357,7 @@ arridar
 arriedro
 arriendo
 arriera
+arrieras
 arrieril
 arriero
 arriería
@@ -16729,6 +16819,7 @@ articulado
 articulador
 articular
 articulario
+articulatorias
 articulatorio
 articulismo
 articulista
@@ -17341,6 +17432,7 @@ asfixiado
 asfixiando
 asfixiante
 asfixiar
+asfixiarían
 asfixió
 asfáltico
 asfíctico
@@ -17453,6 +17545,7 @@ asimilado
 asimilador
 asimilar
 asimilarlo
+asimilaron
 asimilativo
 asimilatorio
 asimilismo
@@ -17777,6 +17870,7 @@ aspersores
 aspersorio
 asperura
 asperón
+aspes
 aspidistra
 aspilla
 aspillador
@@ -17943,6 +18037,7 @@ astur
 asturcón
 asturianismo
 asturiano
+asturias
 asturicense
 asturiense
 asturión
@@ -18756,6 +18851,7 @@ atole
 atoleada
 atolero
 atolería
+atoles
 atolillo
 atolladal
 atolladar
@@ -19586,6 +19682,8 @@ auspiciar
 auspicio
 auspicioso
 austen
+austera
+austeras
 austeridad
 austero
 austin
@@ -19629,6 +19727,7 @@ autoagresión
 autoayuda
 autobaño
 autobiografía
+autobiográficas
 autobiográfico
 autobiógrafo
 autobomba
@@ -19654,6 +19753,7 @@ autocomplacencia
 autocomplaciente
 autoconsciencia
 autocontrol
+autocontrolada
 autocontrolarse
 autocopista
 autocracia
@@ -19665,6 +19765,7 @@ autoctonía
 autodefensa
 autodefinición
 autodefinirse
+autodenominada
 autodenominarse
 autodestrucción
 autodestructivo
@@ -19710,7 +19811,12 @@ autolisis
 autolote
 automaticidad
 automatismo
+automatiza
 automatización
+automatizada
+automatizado
+automatizados
+automatizando
 automatizar
 automedicación
 automedicarse
@@ -19842,17 +19948,20 @@ autumnal
 aután
 autárquico
 auténtica/FSA
+auténticamente
 auténticas/FPA
 auténtico/MSA
 auténticos/MPA
 autístico
 autócrata
 autóctono
+autóctonos
 autódromo
 autógeno
 autógrafo/MSN
 autógrafos/MPN
 autómata
+autómatas
 autónoma/FSA
 autónomas/FPA
 autónomo/MSAN
@@ -19925,6 +20034,7 @@ avahado
 avahar
 aval
 avalador
+avalados
 avalancha
 avalar
 avalentado
@@ -21045,6 +21155,7 @@ badajear
 badajo
 badajocense
 badajoceño
+badajoz
 badal
 badallar
 badalonés
@@ -21449,6 +21560,7 @@ baleado
 baleador
 baleadura
 balear
+baleares
 baleario
 balele
 baleo
@@ -21747,6 +21859,7 @@ baraja
 barajada
 barajador
 barajadura
+barajan
 barajar
 baraje
 barajear
@@ -21870,6 +21983,7 @@ barbotear
 barboteo
 barbotina
 barbra
+barbuda
 barbudo
 barbulla
 barbullar
@@ -23837,6 +23951,7 @@ biografiado
 biografiar
 biografía/FSN
 biografías/FPN
+biográficamente
 biográfico
 biogás
 biogénesis
@@ -24016,6 +24131,7 @@ bituminado
 bituminoso
 bitácora
 bitínico
+bitú
 biunívoca
 bivalente
 bivalvo
@@ -24026,8 +24142,10 @@ bixíneo
 biyección
 biyectivo
 biza
+bizantina
 bizantinismo
 bizantino
+bizarra
 bizarramente
 bizarrear
 bizarro
@@ -24695,6 +24813,7 @@ bonachonería
 bonachón
 bonaense
 bonaerense
+bonaire
 bonal
 bonancible
 bonanza
@@ -25144,6 +25263,7 @@ botoso
 bototo
 botox
 botrino
+bots
 botsuano
 botswana
 bottom
@@ -26656,6 +26776,7 @@ bóbilis
 bóer
 bófeta
 bólido
+bólidos
 bórax
 bóreas
 bóreo
@@ -26780,6 +26901,8 @@ caballerango
 caballerato
 caballerazo
 caballerear
+caballeresca
+caballerescas
 caballeresco
 caballerete
 caballericero
@@ -27235,6 +27358,8 @@ cacota
 cacreco
 cacto
 cactus
+cactácea
+cactáceas
 cactáceo
 caculear
 caculo
@@ -27343,6 +27468,7 @@ cafelito
 cafesero
 cafesoso
 cafetal
+cafetaleras
 cafetalero
 cafetear
 cafetera
@@ -27651,6 +27777,7 @@ calamón
 calancanear
 calancas
 calancho
+calando
 calandra
 calandraca
 calandraco
@@ -27773,6 +27900,7 @@ calculareis/Vu2p
 calcularemos/Vi1p
 calcularen/Vu3p
 calculares/Vu2s
+calcularla
 calcularon/Vi3p
 calculará/Vi3s
 calcularán/Vi3p
@@ -27843,6 +27971,7 @@ caldibaldo
 caldillo
 caldo/MSN
 caldos/MPN
+caldosas
 caldoso
 calducho
 calduda
@@ -28627,6 +28756,7 @@ cambizar
 cambizo
 cambiábamos/Vif1p
 cambiáis/Vie2p
+cambiándose
 cambiáramos/Vuf1p
 cambiáremos/Vu1p
 cambiásemos/Vuf1p
@@ -28705,6 +28835,7 @@ cameron
 camerunés
 camerá
 camerístico
+camerún
 cami
 camiar
 camias
@@ -28988,6 +29119,7 @@ canastillero
 canastillo
 canastita
 canasto
+canastos
 canastro
 canaula
 cancamurria
@@ -29394,6 +29526,7 @@ cantaban/Vif3p
 cantabas/Vif2s
 cantabile
 cantable
+cantabria
 cantaclaro
 cantad/Vm2p
 cantada/VdsFS
@@ -30093,6 +30226,7 @@ caramel
 caramelear
 carameleo
 caramelito
+caramelizado
 caramelizar
 caramelo/MSN
 caramelos/MPN
@@ -30176,6 +30310,7 @@ carbonar
 carbonara
 carbonario
 carbonarismo
+carbonatada
 carbonatado
 carbonatar
 carbonato
@@ -30520,6 +30655,8 @@ cariar
 caribe
 caribear
 caribello
+caribeña
+caribeñas
 caribeño
 cariblanco
 caribú
@@ -31328,6 +31465,7 @@ castellanidad
 castellanismo
 castellanista
 castellanización
+castellanizado
 castellanizar
 castellano/MSN
 castellanohablante
@@ -31337,6 +31475,7 @@ castellanía
 castellar
 castellero
 castellonense
+castellón
 casticidad
 casticismo
 casticista
@@ -31535,6 +31674,7 @@ catalogar
 catalpa
 catalufa
 cataluja
+cataluña
 catalán/MSAN
 cataláunico
 cataléctico
@@ -31955,6 +32095,7 @@ cavilosamente
 cavilosidad
 caviloso
 cavitación
+cavite
 cavo/Vie1s
 cavábamos/Vif1p
 caváis/Vie2p
@@ -32909,7 +33050,9 @@ centrismo
 centrista
 centro/MSNVie1s
 centroafricano
+centroamericana
 centroamericano
+centroamérica
 centrobárico
 centrocampista
 centroeuropeo
@@ -33088,6 +33231,7 @@ ceremonias/FPN
 ceremoniero
 ceremonioso
 ceremoniático
+cereque
 cerequeque
 cerero
 cerería
@@ -33289,6 +33433,7 @@ cerval
 cervan
 cervantes
 cervantesco
+cervantina
 cervantino
 cervantismo
 cervantista
@@ -33444,6 +33589,7 @@ cetáceo
 cetárea
 cetís
 cetónico
+ceuta
 ceutí
 ceviche
 cevichero
@@ -34125,6 +34271,8 @@ chatarras/FPN
 chatarrear
 chatarrero
 chatarrería
+chatbot
+chatbots
 chatear
 chateau
 chatedad
@@ -34232,6 +34380,7 @@ cheposo
 chepudo
 cheque/MSN
 chequea
+chequeables
 chequeado
 chequeando
 chequear
@@ -34342,6 +34491,7 @@ chichiguaste
 chichilasa
 chichilo
 chichiltote
+chichimecas
 chichimeco
 chichimora
 chichina
@@ -35349,6 +35499,7 @@ churco
 churdón
 churepo
 churero
+churipo
 churla
 churlo
 churo
@@ -35486,11 +35637,14 @@ cibeleo
 cibelina
 ciber
 cibera
+ciberataque
+ciberataques
 ciberespacio
 cibernauta
 cibernética
 cibernético
 cibernéticos
+ciberseguridad
 cibi
 cibiaca
 cibica
@@ -35706,6 +35860,7 @@ cilleriza
 cillerizo
 cillero
 cillería
+cilíndricas
 cilíndrico
 cima/FSN
 cimacio
@@ -36012,6 +36167,7 @@ circunlocución
 circunloquio
 circunnavegación
 circunnavegar
+circunscribe
 circunscribir
 circunscripción
 circunscripto
@@ -36133,6 +36289,7 @@ citarilla
 citarista
 citarizar
 citaron/Vi3p
+citarse
 citará/Vi3s
 citarán/Vi3p
 citarás/Vi2s
@@ -36623,6 +36780,7 @@ cloche
 clochel
 clon
 clonación
+clonadas
 clonar
 clones
 clonqui
@@ -36742,6 +36900,7 @@ coagulador
 coagulante
 coagular
 coaguloso
+coahuila
 coahuilense
 coaita
 coalescencia
@@ -36965,6 +37124,7 @@ cocidas/FPA
 cocido/MSA
 cocidos/MPA
 cociente
+cociera
 cocimiento
 cocina/FSNVes
 cocinaba/Vifs
@@ -37103,6 +37263,7 @@ codiciosa
 codicioso
 codiciosos
 codicología
+codifica
 codificable
 codificación
 codificada
@@ -37258,7 +37419,9 @@ cognominar
 cognoscente
 cognoscibilidad
 cognoscible
+cognoscitivas
 cognoscitivo
+cogolla
 cogollero
 cogollo
 cogolmar
@@ -37641,6 +37804,7 @@ colega
 colegas
 colegatario
 colegiación
+colegiada
 colegiadamente
 colegiado
 colegial
@@ -37769,6 +37933,7 @@ colilarga
 colilla
 colillas
 colillero
+colima
 colimación
 colimador
 colimar
@@ -37970,6 +38135,7 @@ coloquen/Ve3p
 coloques/Vue2s
 coloquial
 coloquialismo
+coloquialmente
 coloquio
 coloqué/Vi1s
 coloquéis/Vue2p
@@ -38078,6 +38244,7 @@ comadrita
 comadrona
 comadrón
 comal
+comala
 comalecerse
 comalia
 comalido
@@ -38086,6 +38253,7 @@ coman/Ve3p
 comanche
 comanches
 comanda
+comandada
 comandamiento
 comandancia
 comandanta
@@ -38687,6 +38855,7 @@ comparaste/Vi2s
 comparasteis/Vi2p
 comparatismo
 comparatista
+comparativa
 comparativamente
 comparativo
 compare/Ves
@@ -38934,6 +39103,7 @@ competías/Vif2s
 competís/Vie2p
 compi
 compilación
+compilada
 compilador
 compilar
 compilatorio
@@ -39041,13 +39211,16 @@ complejidades/FPN
 complejo/MSAN
 complejos/MPAN
 complementación
+complementan
 complementar
 complementaria/FSA
 complementarias/FPA
 complementariedad
 complementario/MSA
 complementarios/MPA
+complementaron
 complemento
+complementó
 completa/FSAVes
 completaba/Vifs
 completabais/Vif2p
@@ -39072,6 +39245,7 @@ completareis/Vu2p
 completaremos/Vi1p
 completaren/Vu3p
 completares/Vu2s
+completarla
 completaron/Vi3p
 completará/Vi3s
 completarán/Vi3p
@@ -39446,6 +39620,7 @@ comprendían/Vif3p
 comprendías/Vif2s
 comprensibilidad
 comprensible
+comprensibles
 comprensiones/FPN
 comprensiva/FSA
 comprensivas/FPA
@@ -39573,6 +39748,7 @@ comprometimiento
 comprometimos/Vi1p
 comprometiste/Vi2s
 comprometisteis/Vi2p
+comprometiéndose
 comprometiéramos/Vuf1p
 comprometiéremos/Vu1p
 comprometiésemos/Vuf1p
@@ -39667,6 +39843,7 @@ computadoras/FPN
 computadores/MPN
 computadorizar
 computar
+computarizadas
 computarizar
 computista
 compás/MSN
@@ -39745,6 +39922,7 @@ comunicasen/Vuf3p
 comunicases/Vuf2s
 comunicaste/Vi2s
 comunicasteis/Vi2p
+comunicativa
 comunicatividad
 comunicativo
 comunicatorias
@@ -39993,6 +40171,7 @@ conceptualismo
 conceptualista
 conceptualización
 conceptualizar
+conceptualmente
 conceptuar
 conceptuosidad
 conceptuoso
@@ -40027,6 +40206,7 @@ concertador
 concertaje
 concertante
 concertar
+concertaron
 concertina
 concertino
 concertista
@@ -40485,6 +40665,7 @@ condición/FSN
 condidor
 condigno
 condimentación
+condimentado
 condimentar
 condimento
 condimentos
@@ -41304,12 +41485,14 @@ conivalvo
 coniza
 conjetura
 conjeturable
+conjeturado
 conjeturador
 conjetural
 conjeturar
 conjeturas
 conjuez
 conjugable
+conjugaciones
 conjugación
 conjugado
 conjugador
@@ -41342,7 +41525,9 @@ conllevar
 conllorar
 conloar
 conmemorable
+conmemoraciones
 conmemoración
+conmemoran
 conmemorar
 conmemorativa
 conmemorativo
@@ -41463,6 +41648,7 @@ connombre
 connor
 connors
 connosco
+connotaciones
 connotación
 connotado
 connotar
@@ -41641,7 +41827,9 @@ consagrada
 consagrado
 consagramiento
 consagrar
+consagraron
 consagratorio
+consagró
 consanguineidad
 consanguinidad
 consanguíneo
@@ -42143,11 +42331,14 @@ consomé
 consonamiento
 consonancia
 consonante
+consonantes
 consonantismo
 consonantización
 consonantizar
 consonar
+consonántica
 consonántico
+consonánticos
 consorcio
 consorte
 conspicuo
@@ -42264,6 +42455,7 @@ constituirían/Vc3p
 constituirías/Vc2s
 constituiste/Vi2s
 constituisteis/Vi2p
+constitutiva
 constitutivo
 constituya/Ves
 constituyamos/Ve1p
@@ -42438,6 +42630,7 @@ consultares/Vu2s
 consultarlo
 consultarme
 consultaron/Vi3p
+consultarse
 consultará/Vi3s
 consultarán/Vi3p
 consultarás/Vi2s
@@ -42514,6 +42707,7 @@ consumimiento
 consumimos/Vie1p
 consumir/Vn
 consumiremos/Vi1p
+consumirse
 consumirá/Vi3s
 consumirán/Vi3p
 consumirás/Vi2s
@@ -42528,6 +42722,7 @@ consumismo
 consumista
 consumiste/Vi2s
 consumisteis/Vi2p
+consumiéndose
 consumiéramos/Vuf1p
 consumiéremos/Vu1p
 consumiésemos/Vuf1p
@@ -42565,6 +42760,8 @@ contaban/Vif3p
 contabas/Vif2s
 contabilidad/FSN
 contabilidades/FPN
+contabilización
+contabilizado
 contabilizar
 contable
 contables
@@ -42967,6 +43164,8 @@ contestón
 contexto/MSN
 contextos/MPN
 contextual
+contextualizada
+contextualizan
 contextualizar
 contextuar
 contextura
@@ -43311,6 +43510,7 @@ contrapalado
 contrapalanquín
 contrapar
 contrapariente
+contrapartes
 contrapartida
 contrapasamiento
 contrapasar
@@ -43327,6 +43527,7 @@ contrapilastra
 contrapié
 contraplano
 contrapoder
+contrapone
 contraponedor
 contraponer
 contraportada
@@ -43389,6 +43590,7 @@ contraseña/FSN
 contraseñar
 contraseñas/FPN
 contraseño
+contrasta
 contrastable
 contrastante
 contrastar
@@ -44040,6 +44242,7 @@ convivialidad
 conviviente
 convivio
 convivir
+convivían
 conviértete
 convoca/Ves
 convocaba/Vifs
@@ -44127,6 +44330,7 @@ conyúdice
 conífero
 cooficial
 cooficialidad
+cooficializó
 coogan
 cook
 cooke
@@ -44204,12 +44408,14 @@ cooperó/Vi3s
 coopositor
 cooptación
 cooptar
+coord
 coordenada/FSN
 coordenadas/FPN
 coordenado
 coordina
 coordinaciones/FPN
 coordinación/FSN
+coordinada
 coordinadamente
 coordinado
 coordinador/MSN
@@ -44561,6 +44767,7 @@ corditis
 cordobana
 cordobanero
 cordobense
+cordobesa
 cordobán
 cordobés
 cordojo
@@ -44926,6 +45133,7 @@ correspondencia/FSN
 correspondencias/FPN
 corresponder/Vn
 corresponderemos/Vi1p
+corresponderse
 corresponderá/Vi3s
 corresponderán/Vi3p
 corresponderás/Vi2s
@@ -45128,6 +45336,7 @@ corrías/Vif2s
 corrígeme
 corsa
 corsariamente
+corsarias
 corsario
 corsear
 corselete
@@ -45350,6 +45559,8 @@ cosecante
 cosecha/FSN
 cosechador
 cosechadora
+cosechados
+cosechan
 cosechar
 cosechas/FPN
 cosechero
@@ -45436,6 +45647,7 @@ cosmopolitan
 cosmopolitismo
 cosmorama
 cosmos
+cosmovisiones
 cosmovisión
 cosmética
 cosmético
@@ -45685,6 +45897,7 @@ covalente
 covalonga
 covanilla
 covar
+covarrubias
 cove
 covenant
 coventry
@@ -45837,6 +46050,7 @@ crearemos/Vi1p
 crearen/Vu3p
 creares/Vu2s
 crearon/Vi3p
+crearse
 creará/Vi3s
 crearán/Vi3p
 crearás/Vi2s
@@ -45997,6 +46211,7 @@ creosota
 creosotado
 creosotar
 crep
+crepa
 crepería
 crepes
 crepitación
@@ -46056,6 +46271,7 @@ creyese/Vufs
 creyeseis/Vuf2p
 creyesen/Vuf3p
 creyeses/Vuf2s
+creyéndose
 creyéramos/Vuf1p
 creyéremos/Vu1p
 creyésemos/Vuf1p
@@ -46212,6 +46428,7 @@ criollo/MSA
 criollos/MPA
 crioscopia
 crioscopía
+criosfera
 criostato
 crioterapia
 cripta
@@ -46263,6 +46480,7 @@ cristalina
 cristalino
 cristalizable
 cristalización
+cristalizada
 cristalizado
 cristalizar
 cristalografía
@@ -46280,6 +46498,7 @@ cristianego
 cristianería
 cristianesco
 cristianismo
+cristianiza
 cristianización
 cristianizar
 cristiano/MSA
@@ -46534,6 +46753,7 @@ crural
 crusher
 crusoe
 crustáceo
+crustáceos
 cruz
 cruza/Ves
 cruzaba/Vifs
@@ -46657,6 +46877,7 @@ cuaderno/MSN
 cuadernos/MPN
 cuado
 cuadra/FSN
+cuadraban
 cuadrada/FSA
 cuadradamente
 cuadradas/FPA
@@ -46717,6 +46938,7 @@ cuadrupedante
 cuadruplicación
 cuadruplicar
 cuadrángulo
+cuadrática
 cuadrático
 cuadrícula
 cuadrúpede
@@ -46751,6 +46973,7 @@ cualificada
 cualificado
 cualificados
 cualificar
+cualitativamente
 cualitativo
 cualque
 cualquier
@@ -46770,6 +46993,7 @@ cuantificadora
 cuantificar
 cuantimás
 cuantioso
+cuantitativamente
 cuantitativo
 cuantizar
 cuanto
@@ -47389,6 +47613,7 @@ cuitadez
 cuitado
 cuitamiento
 cuitar
+cuitas
 cuitear
 cuitlacoche
 cuitoso
@@ -47449,6 +47674,7 @@ culmen
 culminación
 culminante
 culminar
+culminó
 culo/MSN
 culombio
 culos/MPN
@@ -47538,6 +47764,7 @@ culta
 cultalatiniparla
 cultamente
 cultedad
+culterana
 culteranismo
 culterano
 cultero
@@ -47573,6 +47800,7 @@ cultivaremos/Vi1p
 cultivaren/Vu3p
 cultivares/Vu2s
 cultivaron/Vi3p
+cultivarse
 cultivará/Vi3s
 cultivarán/Vi3p
 cultivarás/Vi2s
@@ -47598,6 +47826,7 @@ cultivo/MSNVie1s
 cultivos/MPN
 cultivábamos/Vif1p
 cultiváis/Vie2p
+cultivándose
 cultiváramos/Vuf1p
 cultiváremos/Vu1p
 cultivásemos/Vuf1p
@@ -47618,6 +47847,7 @@ culturalista
 culturalmente
 culturar
 culturas/FPN
+culture
 cultureta
 culturismo
 culturista
@@ -48165,6 +48395,7 @@ cyrus
 cábala
 cácabo
 cácaro
+cáceres
 cácteo
 cádava
 cádiz
@@ -48235,6 +48466,7 @@ cántica
 cántico
 cánticos
 cánula
+cápita
 cápsula/FSN
 cápsulas/FPN
 cápulo
@@ -49337,10 +49569,12 @@ decimatercia
 decime
 decimero
 decimoctavo
+decimocuarta
 decimocuarto
 decimonono
 decimonoveno
 decimonónico
+decimoquinta
 decimoquinto
 decimos/Vie1p
 decimosexto
@@ -49370,6 +49604,7 @@ decisivas/FPA
 decisivo/MSA
 decisivos/MPA
 decisión/FSN
+decisoria
 decisorio
 decitex
 deciárea
@@ -49431,6 +49666,7 @@ declarasen/Vuf3p
 declarases/Vuf2s
 declaraste/Vi2s
 declarasteis/Vi2p
+declarativas
 declarativo
 declaratoria
 declaratorio
@@ -49448,6 +49684,7 @@ declaré/Vi1s
 declaréis/Vue2p
 declaró/Vi3s
 declinable
+declinaciones
 declinación
 declinante
 declinar
@@ -49471,6 +49708,7 @@ deconstruccionismo
 deconstrucción
 deconstruir
 decor
+decora
 decoraciones/FPN
 decoración/FSN
 decorada/FSA
@@ -49481,6 +49719,7 @@ decoradora
 decorados/MPA
 decorando
 decorar
+decorarse
 decorativismo
 decorativista
 decorativo
@@ -49491,6 +49730,7 @@ decorrimiento
 decorticación
 decorticar
 decrecer
+decrecido
 decreciente
 decrecimiento
 decremento
@@ -49655,6 +49895,7 @@ deducirían/Vc3p
 deducirías/Vc2s
 deductibilidad
 deductible
+deductiva
 deductivo
 deducía/Vifs
 deducíais/Vif2p
@@ -50171,6 +50412,7 @@ delegaciones/FPN
 delegación/FSN
 delegado/MSN
 delegados/MPN
+delegan
 delegar
 delegatario
 delegatorio
@@ -50369,6 +50611,7 @@ demandéis/Vue2p
 demandó/Vi3s
 demanial
 demanio
+demarcaciones
 demarcación
 demarcador
 demarcar
@@ -50418,6 +50661,8 @@ democráticos/MPA
 demodular
 demodé
 demografía
+demográfica
+demográficas
 demográfico
 demoledor
 demoler
@@ -50673,6 +50918,7 @@ denominaremos/Vi1p
 denominaren/Vu3p
 denominares/Vu2s
 denominaron/Vi3p
+denominarse
 denominará/Vi3s
 denominarán/Vi3p
 denominarás/Vi2s
@@ -50717,6 +50963,7 @@ denotación
 denotar
 denotativo
 densa/FSA
+densamente
 densar
 densas/FPA
 dense/Vm3p
@@ -50847,6 +51094,7 @@ deontológico
 depara
 deparador
 deparar
+depararle
 departamental
 departamento/MSN
 departamentos/MPN
@@ -51131,6 +51379,7 @@ derivasen/Vuf3p
 derivases/Vuf2s
 derivaste/Vi2s
 derivasteis/Vi2p
+derivativa
 derivativo
 derive/Ves
 derivemos/Ve1p
@@ -51511,9 +51760,11 @@ desacomodo
 desacompasado
 desacompañamiento
 desacompañar
+desaconseja
 desaconsejable
 desaconsejadamente
 desaconsejado
+desaconsejando
 desaconsejar
 desacoplamiento
 desacoplar
@@ -51530,6 +51781,7 @@ desacotar
 desacoto
 desacralización
 desacralizar
+desacreditaban
 desacreditación
 desacreditado
 desacreditador
@@ -51774,6 +52026,7 @@ desamorrar
 desamortizable
 desamortización
 desamortizador
+desamortizan
 desamortizar
 desamotinarse
 desamparada
@@ -51995,6 +52248,7 @@ desarrollad/Vm2p
 desarrollada/VdsFS
 desarrolladas/VdpFP
 desarrollado/VdsMS
+desarrolladores
 desarrollados/VdpMP
 desarrollamos/Vie1p
 desarrollan/Vie3p
@@ -52038,6 +52292,7 @@ desarrollo/MSNVie1s
 desarrollos/MPN
 desarrollábamos/Vif1p
 desarrolláis/Vie2p
+desarrollándose
 desarrolláramos/Vuf1p
 desarrolláremos/Vu1p
 desarrollásemos/Vuf1p
@@ -52523,6 +52778,7 @@ descaramiento
 descarapelar
 descararse
 descarbonatar
+descarbonización
 descarburación
 descarburar
 descarcañalar
@@ -52962,6 +53218,7 @@ desconectar
 desconecte
 desconectó
 desconexión
+desconfiaba
 desconfiada
 desconfiadamente
 desconfiado
@@ -53170,6 +53427,7 @@ describiremos/Vi1p
 describirla
 describirlo
 describirme
+describirse
 describirá/Vi3s
 describirán/Vi3p
 describirás/Vi2s
@@ -53201,6 +53459,8 @@ descripción/FSN
 descripta/VdsFS
 descriptas/VdpFP
 descriptible
+descriptiva
+descriptivas
 descriptivo
 descripto/VdsMS
 descriptor
@@ -53467,6 +53727,7 @@ desechable
 desechables
 desechadamente
 desechado
+desechando
 desechar
 desecho/MSN
 desechos/MPN
@@ -53650,6 +53911,7 @@ desencabestrar
 desencadena
 desencadenado
 desencadenamiento
+desencadenan
 desencadenante
 desencadenar
 desencadenó
@@ -53847,6 +54109,7 @@ desenviolar
 desenvoltura
 desenvolvedor
 desenvolver
+desenvolverá
 desenvolvimiento
 desenvueltamente
 desenvuelto
@@ -53949,6 +54212,7 @@ desfavor
 desfavorable
 desfavorablemente
 desfavorecer
+desfavorecidas
 desfavorecido
 desfazado
 desfear
@@ -54044,6 +54308,7 @@ desgarreate
 desgarro
 desgarró
 desgarrón
+desgasificación
 desgasificar
 desgastado
 desgastador
@@ -54225,6 +54490,7 @@ deshincar
 deshinchadura
 deshinchar
 deshipotecar
+deshispanización
 deshizo/Vi3s
 deshoja
 deshojador
@@ -54272,6 +54538,7 @@ desháganse
 deshágase
 desi
 desición
+desidentificación
 desideologización
 desideologizar
 desiderable
@@ -54695,6 +54962,7 @@ desmerecedor
 desmerecer
 desmerecimiento
 desmesura
+desmesurada
 desmesuradamente
 desmesurado
 desmesurar
@@ -54709,6 +54977,7 @@ desmineralizar
 desmiramiento
 desmirlado
 desmirriado
+desmitifica
 desmitificación
 desmitificador
 desmitificar
@@ -54760,6 +55029,7 @@ desmote
 desmotivación
 desmotivar
 desmovilización
+desmovilizados
 desmovilizar
 desmoñar
 desmuelado
@@ -55326,6 +55596,7 @@ desperecerse
 desperezarse
 desperezo
 desperfecto
+desperfectos
 desperfilar
 desperfollar
 despernada
@@ -55817,6 +56088,7 @@ desprivar
 desprivatización
 desprivatizar
 despropiar
+desproporcionada
 desproporcionado
 desproporcionar
 desproporción
@@ -56032,8 +56304,12 @@ destiento
 destierro
 destilable
 destilación
+destilada
+destiladas
 destiladera
+destilado
 destilador
+destilados
 destilar
 destilatorio
 destilería
@@ -56043,6 +56319,7 @@ destinadas/FPA
 destinado/MSA
 destinados/MPA
 destinar
+destinaron
 destinatario
 destino/MSN
 destinos/MPN
@@ -56375,6 +56652,7 @@ desvariar
 desvarío
 desvastigar
 desvaído
+desvaídos
 desvaír
 desvedar
 desvelada
@@ -56495,6 +56773,7 @@ deszumar
 desánimo
 desátame
 deséame
+desérticas
 desértico
 desórdenes/MPN
 desús
@@ -56644,6 +56923,7 @@ deterioración
 deteriorado
 deteriorando
 deteriorar
+deterioraría
 deterioro/MSN
 deterioros/MPN
 determina/Ves
@@ -57141,12 +57421,14 @@ dialectalismo
 dialectismo
 dialecto
 dialectología
+dialectos
 dialectólogo
 dialefa
 dialipétalo
 dialisépalo
 dializador
 dializar
+dialogada
 dialogador
 dialogal
 dialogante
@@ -57224,6 +57506,8 @@ diatomáceo
 diatriba
 diatérmano
 diatésico
+diatómica
+diatómico
 diatónicamente
 diatónico
 diatópico
@@ -57438,6 +57722,7 @@ diecinueve
 diecinueveavo
 dieciochavo
 dieciocheno
+dieciochesca
 dieciochesco
 dieciochismo
 dieciochista
@@ -57504,6 +57789,7 @@ diezmilésima
 diezmilésimo
 diezmilímetro
 diezmo
+diezmó
 difamación
 difamado
 difamador
@@ -57563,6 +57849,7 @@ diferencies/Vue2s
 diferencio/Vie1s
 diferenciábamos/Vif1p
 diferenciáis/Vie2p
+diferenciándose
 diferenciáramos/Vuf1p
 diferenciáremos/Vu1p
 diferenciásemos/Vuf1p
@@ -57582,13 +57869,16 @@ dificilmente
 dificulta
 dificultad/FSN
 dificultades/FPN
+dificultado
 dificultador
 dificultar
+dificultaron
 dificultosamente
 dificultoso
 difidencia
 difidente
 difiere
+difieren
 difilo
 difinecer
 difinición
@@ -57669,6 +57959,7 @@ difuntas/FPA
 difuntear
 difunto/MSA
 difuntos/MPA
+difusa
 difusamente
 difusiones/FPN
 difusivo
@@ -57695,6 +57986,7 @@ digest
 digestibilidad
 digestible
 digestir
+digestiva
 digestivo
 digestión
 digesto
@@ -57709,6 +58001,7 @@ digital
 digitales
 digitalina
 digitalización
+digitalizadas
 digitalizar
 digitalmente
 digitar
@@ -57814,6 +58107,7 @@ dilucidar
 dilucidario
 dilución
 diluente
+diluido
 diluir
 dilusivo
 diluvial
@@ -58312,6 +58606,7 @@ discutimos/Vie1p
 discutir/Vn
 discutiremos/Vi1p
 discutirlo
+discutirse
 discutirá/Vi3s
 discutirán/Vi3p
 discutirás/Vi2s
@@ -58370,6 +58665,7 @@ disertación
 disertador
 disertante
 disertar
+disertaron
 diserto
 disestesia
 diseña/Ves
@@ -58541,6 +58837,7 @@ disidir
 disilábico
 disimetría
 disimilación
+disimilando
 disimilar
 disimilitud
 disimula
@@ -58718,6 +59015,7 @@ disparases/Vuf2s
 disparaste/Vi2s
 disparasteis/Vi2p
 disparatadamente
+disparatadas
 disparatado
 disparatador
 disparatar
@@ -58913,6 +59211,7 @@ disquete
 disquetera
 disquisición
 disruptivo
+dista
 distal
 distanasia
 distancia/FSN
@@ -58920,6 +59219,7 @@ distanciado
 distanciador
 distanciamiento
 distanciar
+distanciarse
 distancias/FPN
 distante
 distantemente
@@ -58997,10 +59297,12 @@ distinta/FSA
 distintas/FPA
 distintiva
 distintivo
+distintivos
 distinto/MSA
 distintos/MPA
 distocia
 distonía
+distopía
 distorsionada
 distorsionado
 distorsionador
@@ -59173,6 +59475,7 @@ diu
 diuca
 diucón
 diuresis
+diurna
 diurno
 diurético
 diuturnidad
@@ -59185,6 +59488,7 @@ divagar
 divalente
 divergencia
 divergente
+divergiendo
 divergir
 diversa/FSA
 diversamente
@@ -59193,6 +59497,7 @@ diversidad/FSN
 diversidades/FPN
 diversificación
 diversificar
+diversificó
 diversiforme
 diversion
 diversiones/FPN
@@ -59433,6 +59738,7 @@ divulgable
 divulgación
 divulgador
 divulgar
+divulgaron
 divulgativo
 divya
 diván
@@ -59508,6 +59814,7 @@ doblador
 doblados/VdpMP
 dobladura
 doblaje
+doblajes
 doblamiento
 doblamos/Vie1p
 doblan/Vie3p
@@ -59523,6 +59830,7 @@ doblaremos/Vi1p
 doblaren/Vu3p
 doblares/Vu2s
 doblaron/Vi3p
+doblarse
 doblará/Vi3s
 doblarán/Vi3p
 doblarás/Vi2s
@@ -59581,6 +59889,7 @@ docenas/FPN
 docencia
 doceno
 docente
+docentes
 doceta
 docetismo
 doceñal
@@ -59615,8 +59924,10 @@ doctrinas/FPN
 doctrinero
 doctrino
 docudrama
+documenta
 documentaciones/FPN
 documentación/FSN
+documentada
 documentado
 documental/MSN
 documentales/MPN
@@ -59781,8 +60092,10 @@ dombenitense
 dombo
 domesticable
 domesticación
+domesticadas
 domesticado
 domesticar
+domesticaron
 domesticidad
 domestiquez
 domestiqueza
@@ -60035,6 +60348,7 @@ doran
 dorar
 dorcas
 dorchester
+dore
 doreau
 doreen
 doren
@@ -60562,9 +60876,11 @@ duplicadamente
 duplicado
 duplicados
 duplicar
+duplicaría
 duplicativo
 duplicatura
 duplicidad
+duplicándose
 duplicó
 duplo
 duplografía
@@ -61043,6 +61359,7 @@ eclampsia
 eclecticismo
 eclesial
 eclesiásticamente
+eclesiásticas
 eclesiástico
 eclipsable
 eclipsar
@@ -61119,6 +61436,8 @@ ecualizar
 ecuamente
 ecuanimidad
 ecuante
+ecuatoguineana
+ecuatoguineanas
 ecuatoguineano
 ecuatorial
 ecuatorianismo
@@ -61149,6 +61468,7 @@ edecán
 edema
 edematoso
 eden
+edessa
 edetano
 edgar
 edge
@@ -61160,6 +61480,7 @@ edie
 edificabilidad
 edificable
 edificación
+edificada
 edificador
 edificante
 edificar
@@ -61609,6 +61930,7 @@ ejemplarizante
 ejemplarizar
 ejemplarmente
 ejemplificación
+ejemplifican
 ejemplificar
 ejemplo/MSN
 ejemplos/MPN
@@ -61618,6 +61940,7 @@ ejercemos/Vie1p
 ejercen/Vie3p
 ejercer/Vn
 ejerceremos/Vi1p
+ejercerse
 ejercerá/Vi3s
 ejercerán/Vi3p
 ejercerás/Vi2s
@@ -61825,6 +62148,7 @@ elección/FSN
 electa/VdsFS
 electas/VdpFP
 electivo
+electivos
 electo/VdsMS
 elector
 electorado
@@ -62035,6 +62359,7 @@ elevareis/Vu2p
 elevaremos/Vi1p
 elevaren/Vu3p
 elevares/Vu2s
+elevarlo
 elevaron/Vi3p
 elevarse
 elevará/Vi3s
@@ -62226,6 +62551,7 @@ elocuentemente
 elocutivo
 elogiable
 elogiador
+elogiados
 elogiar
 elogio/MSN
 elogios/MPN
@@ -62286,6 +62612,7 @@ emaciación
 email
 emails
 emana
+emanaciones
 emanación
 emanadero
 emanantismo
@@ -62294,6 +62621,7 @@ emanar
 emanatismo
 emanatista
 emancipación
+emancipadas
 emancipador
 emancipar
 emanuel
@@ -62520,6 +62848,7 @@ emblanquecimiento
 emblema
 emblematizar
 emblemáticamente
+emblemáticas
 emblemático
 embobamiento
 embobar
@@ -62815,6 +63144,7 @@ emigró
 emil
 emile
 emilia
+emilianenses
 emiliano
 emilie
 emilio
@@ -63437,6 +63767,7 @@ emplearemos/Vi1p
 emplearen/Vu3p
 empleares/Vu2s
 emplearon/Vi3p
+emplearse
 empleará/Vi3s
 emplearán/Vi3p
 emplearás/Vi2s
@@ -63486,6 +63817,7 @@ emplástrico
 empobrecedor
 empobrecer
 empobrecimiento
+empoderamiento
 empoderar
 empodrecer
 empolla
@@ -63700,6 +64032,7 @@ empújame
 ems
 emulación
 emulador
+emulan
 emular
 emulativo
 emulgente
@@ -64685,6 +65018,7 @@ encomendamento
 encomendamiento
 encomendamos
 encomendar
+encomendaron
 encomendero
 encomendería
 encomenzamiento
@@ -64905,6 +65239,7 @@ enculturación
 encumbradamente
 encumbrado
 encumbramiento
+encumbrando
 encumbrar
 encunar
 encunetarse
@@ -65053,6 +65388,8 @@ endrogado
 endrogarse
 endulce
 endulcecer
+endulzada
+endulzado
 endulzadura
 endulzamiento
 endulzar
@@ -65068,6 +65405,8 @@ endurecido
 endurecimiento
 enduro
 endécada
+endémica
+endémicas
 endémico
 endíadis
 endócrino
@@ -65076,6 +65415,7 @@ endósmosis
 ene
 enea
 eneal
+eneas
 eneasílabo
 enebral
 enebrina
@@ -65199,6 +65539,7 @@ enfardeladura
 enfardelar
 enfastiar
 enfatización
+enfatizando
 enfatizar
 enfebrecer
 enfebrecido
@@ -65730,7 +66071,10 @@ england
 englandado
 englantado
 english
+englobaba
+englobados
 englobar
+englobó
 englutativo
 englutir
 engobe
@@ -66003,6 +66347,7 @@ enlazable
 enlazador
 enlazadura
 enlazamiento
+enlazan
 enlazar
 enlechar
 enlechuguillado
@@ -66122,6 +66467,7 @@ enmararse
 enmarañador
 enmarañamiento
 enmarañar
+enmarca
 enmarcar
 enmarchitable
 enmarchitar
@@ -66332,6 +66678,7 @@ enrique
 enriquecedor
 enriquecer
 enriquecido
+enriquecieron
 enriquecimiento
 enriqueño
 enriscado
@@ -66406,6 +66753,7 @@ ensalmo
 ensalobrarse
 ensalzador
 ensalzamiento
+ensalzan
 ensalzar
 ensambenitar
 ensamblado
@@ -66415,6 +66763,7 @@ ensamblaje
 ensamblar
 ensamble
 ensancha
+ensanchado
 ensanchador
 ensanchamiento
 ensanchar
@@ -66619,6 +66968,7 @@ ensordamiento
 ensordar
 ensordecedor
 ensordecer
+ensordecidas
 ensordecimiento
 ensortijamiento
 ensortijar
@@ -67171,6 +67521,7 @@ entrecorteza
 entrecostilla
 entrecot
 entrecriarse
+entrecruzadas
 entrecruzamiento
 entrecruzar
 entrecubierta
@@ -67488,6 +67839,7 @@ entrever
 entreverado
 entreverar
 entrevero
+entreverán
 entrevigado
 entrevigar
 entrevista/FSNVes
@@ -67652,12 +68004,14 @@ entérico
 entónces
 enucleación
 enuclear
+enumera
 enumeración
 enumerar
 enumerativo
 enunciación
 enunciado
 enunciar
+enunciativas
 enunciativo
 enuresis
 enurético
@@ -68032,6 +68386,7 @@ eoceno
 eocénico
 eolio
 eolito
+eones
 eosina
 ep
 epa
@@ -68137,6 +68492,7 @@ epistolio
 epistológrafo
 epistémico
 epistólico
+episódica
 episódicamente
 episódico
 epitafio
@@ -68212,6 +68568,7 @@ equimosis
 equino
 equinoccial
 equinoccio
+equinoccios
 equinococo
 equinococosis
 equinodermo
@@ -68244,12 +68601,15 @@ equisetáceo
 equisetíneo
 equitación
 equitador
+equitativa
 equitativamente
 equitativo
+equitativos
 equivale
 equivalencia
 equivalente
 equivalentemente
+equivalentes
 equivaler
 equivoca/Ves
 equivocaba/Vifs
@@ -68393,6 +68753,7 @@ erisipela
 erisipelar
 erisipelatoso
 eritema
+eritrea
 eritreo
 eritroblastosis
 eritrocito
@@ -68723,6 +69084,7 @@ escandalera
 escandalizador
 escandalizar
 escandalizativo
+escandalizó
 escandallar
 escandallo
 escandalo
@@ -68985,6 +69347,7 @@ escifozoo
 escila
 escinco
 escindible
+escindida
 escindir
 escintilación
 escintilador
@@ -68997,6 +69360,7 @@ escita
 esclafar
 esclarea
 esclarecedor
+esclarecen
 esclarecer
 esclarecidamente
 esclarecido
@@ -69009,6 +69373,7 @@ esclavitud/FSN
 esclavitudes/FPN
 esclavización
 esclavizado
+esclavizando
 esclavizar
 esclavo/MSN
 esclavonio
@@ -69876,6 +70241,7 @@ eslabonamiento
 eslabonar
 eslabón
 eslalon
+eslavas
 eslavismo
 eslavista
 eslavo
@@ -70123,6 +70489,7 @@ especializadas/FPA
 especializado/MSA
 especializados/MPA
 especializar
+especializaron
 especializo
 especialmente
 especias/FPN
@@ -70539,6 +70906,9 @@ espolonada
 espolonazo
 espolonear
 espolvorar
+espolvorea
+espolvoreado
+espolvoreados
 espolvorear
 espolvoreo
 espolvorizar
@@ -70748,6 +71118,7 @@ esquivando
 esquivar
 esquivez
 esquiveza
+esquivias
 esquividad
 esquivo
 esquizado
@@ -71731,6 +72102,7 @@ estratego
 estratificación
 estratificar
 estratigrafía
+estratigráfica
 estratigráfico
 estrato
 estratocúmulo
@@ -71929,6 +72301,7 @@ estreñir
 estriación
 estriado
 estriar
+estriba
 estribación
 estribadero
 estribador
@@ -72042,6 +72415,8 @@ estropiezo
 estrucioniforme
 estructura/FSN
 estructuración
+estructurada
+estructurados
 estructural
 estructurales
 estructuralismo
@@ -72324,6 +72699,7 @@ etilo
 etimologista
 etimologizar
 etimología
+etimológica
 etimológicamente
 etimológico
 etimólogo
@@ -72337,6 +72713,7 @@ etiquetado
 etiquetaje
 etiquetar
 etiquetas/FPN
+etiquete
 etiquetero
 etiquez
 etites
@@ -72965,6 +73342,7 @@ excarcelación
 excarcelar
 excautivo
 excava
+excavaban
 excavaciones
 excavación
 excavado
@@ -72978,6 +73356,7 @@ excedentario
 excedente
 exceder
 excedido
+excediese
 excedí
 excelencia/FSN
 excelencias/FPN
@@ -73002,6 +73381,7 @@ exceptar
 exceptivo
 excepto
 exceptuación
+exceptuadas
 exceptuando
 exceptuar
 excerpta
@@ -73218,6 +73598,7 @@ exedra
 exegesis
 exegeta
 exegético
+exenciones
 exención
 exentamente
 exentar
@@ -73245,6 +73626,7 @@ exhausta/FSA
 exhaustación
 exhaustas/FPA
 exhaustiva
+exhaustivamente
 exhaustividad
 exhaustivo
 exhausto/MSA
@@ -73679,6 +74061,7 @@ expertos/MPN
 expiación
 expiar
 expiativo
+expiatoria
 expiatorio
 expilar
 expillo
@@ -73750,6 +74133,7 @@ explicasen/Vuf3p
 explicases/Vuf2s
 explicaste/Vi2s
 explicasteis/Vi2p
+explicativa
 explicativo
 explicitar
 explicitud
@@ -73758,6 +74142,7 @@ explicotear
 explicoteo
 explicábamos/Vif1p
 explicáis/Vie2p
+explicándole
 explicándome/Vg
 explicándonos/Vg
 explicándoos/Vg
@@ -73968,6 +74353,7 @@ exponías/Vif2s
 exportable
 exportaciones/FPN
 exportación/FSN
+exportada
 exportador
 exportar
 exposiciones/FPN
@@ -74284,6 +74670,8 @@ extinguido
 extinguidor
 extinguieron
 extinguir
+extinguirse
+extintas
 extintivo
 extinto
 extintor
@@ -74500,6 +74888,7 @@ extrema/FSA
 extremadamente
 extremadas
 extremado
+extremadura
 extremamente
 extremar
 extremas/FPA
@@ -75468,6 +75857,7 @@ fascinante
 fascinantes
 fascinar
 fascismo
+fascismos
 fascista
 fascistas
 fascistizante
@@ -75723,6 +76113,7 @@ febrícula
 febrífugo
 fecal
 fecha/FSN
+fechada
 fechado
 fechador
 fechar
@@ -75750,6 +76141,7 @@ fedatario
 fedegar
 federaciones/FPN
 federación/FSN
+federados
 federal/MSN
 federales/MPN
 federalismo
@@ -75968,6 +76360,8 @@ fermat
 fermata
 fermentable
 fermentación
+fermentada
+fermentadas
 fermentado
 fermentador
 fermentar
@@ -76692,6 +77086,7 @@ filín
 filípica
 filófago
 filólogo
+filólogos
 filón
 filósofo/MSN
 filósofos/MPN
@@ -77175,6 +77570,7 @@ flama
 flamante
 flambear
 flamboyán
+flameada
 flamear
 flamen
 flamenco
@@ -77295,6 +77691,8 @@ flexibles
 flexional
 flexionar
 flexiones
+flexiva
+flexivas
 flexivo
 flexión
 flexo
@@ -77524,9 +77922,12 @@ flowers
 floyd
 fluctuaciones
 fluctuación
+fluctuado
 fluctuante
 fluctuar
 fluctuoso
+fluctúa
+fluctúe
 flueco
 fluencia
 fluente
@@ -77777,7 +78178,9 @@ fome
 fomenta
 fomentación
 fomentador
+fomentan
 fomentar
+fomente
 fomento
 fomes
 fon
@@ -77790,6 +78193,7 @@ fonda
 fondable
 fondac
 fondado
+fondas
 fondeadero
 fondeado
 fondear
@@ -77805,6 +78209,7 @@ fonducho
 fondue
 fondón
 fonema
+fonemas
 fonemática
 fonemático
 fonendo
@@ -77826,6 +78231,9 @@ fonola
 fonolita
 fonologización
 fonología
+fonológica
+fonológicamente
+fonológicas
 fonológico
 fonometría
 fonomímica
@@ -77851,6 +78259,7 @@ fontegí
 fontículo
 fonébol
 fonética
+fonéticamente
 fonético
 fonógrafo
 fonólogo
@@ -78015,6 +78424,7 @@ formulaba/Vifs
 formulabais/Vif2p
 formulaban/Vif3p
 formulabas/Vif2s
+formulaciones
 formulación
 formulad/Vm2p
 formulada/VdsFS
@@ -78071,6 +78481,7 @@ formuléis/Vue2p
 formuló/Vi3s
 formábamos/Vif1p
 formáis/Vie2p
+formándose
 formáramos/Vuf1p
 formáremos/Vu1p
 formásemos/Vuf1p
@@ -78232,6 +78643,7 @@ forzador
 forzados/MPAVdp
 forzal
 forzamiento
+forzamientos
 forzamos/Vie1p
 forzando/Vg
 forzar/Vn
@@ -78314,6 +78726,7 @@ fosfático
 fosfórico
 fosgeno
 fosilización
+fosilizadas
 fosilizar
 fosilífero
 fosique
@@ -78462,6 +78875,7 @@ fotófobo
 fotógrafa
 fotógrafo/MSN
 fotógrafos/MPN
+fotólisis
 fotómetro
 fotón
 fotónico
@@ -78979,6 +79393,7 @@ fricandó
 fricar
 fricasea
 fricasé
+fricativas
 fricativo
 friccionar
 fricción
@@ -79715,6 +80130,7 @@ funesto
 fung
 fungible
 fungicida
+fungido
 fungiforme
 fungir
 fungistático
@@ -79791,6 +80207,9 @@ fusilero
 fusileros
 fusilería
 fusiles/MPN
+fusional
+fusionante
+fusionantes
 fusionar
 fusiones/FPN
 fusionista
@@ -79926,6 +80345,7 @@ fóculo
 fólder
 fóllame
 fómite
+fónicas
 fónico
 fórceps
 fórfolas
@@ -79997,6 +80417,7 @@ gabrielle
 gabuzo
 gaby
 gabán
+gabón
 gacel
 gacela
 gaceta
@@ -80105,8 +80526,11 @@ galapaguera
 galapatillo
 galapero
 galapo
+galardonada
+galardonado
 galardonador
 galardonar
+galardones
 galardón
 galarifo
 galas/FPN
@@ -80174,9 +80598,11 @@ galibar
 galicado
 galicanismo
 galicano
+galicia
 galiciano
 galicinio
 galicismo
+galicismos
 galicista
 galicoso
 galicursi
@@ -80983,6 +81409,8 @@ gastroenterostomía
 gastroenterólogo
 gastrointestinal
 gastronomía
+gastronómica
+gastronómicas
 gastronómico
 gastropatía
 gastroscopia
@@ -81318,6 +81746,7 @@ generasen/Vuf3p
 generases/Vuf2s
 generaste/Vi2s
 generasteis/Vi2p
+generativa
 generativo
 generatriz
 genere/Ves
@@ -81414,6 +81843,7 @@ genuinas/FPA
 genuino/MSA
 genuinos/MPA
 genulí
+genérica
 genéricamente
 genérico
 genésico
@@ -81456,6 +81886,8 @@ geográficos/MPA
 geogénico
 geogónico
 geoide
+geolectos
+geolocalización
 geología
 geológica
 geológico
@@ -81468,6 +81900,7 @@ geomorfología
 geomorfía
 geomántico
 geométricamente
+geométricas
 geométrico
 geonomía
 geonómico
@@ -81543,6 +81976,7 @@ germinativo
 germinicida
 germán
 germánico
+gerona
 geronimo
 gerontocracia
 gerontología
@@ -81582,6 +82016,7 @@ gesticulante
 gesticular
 gesticuloso
 gestionar
+gestionemos
 gestiones/FPN
 gestión/FSN
 gesto/MSN
@@ -81799,6 +82234,7 @@ giro/MSNVie1s
 girocho
 giroflé
 girola
+girona
 girondino
 gironés
 giros/MPN
@@ -81840,6 +82276,7 @@ give
 givens
 giza
 glabro
+glaciaciones
 glaciación
 glacial
 glacialmente
@@ -81911,6 +82348,7 @@ globalización
 globalizador
 globalizante
 globalizar
+globalmente
 globe
 globero
 globo/MSN
@@ -81943,6 +82381,7 @@ glosa
 glosador
 glosar
 glosario
+glosarios
 glose
 glosemática
 glosilla
@@ -82307,6 +82746,7 @@ gonfaloniero
 gonfalón
 gong
 gongo
+gongorina
 gongorino
 gongorismo
 gongorista
@@ -82546,6 +82986,7 @@ grabareis/Vu2p
 grabaremos/Vi1p
 grabaren/Vu3p
 grabares/Vu2s
+grabarla
 grabarlo
 grabaron/Vi3p
 grabará/Vi3s
@@ -82939,6 +83380,7 @@ gravitacional
 gravitacionales
 gravitación
 gravitar
+gravitatoria
 gravitatorio
 gravoso
 gravídico
@@ -82962,7 +83404,9 @@ grecisco
 grecismo
 grecizar
 greco
+grecolatina
 grecolatino
+grecorromana
 grecorromano
 greda
 gredal
@@ -83239,6 +83683,7 @@ grullero
 grullo
 grumete
 grumo
+grumosa
 grumoso
 grundy
 grunge
@@ -83435,6 +83880,7 @@ guanajada
 guanajeño
 guanajo
 guanajuatense
+guanajuato
 guanana
 guanaquismo
 guanareño
@@ -83997,10 +84443,12 @@ guisantal
 guisante
 guisantes
 guisar
+guisarlo
 guisaso
 guiso
 guisopillo
 guisopo
+guisos
 guisote
 guita
 guitar
@@ -84503,6 +84951,7 @@ hablan/Vie3p
 hablanchín
 hablando/Vg
 hablante
+hablantes
 hablantina
 hablantinoso
 hablantín
@@ -84859,6 +85308,7 @@ hallarla
 hallarlo
 hallarlos
 hallaron/Vi3p
+hallarse
 hallará/Vi3s
 hallarán/Vi3p
 hallarás/Vi2s
@@ -85323,6 +85773,7 @@ heck
 hectiquez
 hectogramo
 hectolitro
+hectopascales
 hector
 hectárea/FSN
 hectáreas/FPN
@@ -85366,6 +85817,7 @@ heladas/FPA
 heladera
 heladero
 heladería
+heladerías
 heladizo
 helado/MSA
 helador
@@ -86021,6 +86473,7 @@ hialino
 hialoideo
 hiante
 hiato
+hiatos
 hibbert
 hibernación
 hibernal
@@ -86117,6 +86570,7 @@ hidrogeológico
 hidrogeólogo
 hidrognosia
 hidrografía
+hidrográficas
 hidrográfico
 hidrolizado
 hidrolizar
@@ -86303,6 +86757,7 @@ hiladizo
 hilado
 hilador
 hiladora
+hilanderas
 hilandero
 hilandería
 hilanza
@@ -86453,6 +86908,7 @@ hipertónico
 hiperventilación
 hiperventilar
 hipervitaminosis
+hipervínculos
 hiperémesis
 hiperónimo
 hipido
@@ -86523,6 +86979,7 @@ hipotecar
 hipotecario
 hipotecas/FPN
 hipotecnia
+hipotecó
 hipotensión
 hipotenso
 hipotenusa
@@ -86641,20 +87098,29 @@ hispanización
 hispanizante
 hispanizar
 hispano/MSA
+hispanoamericana
+hispanoamericanas
 hispanoamericanismo
 hispanoamericano
+hispanoamericanos
+hispanoamérica
 hispanofilia
 hispanofobia
 hispanohablante
+hispanohablantes
 hispanojudío
 hispanomusulmán
 hispanoparlante
+hispanoparlantes
 hispanorromano
 hispanos/MPA
 hispanoárabe
+hispanófila
 hispanófilo
 hispanófobo
 hispir
+hispánica
+hispánicas
 hispánico
 histamina
 histerectomía
@@ -86672,6 +87138,7 @@ historia/FSN
 historiable
 historiado
 historiador/MSN
+historiadora
 historiadores/MPN
 historial/MSN
 historiales/MPN
@@ -87011,6 +87478,7 @@ honorablemente
 honorables
 honoración
 honorar
+honoraria
 honorario/MSN
 honorarios/MPN
 honores/MPN
@@ -87020,6 +87488,7 @@ honorificadamente
 honorificar
 honorificencia
 honoroso
+honoré
 honoríficamente
 honorífico
 honra/Ves
@@ -87509,6 +87978,7 @@ huella/FSN
 huellas/FPN
 huello
 huelo/Vie1s
+huelva
 huelveño
 huemul
 huera
@@ -87522,6 +87992,7 @@ huertano
 huertero
 huerto
 huesa
+huesca
 huesera
 huesero
 huesillo
@@ -88088,7 +88559,9 @@ ibas/Vif2s
 iberio
 iberismo
 ibero
+iberoamericana
 iberoamericano
+iberoamérica
 iberorromance
 iberorrománico
 ibicenco
@@ -88098,7 +88571,9 @@ ibm
 ibn
 ibrahim
 ibuprofeno
+ibérica
 ibérico
+ibéricos
 ibídem
 ibón
 icaco
@@ -88159,7 +88634,10 @@ idalio
 idas/FPNVdp
 idea/FSN
 ideación
+ideada
+ideadas
 ideado
+ideadores
 ideal
 ideales
 idealidad
@@ -88168,6 +88646,7 @@ idealista
 idealistas
 idealización
 idealizador
+idealizados
 idealizar
 idealmente
 idear
@@ -88269,6 +88748,7 @@ idiocia
 idiolecto
 idioma/MSN
 idiomas/MPN
+idiomática
 idiomático
 idios
 idiosincrasia
@@ -88298,6 +88778,7 @@ idénticamente
 idénticas/FPA
 idéntico/MSA
 idénticos/MPA
+idílica
 idílico
 idólatra
 idóneo
@@ -88577,8 +89058,10 @@ ilusivo
 ilusión/FSN
 iluso
 ilusorio
+ilustraba
 ilustraciones/FPN
 ilustración/FSN
+ilustradas
 ilustrado
 ilustrador
 ilustrar
@@ -88714,6 +89197,7 @@ imbricado
 imbricar
 imbuir
 imbunche
+imbuye
 imbécil
 imbéciles
 imbécilmente
@@ -88812,6 +89296,8 @@ impares
 imparisílabo
 impartible
 impartición
+impartida
+impartieron
 impartir
 impasibilidad
 impasible
@@ -88976,12 +89462,16 @@ implantación
 implantado
 implantador
 implantar
+implantarse
 implante/MSN
 implantes/MPN
+implantó
 implar
 implaticable
 implementación
 implementar
+implementara
+implementará
 implemento
 implica/Ves
 implicaba/Vifs
@@ -89046,11 +89536,13 @@ implorador
 implorar
 imploro
 implosionar
+implosiva
 implosivo
 implosión
 implume
 impluvio
 implícitamente
+implícitas
 implícito
 impoluto
 impolítica
@@ -89332,6 +89824,7 @@ imprimieses/Vuf2s
 imprimimos/Vie1p
 imprimir/Vn
 imprimiremos/Vi1p
+imprimirse
 imprimirá/Vi3s
 imprimirán/Vi3p
 imprimirás/Vi2s
@@ -89544,6 +90037,7 @@ ina
 inabarcable
 inabordable
 inacabable
+inacabadas
 inacabado
 inaccesibilidad
 inaccesible
@@ -89582,6 +90076,7 @@ inalterable
 inalterablemente
 inalterado
 inalámbrica
+inalámbricas
 inalámbrico
 inameno
 inamisible
@@ -89707,6 +90202,7 @@ incapaces
 incapacidad/FSN
 incapacidades/FPN
 incapacitación
+incapacitada
 incapacitado
 incapacitante
 incapacitar
@@ -89808,6 +90304,9 @@ incesto
 incestuosamente
 incestuoso
 incheon
+incida
+incide
+inciden
 incidencia/FSN
 incidencias/FPN
 incidental
@@ -89927,6 +90426,7 @@ incluir/Vn
 incluiremos/Vi1p
 incluirlo
 incluirme
+incluirse
 incluirá/Vi3s
 incluirán/Vi3p
 incluirás/Vi2s
@@ -89942,6 +90442,7 @@ incluisteis/Vi2p
 inclusa
 inclusero
 inclusivamente
+inclusivas
 inclusive
 inclusivo
 inclusión
@@ -90175,7 +90676,9 @@ incorporareis/Vu2p
 incorporaremos/Vi1p
 incorporaren/Vu3p
 incorporares/Vu2s
+incorporarla
 incorporaron/Vi3p
+incorporarse
 incorporará/Vi3s
 incorporarán/Vi3p
 incorporarás/Vi2s
@@ -90643,6 +91146,8 @@ indoctrinado
 indoctrinar
 indocubano
 indocumentado
+indoeuropea
+indoeuropeas
 indoeuropeo
 indogermánico
 indoiranio
@@ -90696,6 +91201,7 @@ induciríamos/Vc1p
 inducirían/Vc3p
 inducirías/Vc2s
 inductancia
+inductiva
 inductivo
 inductor
 inducía/Vifs
@@ -90744,6 +91250,9 @@ industriales
 industrialismo
 industrialista
 industrialización
+industrializada
+industrializado
+industrializados
 industrializar
 industriar
 industrias/FPN
@@ -90822,6 +91331,7 @@ inevitable
 inevitablemente
 inevitables
 inexactamente
+inexactas
 inexactitud
 inexacto
 inexcogitable
@@ -90966,6 +91476,7 @@ infido
 infiel
 infieles
 infielmente
+infieren
 infiernillo
 infiernito
 infierno/MSN
@@ -90977,6 +91488,7 @@ infiltraba/Vifs
 infiltrabais/Vif2p
 infiltraban/Vif3p
 infiltrabas/Vif2s
+infiltraciones
 infiltración
 infiltrad/Vm2p
 infiltrada/VdsFS
@@ -91071,7 +91583,9 @@ inflorescencia
 influencia/FSN
 influenciable
 influenciado
+influenciando
 influenciar
+influenciaría
 influencias/FPN
 influente
 influenza
@@ -91208,6 +91722,7 @@ informo/Vie1s
 informulable
 informábamos/Vif1p
 informáis/Vie2p
+informándoles
 informáramos/Vuf1p
 informáremos/Vu1p
 informásemos/Vuf1p
@@ -91311,6 +91826,7 @@ ingenuidad
 ingenuo/MSA
 ingenuos/MPA
 inger
+ingerida
 ingerido
 ingerir
 ingesta
@@ -91421,6 +91937,7 @@ inhale
 inhallable
 inherencia
 inherente
+inherentes
 inhesión
 inhestar
 inhibiciones
@@ -91479,6 +91996,7 @@ iniciaremos/Vi1p
 iniciaren/Vu3p
 iniciares/Vu2s
 iniciaron/Vi3p
+iniciarse
 iniciará/Vi3s
 iniciarán/Vi3p
 iniciarás/Vi2s
@@ -91695,6 +92213,7 @@ innacible
 innata
 innatismo
 innato
+innatos
 innatural
 innavegable
 innecesaria/FSA
@@ -91714,10 +92233,12 @@ innombrable
 innominable
 innominado
 innoto
+innova
 innovaciones/FPN
 innovación/FSN
 innovador
 innovadora
+innovadoras
 innovadores
 innovamiento
 innovar
@@ -91979,7 +92500,9 @@ inserción
 inserir
 inserta
 insertar
+insertas
 inserto
+insertó
 inservible
 inservibles
 inside
@@ -92326,6 +92849,7 @@ instituto/MSN
 institutor
 institutos/MPN
 institutriz
+instituya
 insto
 instridente
 instrucciones/FPN
@@ -92672,9 +93196,11 @@ inter
 interaccionar
 interacciones/FPN
 interacción/FSN
+interactivas
 interactividad
 interactivo
 interactuar
+interactúan
 interamericano
 interandino
 interanual
@@ -92737,6 +93263,7 @@ intercambio/MSNVie1s
 intercambios/MPN
 intercambiábamos/Vif1p
 intercambiáis/Vie2p
+intercambiándose
 intercambiáramos/Vuf1p
 intercambiáremos/Vu1p
 intercambiásemos/Vuf1p
@@ -92744,6 +93271,7 @@ intercambié/Vi1s
 intercambiéis/Vue2p
 intercambió/Vi3s
 interceder
+intercedieron
 intercelular
 intercepción
 interceptación
@@ -92918,6 +93446,7 @@ interfoliar
 interfono
 intergaláctico
 intergeneracional
+interglacial
 interglaciar
 intergubernamental
 intergular
@@ -93097,6 +93626,7 @@ interpretasen/Vuf3p
 interpretases/Vuf2s
 interpretaste/Vi2s
 interpretasteis/Vi2p
+interpretativa
 interpretativamente
 interpretativo
 interprete/Ves
@@ -93143,6 +93673,7 @@ interpón/Vm2s
 interracial
 interregional
 interregno
+interrelaciones
 interrelación
 interroga/Ves
 interrogaba/Vifs
@@ -93436,6 +93967,7 @@ intimismo
 intimista
 intimo
 intitulación
+intitulado
 intitular
 into
 intocable
@@ -93707,6 +94239,7 @@ invasiones/FPN
 invasivo
 invasión/FSN
 invasor
+invasora
 invasores
 invectiva
 invehír
@@ -93797,6 +94330,7 @@ invernalia
 invernar
 invernazo
 invernizo
+inverno
 invernáculo
 inverosimilitud
 inverosímil
@@ -94183,6 +94717,7 @@ ioduro
 ioh
 ion
 iones
+ionizaciones
 ionización
 ionizador
 ionizante
@@ -94281,6 +94816,7 @@ irracionalmente
 irradia
 irradiación
 irradiador
+irradiancia
 irradiar
 irrazonable
 irreal
@@ -94633,6 +95169,7 @@ itunes
 itzaj
 itálica
 itálico
+iusnaturalismo
 iv
 iva
 ivamos
@@ -94888,6 +95425,7 @@ jalifa
 jalifato
 jalifiano
 jalisciense
+jalisco
 jalma
 jalmero
 jalmería
@@ -96288,6 +96826,8 @@ juzgada/VdsFS
 juzgadas/VdpFP
 juzgado/MSNVds
 juzgador
+juzgadora
+juzgadoras
 juzgados/MPNVdp
 juzgaduría
 juzgamiento
@@ -96358,6 +96898,7 @@ jérôme
 jíbaro
 jícama
 jícara
+jícaras
 jícaro
 jínjol
 jíride
@@ -96879,6 +97420,7 @@ labiovelar
 labirinto
 labiérnago
 labor/FSN
+labora
 laborable
 laborador
 laboral
@@ -97108,6 +97650,7 @@ lagunas/FPN
 lagunato
 lagunazo
 lagunear
+lagunera
 lagunero
 lagunerío
 lagunoso
@@ -97763,6 +98306,7 @@ lastiméis/Vue2p
 lastimó/Vi3s
 lasto
 lastra
+lastrados
 lastrar
 lastre
 lastrear
@@ -98325,6 +98869,8 @@ leguas
 legui
 leguleyo
 legumbre
+leguminosa
+leguminosas
 leguminoso
 legítima/FSA
 legítimamente
@@ -98489,6 +99035,7 @@ leonera
 leonero
 leonería
 leones/MPN
+leonesa
 leonesismo
 leonid
 leonie
@@ -98504,6 +99051,7 @@ leopold
 leopoldina
 leopoldo
 leotardo
+lepanto
 lepasil
 lepe
 leperada
@@ -98894,6 +99442,7 @@ liberal
 liberales
 liberalidad
 liberalismo
+liberaliza
 liberalización
 liberalizador
 liberalizar
@@ -99059,6 +99608,7 @@ libro/MSNVie1s
 libros/MPN
 librábamos/Vif1p
 libráis/Vie2p
+librándose
 libráramos/Vuf1p
 libráremos/Vu1p
 librásemos/Vuf1p
@@ -99123,6 +99673,7 @@ licurgo
 licántropo
 lid
 lida
+lidar
 liddy
 lider
 lidera/Ves
@@ -99455,6 +100006,7 @@ limitaremos/Vi1p
 limitaren/Vu3p
 limitares/Vu2s
 limitaron/Vi3p
+limitarse
 limitará/Vi3s
 limitarán/Vi3p
 limitarás/Vi2s
@@ -100174,10 +100726,12 @@ llegué/Vi1s
 lleguéis/Vue2p
 llegábamos/Vif1p
 llegáis/Vie2p
+llegándose
 llegáramos/Vuf1p
 llegáremos/Vu1p
 llegásemos/Vuf1p
 llegó/Vi3s
+lleida
 lleivún
 llena/FSAVes
 llenaba/Vifs
@@ -100695,6 +101249,7 @@ loco/MSN
 locomoción
 locomotor
 locomotora
+locomotoras
 locomotriz
 locomovible
 locomóvil
@@ -100703,6 +101258,7 @@ locrio
 locro
 locuacidad
 locuaz
+locuciones
 locución
 locuela
 locuelo
@@ -100799,6 +101355,7 @@ logrería
 logres/Vue2s
 logro/MSNVie1s
 logros/MPN
+logroño
 logroñés
 lográbamos/Vif1p
 lográis/Vie2p
@@ -100865,6 +101422,7 @@ lomudo
 lon
 lona
 loncha
+lonche
 lonchera
 lonco
 londinense
@@ -101141,6 +101699,7 @@ lucia
 luciaco
 lucian
 luciana
+lucianesca
 lucianesco
 luciano
 lucible
@@ -101276,6 +101835,7 @@ lugartenencia
 lugarteniente
 lugdunense
 luger
+lugo
 lugre
 lugués
 lui
@@ -101518,7 +102078,9 @@ lémur
 léo
 léon
 lépero
+lérida
 lésbico
+léxica
 léxico
 lía/Ves
 lían/Vie3p
@@ -101560,6 +102122,7 @@ lírica/FSA
 líricas/FPA
 lírico/MSA
 líricos/MPA
+lítica
 lítico
 lítotes
 lívido
@@ -101664,6 +102227,7 @@ macehual
 macelo
 maceo
 maceración
+macerado
 maceramiento
 macerar
 macerina
@@ -101849,6 +102413,7 @@ maderamiento
 maderar
 maderas/FPN
 maderero
+madereros
 maderería
 maderista
 madero
@@ -101921,6 +102486,7 @@ madurado
 madurador
 maduramente
 maduramiento
+maduran
 madurando
 madurar
 maduras/FPA
@@ -102144,6 +102710,7 @@ mahleriano
 mahmoud
 mahoma
 mahometano
+mahometanos
 mahometismo
 mahometista
 mahometizar
@@ -102522,6 +103089,7 @@ malik
 malilla
 malin
 malina
+malinas
 malinche
 malinchismo
 malinchista
@@ -102626,6 +103194,7 @@ maltratamiento
 maltratar
 maltrato
 maltraído
+maltrecha
 maltrecho
 maltusianismo
 maltusiano
@@ -103164,6 +103733,7 @@ manifestativo
 manifestemos/Ve1p
 manifestábamos/Vif1p
 manifestáis/Vie2p
+manifestándose
 manifestáramos/Vuf1p
 manifestáremos/Vu1p
 manifestásemos/Vuf1p
@@ -103199,6 +103769,7 @@ manilow
 maniluvio
 maniobra/FSN
 maniobrabilidad
+maniobrada
 maniobrar
 maniobras/FPN
 maniobrero
@@ -103922,6 +104493,7 @@ mariah
 marial
 marian
 mariana
+marianas
 marianista
 marianne
 mariano
@@ -104737,6 +105309,7 @@ maxima
 maximalismo
 maximalista
 maxime
+maximicen
 maximilian
 maximiliano
 maximización
@@ -104802,6 +105375,7 @@ mayoria
 mayoridad
 mayorista
 mayoritaria/FSA
+mayoritariamente
 mayoritarias/FPA
 mayoritario/MSA
 mayoritarios/MPA
@@ -105201,6 +105775,7 @@ meditador
 meditando
 meditar
 meditativo
+mediterránea
 mediterráneo
 medium
 mediática
@@ -105302,6 +105877,7 @@ mejoradas/VdpFP
 mejorado/VdsMS
 mejorados/VdpMP
 mejoramiento
+mejoramientos
 mejoramos/Vie1p
 mejoran/Vie3p
 mejorana
@@ -105414,6 +105990,7 @@ melificar
 melifluamente
 melifluidad
 melifluo
+melilla
 melillense
 meliloto
 melinda
@@ -105585,6 +106162,7 @@ mencionaren/Vu3p
 mencionares/Vu2s
 mencionarlo
 mencionaron/Vi3p
+mencionarse
 mencionará/Vi3s
 mencionarán/Vi3p
 mencionarás/Vi2s
@@ -105921,6 +106499,7 @@ mere
 merece/Ves
 mereced/Vm2p
 merecedor
+merecedoras
 merecemos/Vie1p
 merecen/Vie3p
 merecer/Vn
@@ -106093,6 +106672,7 @@ mesmo
 mesnada
 mesnadero
 mesnadería
+mesoamericanas
 mesoamericano
 mesocarpio
 mesocefalia
@@ -106194,6 +106774,7 @@ metaloterapia
 metalurgia
 metalurgista
 metalífero
+metalúrgica
 metalúrgico
 metamatemática
 metamorfismo
@@ -106390,6 +106971,7 @@ mexicanismo
 mexicanista
 mexicano/MSA
 mexicanos/MPA
+mexicas
 mexico
 mexiquense
 mexiqueño
@@ -106575,6 +107157,7 @@ michina
 michino
 micho
 michoacano
+michoacán
 mick
 mickey
 micky
@@ -106628,6 +107211,7 @@ micrográfico
 micromanipulador
 micromotor
 micrométrico
+micronesia
 micronesio
 micronizar
 microonda
@@ -106752,9 +107336,11 @@ might
 mighty
 migo
 migra
+migraciones
 migración
 migrante
 migrar
+migratoria
 migratorio
 migraña
 migrañas
@@ -107015,6 +107601,7 @@ minimalista
 minimista
 minimización
 minimizador
+minimizamos
 minimizar
 minimo
 minina
@@ -107052,6 +107639,7 @@ minori
 minoridad
 minorista
 minorita
+minoritaria
 minoritario
 minoría/FSN
 minorías/FPN
@@ -107392,6 +107980,7 @@ mitigador
 mitigar
 mitigativo
 mitigatorio
+mitiguen
 mitimae
 mitin
 mitinear
@@ -107433,6 +108022,8 @@ mixomatosis
 mixomiceto
 mixta/FSA
 mixtas/FPA
+mixteca
+mixteco
 mixtela
 mixtificación
 mixtificador
@@ -107583,6 +108174,7 @@ modernez
 modernidad
 modernismo
 modernista
+modernizaciones
 modernización
 modernizador
 modernizar
@@ -107854,6 +108446,7 @@ molejón
 molendero
 moler
 molero
+moles
 molesley
 molesta/FSAVes
 molestaba/Vifs
@@ -108008,6 +108601,7 @@ molturar
 molusco
 molécula/FSN
 moléculas/FPN
+molían
 molón
 mom
 momeador
@@ -108345,6 +108939,7 @@ montañero
 montañesismo
 montañismo
 montañista
+montañosas
 montañoso
 montañés
 monte/MSNVes
@@ -108422,6 +109017,7 @@ monumentalizar
 monumento/MSN
 monumentos/MPN
 monzón
+monzónicas
 monárquicamente
 monárquico
 monásticamente
@@ -108436,6 +109032,7 @@ monóptero
 monóstrofe
 monótona
 monótonamente
+monótonas
 monótono
 monóxido
 monóxilo
@@ -108484,6 +109081,7 @@ moralismo
 moralista
 moralización
 moralizador
+moralizadora
 moralizante
 moralizar
 moralmente
@@ -108610,6 +109208,7 @@ moreliano
 morellano
 morelli
 morello
+morelos
 morena
 morenal
 morenas
@@ -108642,6 +109241,8 @@ morfo
 morfofonología
 morfofonológico
 morfología
+morfológica
+morfológicas
 morfológico
 morfosintaxis
 morfosintáctico
@@ -108696,6 +109297,7 @@ moriríais/Vc2p
 moriríamos/Vc1p
 morirían/Vc3p
 morirías/Vc2s
+morisca
 morisco
 morisma
 morisqueta
@@ -109111,6 +109713,7 @@ movilidad
 movilizaciones/FPN
 movilización/FSN
 movilizado
+movilizando
 movilizar
 movimiento/MSN
 movimientos/MPN
@@ -109225,6 +109828,7 @@ mucosidad
 mucositis
 mucoso
 mucronato
+mucílago
 mud
 muda/FSAVes
 mudaba/Vifs
@@ -109491,6 +110095,8 @@ multimedia
 multimillonaria
 multimillonario
 multimillonarios
+multimodal
+multimodelo
 multinacional
 multinacionales
 multiplataforma
@@ -109669,6 +110275,7 @@ muramos/Ve1p
 murar
 murceguillo
 murceo
+murcia
 murciano
 murciar
 murcielaguina
@@ -110367,6 +110974,7 @@ namaste
 nambira
 name
 nami
+namibia
 namibio
 namorar
 nan
@@ -110418,6 +111026,7 @@ napias
 napier
 napoleon
 napoleón
+napoleónicas
 napoleónico
 napolitana
 napolitano
@@ -110484,15 +111093,19 @@ nariñense
 narn
 narnia
 narra
+narraban
 narrable
 narraciones/FPN
 narración/FSN
+narradas
 narrador/MSN
 narradores/MPN
+narrando
 narrar
 narrativa/FSN
 narrativas/FPN
 narrativo
+narrativos
 narratorio
 narria
 naruse
@@ -110506,6 +111119,7 @@ nasales
 nasalidad
 nasalización
 nasalizar
+nasalizarse
 nasardo
 nascar
 nascencia
@@ -110544,6 +111158,7 @@ natilla
 nation
 national
 nativa/FSA
+nativamente
 nativas/FPA
 natividad
 nativismo
@@ -110686,6 +111301,7 @@ navy
 navícula
 navío
 navíos
+nayarit
 nayarita
 nayuribe
 naz
@@ -110805,6 +111421,7 @@ necesites/Vue2s
 necesito/Vie1s
 necesitábamos/Vif1p
 necesitáis/Vie2p
+necesitándose
 necesitáramos/Vuf1p
 necesitáremos/Vu1p
 necesitás
@@ -110853,6 +111470,7 @@ nefandario
 nefando
 nefariamente
 nefario
+nefastas
 nefasto
 nefelibata
 nefelismo
@@ -111124,6 +111742,7 @@ neonazismo
 neoplasia
 neoplatonicismo
 neoplatonismo
+neoplatónica
 neoplatónico
 neoplásico
 neopositivismo
@@ -111843,6 +112462,7 @@ normalidad/FSN
 normalidades/FPN
 normalista
 normalización
+normalizada
 normalizar
 normalmente
 normamos/Vie1p
@@ -111965,6 +112585,7 @@ notabilidad
 notable
 notablemente
 notables
+notaciones
 notación
 notad/Vm2p
 notada/VdsFS
@@ -112125,6 +112746,7 @@ novelar
 novelas/FPN
 novelero
 novelería
+novelesca
 novelesco
 novelista
 novelizar
@@ -112219,6 +112841,7 @@ nucleón
 nucleótido
 nucléolo
 nuco
+nucú
 nudamente
 nudillo
 nudillos
@@ -112424,6 +113047,8 @@ níscalo
 níspera
 níspero
 níspola
+nítida
+nítidamente
 nítido
 nítrico
 níveo
@@ -112439,12 +113064,14 @@ nóminas/FPN
 nómino
 nórdico
 nóstico
+nótese
 núbil
 núcleo/MSN
 núcleos/MPN
 número/MSN
 números/MPN
 númida
+núremberg
 núñez
 o
 oa
@@ -112455,6 +113082,7 @@ oakley
 oaks
 oasis
 oates
+oaxaca
 oaxaqueño
 obama
 obcecación
@@ -112468,6 +113096,7 @@ obedecemos/Vie1p
 obedecen/Vie3p
 obedecer/Vn
 obedeceremos/Vi1p
+obedecerlas
 obedecerme
 obedecerá/Vi3s
 obedecerán/Vi3p
@@ -112545,6 +113174,7 @@ obiubí
 objeciones/FPN
 objeción/FSN
 objecto
+objeta
 objetable
 objetante
 objetar
@@ -112817,6 +113447,7 @@ obstrucción
 obstructor
 obstruir
 obstruyendo
+obstruyentes
 obstáculo/MSN
 obstáculos/MPN
 obstétrico
@@ -112910,6 +113541,7 @@ ocal
 ocalear
 ocapi
 ocarina
+ocas
 ocasion
 ocasiona/Ves
 ocasionaba/Vifs
@@ -112996,11 +113628,13 @@ oceanicultura
 oceano
 oceanografía
 oceanográfico
+oceanía
 oceanógrafo
 ocelado
 ocelo
 ocelote
 ocena
+oceánicas
 oceánico
 oceánidas
 ochava
@@ -113028,6 +113662,7 @@ ocioso
 ocle
 oclocracia
 ocluir
+oclusivas
 oclusivo
 oclusión
 ocluso
@@ -113059,6 +113694,7 @@ octava/FSA
 octavar
 octavario
 octavas/FPA
+octave
 octavia
 octaviano
 octavilla
@@ -113581,6 +114217,7 @@ ofrecíamos/Vif1p
 ofrecían/Vif3p
 ofrecías/Vif2s
 ofrenda
+ofrendaba
 ofrendar
 ofrendas
 ofrezca/Ves
@@ -113881,6 +114518,7 @@ olopopo
 olor/MSN
 olores/MPN
 olorizar
+olorosa
 olorosar
 oloroso
 olote
@@ -114577,6 +115215,7 @@ orbicular
 orbicularmente
 orbita
 orbital
+orbitan
 orbitando
 orbitar
 orbitario
@@ -114932,7 +115571,9 @@ originareis/Vu2p
 originaremos/Vi1p
 originaren/Vu3p
 originares/Vu2s
+originaria
 originariamente
+originarias
 originario
 originaron/Vi3p
 originará/Vi3s
@@ -115127,6 +115768,8 @@ ortogonal
 ortogonio
 ortogradismo
 ortografía
+ortográfica
+ortográficas
 ortográfico
 ortología
 ortológico
@@ -115157,6 +115800,7 @@ orzuelo
 orábamos/Vif1p
 oráculo
 oráis/Vie2p
+orán
 oráramos/Vuf1p
 oráremos/Vu1p
 orásemos/Vuf1p
@@ -115192,8 +115836,10 @@ osbourne
 oscar
 oscars
 oscense
+oscila
 oscilación
 oscilador
+oscilan
 oscilante
 oscilar
 oscilatorio
@@ -115212,6 +115858,7 @@ oscuras/FPA
 oscurece
 oscurecer
 oscurecerá
+oscurecida
 oscurecido
 oscureciendo
 oscurecimiento
@@ -115258,6 +115905,7 @@ ostensiblemente
 ostensivo
 ostensión
 ostensorio
+ostentaba
 ostentación
 ostentador
 ostentar
@@ -115302,6 +115950,7 @@ ostrífero
 ostrón
 ostugo
 osudo
+osuna
 osuno
 osvaldo
 oswald
@@ -115364,6 +116013,7 @@ otorgareis/Vu2p
 otorgaremos/Vi1p
 otorgaren/Vu3p
 otorgares/Vu2s
+otorgarle
 otorgaron/Vi3p
 otorgará/Vi3s
 otorgarán/Vi3p
@@ -115391,6 +116041,8 @@ otorgué/Vi1s
 otorguéis/Vue2p
 otorgábamos/Vif1p
 otorgáis/Vie2p
+otorgándole
+otorgándoles
 otorgáramos/Vuf1p
 otorgáremos/Vu1p
 otorgásemos/Vuf1p
@@ -115465,6 +116117,7 @@ ovetense
 ovicida
 ovidiano
 oviducto
+oviedo
 ovil
 ovillar
 ovillejo
@@ -115514,6 +116167,7 @@ oxigenado
 oxigenar
 oxigeno
 oxigonio
+oxigénica
 oximel
 oximiel
 oxipétalo
@@ -115662,6 +116316,7 @@ pacific
 pacifica
 pacificación
 pacificador
+pacificadora
 pacificadores
 pacificar
 pacifico
@@ -115678,6 +116333,7 @@ pacora
 pacota
 pacotilla
 pacotillero
+pactaban
 pactado
 pactar
 pactismo
@@ -116066,6 +116722,8 @@ palense
 palente
 palentino
 paleoceno
+paleoclimatólogos
+paleoclimática
 paleocristiano
 paleofitopatología
 paleografía
@@ -116441,6 +117099,7 @@ pangue
 panguero
 panhelenismo
 panhelénico
+panhispánica
 panhispánico
 paniaguado
 panico
@@ -116572,6 +117231,7 @@ papalina
 papalino
 papalisa
 papalmente
+papalo
 papalomayo
 papalota
 papalote
@@ -116749,6 +117409,7 @@ paradojas/FPN
 paradojo
 parador
 parados/MPAVdp
+paradójicamente
 paradójico
 paradón
 paraestatal
@@ -117226,7 +117887,9 @@ parnell
 parné
 paro/MSNVie1s
 parodia
+parodiada
 parodiador
+parodiando
 parodiar
 parodista
 parola
@@ -117997,12 +118660,14 @@ patees/Vue2s
 patel
 patena
 patencia
+patentada
 patentado
 patentar
 patente/FSN
 patentemente
 patentes/FPN
 patentizar
+patentó
 pateo/Vie1s
 patera
 paterfamilias
@@ -118144,6 +118809,7 @@ patronero
 patrones/MPN
 patronil
 patrono
+patronos
 patronímico
 patrulla/FSN
 patrullaje
@@ -118369,6 +119035,8 @@ pecadores/MPN
 pecadorizo
 pecados/MPN
 pecaminoso
+pecana
+pecanas
 pecante
 pecar
 pecarí
@@ -118454,6 +119122,7 @@ pedacito
 pedacitos
 pedagogo
 pedagogía
+pedagógica
 pedagógicamente
 pedagógico
 pedal
@@ -118766,6 +119435,7 @@ pelambrera
 pelambrero
 pelamen
 pelamesa
+pelan
 pelanas
 pelando
 pelandusca
@@ -119022,6 +119692,7 @@ penalista
 penalización
 penalizador
 penalizar
+penalizó
 penalmente
 penalti
 penante
@@ -119031,6 +119702,7 @@ penates
 penca
 pencada
 pencal
+pencas
 pencazal
 pencazo
 penco
@@ -119285,6 +119957,7 @@ penélope
 penígero
 península/FSN
 penínsulas/FPN
+penúltima
 penúltimo
 peonada
 peonaje
@@ -119384,6 +120057,7 @@ percance
 percanzar
 percatación
 percatado
+percatan
 percatar
 percaté
 percebe
@@ -119627,6 +120301,7 @@ perdura
 perdurabilidad
 perdurable
 perdurablemente
+perdurables
 perduración
 perdurar
 perdurará
@@ -119861,6 +120536,7 @@ peritonitis
 perizoma
 periódica
 periódicamente
+periódicas
 periódico/MSN
 periódicos/MPN
 perjudica/Ves
@@ -120285,6 +120961,7 @@ persiguiésemos/Vuf1p
 persiguió/Vi3s
 persigáis/Vue2p
 persiste
+persisten
 persistencia
 persistente
 persistentes
@@ -120304,6 +120981,7 @@ personalismo
 personalista
 personalizada
 personalizado
+personalizados
 personalizar
 personalmente
 personalísimo
@@ -121689,6 +122367,7 @@ piquiña
 piqué/Vi1s
 piquéis/Vue2p
 piquémonos/Vm1p
+piquín
 pira
 pirado
 piragua
@@ -122088,6 +122767,7 @@ piñoncillo
 piñonear
 piñoneo
 piñonero
+piñones
 piñuela
 piñuelo
 piñufla
@@ -122243,6 +122923,7 @@ planicie
 planicies
 planificaciones/FPN
 planificación/FSN
+planificadas
 planificado
 planificador
 planificando
@@ -122396,9 +123077,12 @@ plasenciano
 plasentino
 plasma
 plasmación
+plasmada
+plasmadas
 plasmador
 plasmar
 plasmático
+plasmó
 plasta
 plaste
 plastecer
@@ -122410,6 +123094,8 @@ plastificación
 plastificado
 plastificar
 plastilina
+plasto
+plastos
 plastrón
 plata/FSN
 platabanda
@@ -122707,6 +123393,7 @@ poa
 pobeda
 poblacho
 poblacion
+poblacional
 poblaciones/FPN
 población/FSN
 poblada
@@ -122715,6 +123402,7 @@ poblador
 pobladores
 poblados/MPN
 poblamiento
+poblanas
 poblano
 poblar
 poblazo
@@ -122753,6 +123441,7 @@ pocholo
 pochotal
 pochote
 pochotero
+pochotl
 pocilga
 pocillero
 pocillo
@@ -122864,12 +123553,14 @@ poeta
 poetar
 poetas
 poetastro
+poetastros
 poetisa
 poetización
 poetizar
 poetría
 pogo
 pogromo
+pohnpei
 point
 points
 poiquilotermia
@@ -122964,6 +123655,7 @@ polifarmacia
 polifonemático
 polifonía
 polifásico
+polifónica
 polifónico
 poligalia
 poligaláceo
@@ -123288,6 +123980,7 @@ ponte/Vm2s
 ponteadero
 pontear
 pontederiáceo
+pontevedra
 pontevedrés
 pontezuela
 pontezuelo
@@ -123723,10 +124416,12 @@ poseas/Vue2s
 posee/Ves
 poseed/Vm2p
 poseedor
+poseedora
 poseemos/Vie1p
 poseen/Vie3p
 poseer/Vn
 poseeremos/Vi1p
+poseerlo
 poseerá/Vi3s
 poseerán/Vi3p
 poseerás/Vi2s
@@ -123797,7 +124492,9 @@ posibilidad/FSN
 posibilidades/FPN
 posibilismo
 posibilista
+posibilitan
 posibilitar
+posibilitaron
 posible
 posiblemente
 posibles
@@ -123923,7 +124620,9 @@ postrimero
 postrimería
 postromántico
 posts/MPN
+postula
 postulación
+postulada
 postulado
 postulador
 postulanta
@@ -124024,6 +124723,7 @@ pow
 powell
 power
 powers
+pox
 poya
 poyal
 poyar
@@ -124124,6 +124824,7 @@ praga
 pragmatismo
 pragmatista
 pragmática
+pragmáticamente
 pragmático
 praguense
 prairie
@@ -124180,6 +124881,8 @@ precedencia
 precedente/MSN
 precedentes/MPN
 preceder
+precedido
+precediendo
 precelente
 precepción
 preceptista
@@ -124215,6 +124918,7 @@ preciosos/MPA
 preciosura
 precious
 precipicio
+precipitaciones
 precipitación
 precipitada
 precipitadamente
@@ -124299,6 +125003,7 @@ preclásico
 precocidad
 precocinado
 precognición
+precolombina
 precolombino
 preconcebido
 preconcebir
@@ -124379,6 +125084,7 @@ predichos/VdpMP
 prediciendo/Vg
 predictibilidad
 predictible
+predictiva
 predictor
 prediga/Ves
 predigamos/Ve1p
@@ -124424,6 +125130,7 @@ predirías/Vc2s
 predisponer
 predisposición
 predispuesto
+predomina
 predominación
 predominancia
 predominante
@@ -124434,6 +125141,7 @@ predorsal
 predorso
 preelegir
 preeminencia
+preeminencias
 preeminente
 preescolar
 preestablecido
@@ -124620,6 +125328,8 @@ pregúnteme
 pregúntenle
 pregúnteselo
 prehelénico
+prehispánica
+prehispánicas
 prehispánico
 prehistoria
 prehistórico
@@ -124669,9 +125379,11 @@ premeditado
 premeditar
 premenstrual
 premia
+premiaban
 premiación
 premiado
 premiador
+premiados
 premiar
 premidera
 premier
@@ -124968,6 +125680,7 @@ preponderante
 preponderar
 preponer
 preposicional
+preposiciones
 preposición
 prepositivo
 prepositura
@@ -124991,6 +125704,7 @@ prerrafaelista
 prerrafaelita
 prerrequisito
 prerrogativa
+prerromanas
 prerromance
 prerromano
 prerromanticismo
@@ -125020,8 +125734,11 @@ prescindir
 prescito
 prescott
 prescribir
+prescripciones
 prescripción
 prescriptible
+prescriptiva
+prescriptivas
 prescriptivo
 prescripto
 prescrito
@@ -125195,6 +125912,7 @@ preservareis/Vu2p
 preservaremos/Vi1p
 preservaren/Vu3p
 preservares/Vu2s
+preservarla
 preservaron/Vi3p
 preservará/Vi3s
 preservarán/Vi3p
@@ -125651,6 +126369,7 @@ prevaleciente
 prevalencia
 prevalente
 prevaler
+prevalían
 prevaricación
 prevaricador
 prevaricar
@@ -125862,6 +126581,7 @@ primogenitura
 primogénito
 primor
 primordial
+primordialmente
 primordio
 primorear
 primorosamente
@@ -125919,10 +126639,14 @@ prioral
 priorato
 priorazgo
 prioresa
+priori
 prioridad/FSN
 prioridades/FPN
+prioritarias
 prioritario
 prioritarios
+priorizan
+priorizando
 priorizar
 prioste
 prisa/FSN
@@ -125969,6 +126693,7 @@ privativo
 privatizaciones/FPN
 privatización/FSN
 privatizador
+privatizando
 privatizar
 privilegiada/FSA
 privilegiadamente
@@ -125983,6 +126708,7 @@ prix
 priya
 pro
 proa
+proactiva
 proal
 probaba/Vifs
 probabais/Vif2p
@@ -125992,6 +126718,7 @@ probabilidad/FSN
 probabilidades/FPN
 probabilismo
 probabilista
+probabilística
 probable
 probablemente
 probables
@@ -126270,6 +126997,7 @@ proclaméis/Vue2p
 proclamó/Vi3s
 proclisis
 proclive
+proclives
 proclividad
 proclítico
 proco
@@ -126777,12 +127505,14 @@ proletario
 proletarización
 proletarizar
 proliferación
+proliferado
 proliferante
 proliferar
 prolijamente
 prolijear
 prolijidad
 prolijo
+prologadas
 prologal
 prologar
 prologuista
@@ -126997,6 +127727,7 @@ promovíais/Vif2p
 promovíamos/Vif1p
 promovían/Vif3p
 promovías/Vif2s
+prompts
 promueva/Ves
 promuevan/Ve3p
 promuevas/Vue2s
@@ -127015,6 +127746,7 @@ pronación
 pronaos
 prono
 pronombre
+pronombres
 pronominado
 pronominal
 pronosticación
@@ -127032,6 +127764,7 @@ pronunciabais/Vif2p
 pronunciaban/Vif3p
 pronunciabas/Vif2s
 pronunciable
+pronunciaciones
 pronunciación
 pronunciad/Vm2p
 pronunciada/FSAVds
@@ -127108,6 +127841,7 @@ propartida
 propasar
 propedéutica
 propedéutico
+propende
 propender
 propensa
 propensamente
@@ -127301,6 +128035,7 @@ propuesta/FSNVds
 propuestas/FPNVdp
 propuesto/VdsMS
 propuestos/VdpMP
+propugnaban
 propugnación
 propugnador
 propugnar
@@ -127605,6 +128340,7 @@ protejas/Vue2s
 protejo/Vie1s
 protejáis/Vue2p
 proteo
+proterozoico
 protervamente
 protervia
 protervidad
@@ -128347,6 +129083,7 @@ pudio
 pudir
 pudiste/Vi2s
 pudisteis/Vi2p
+pudiéndose
 pudiéramos/Vuf1p
 pudiéremos/Vu1p
 pudiésemos/Vuf1p
@@ -128595,6 +129332,7 @@ pululación
 pulular
 pulverizable
 pulverización
+pulverizada
 pulverizador
 pulverizar
 pulverulento
@@ -128754,6 +129492,7 @@ purificatorio
 purina
 purismo
 purista
+puristas
 puritana
 puritanismo
 puritano
@@ -128917,6 +129656,7 @@ páncreas
 pánfilo
 pánico/MSN
 pánicos/MPN
+pápalo
 páparo
 pápiro
 páprika
@@ -129085,6 +129825,8 @@ póster
 pósteramente
 pósters
 póstula
+póstumamente
+póstumas
 póstumo
 púa
 púas
@@ -129513,6 +130255,7 @@ querva
 queráis/Vue2p
 queréis/Vie2p
 querés
+querétaro
 quería/Vifs
 queríais/Vif2p
 queríamos/Vif1p
@@ -129673,6 +130416,7 @@ quimica
 quimificación
 quimificar
 quimio
+quimiosíntesis
 quimioterapia
 quimo
 quimono
@@ -130192,6 +130936,7 @@ radial
 radiante
 radiar
 radiata
+radiativo
 radica
 radicación
 radical
@@ -131154,6 +131899,7 @@ reanimar
 reanuda
 reanudación
 reanudar
+reanudó
 reaparecer
 reapareció
 reaparición
@@ -131201,6 +131947,7 @@ rebane
 rebanear
 rebasadero
 rebasar
+rebasó
 rebatar
 rebate
 rebatible
@@ -131222,6 +131969,7 @@ rebeco
 rebekah
 rebel
 rebela
+rebelan
 rebelar
 rebelarse
 rebelde
@@ -131284,6 +132032,7 @@ rebotiga
 rebotín
 rebotó
 rebotón
+rebozada
 rebozar
 rebozo
 rebramar
@@ -131347,6 +132096,7 @@ recalcar
 recalce
 recalcitrante
 recalcitrar
+recalentado
 recalentamiento
 recalentar
 recalentón
@@ -131403,6 +132153,7 @@ recaudamiento
 recaudando
 recaudanza
 recaudar
+recaudarse
 recaudatorio
 recaudero
 recaudería
@@ -131455,6 +132206,7 @@ recercador
 recercar
 reces/Vue2s
 recesar
+recesiones
 recesivo
 recesión
 receso
@@ -131866,6 +132618,7 @@ recolado
 recolar
 recolección
 recolecta
+recolectadas
 recolectado
 recolectando
 recolectar
@@ -132116,8 +132869,10 @@ reconversión
 reconvertir
 reconócelo
 recopilación
+recopiladas
 recopilado
 recopilador
+recopilan
 recopilando
 recopilar
 recopilatorio
@@ -132305,6 +133060,7 @@ rectamente
 rectangular
 rectar
 rectas/FPN
+rectificaba
 rectificable
 rectificación
 rectificador
@@ -132487,6 +133243,7 @@ recurríamos/Vif1p
 recurrían/Vif3p
 recurrías/Vif2s
 recurrís/Vie2p
+recursiva
 recursividad
 recursivo
 recurso/MSN
@@ -132636,6 +133393,7 @@ rediós
 redmond
 redoblado
 redobladura
+redoblajes
 redoblamiento
 redoblante
 redoblar
@@ -132697,6 +133455,7 @@ reducimos/Vie1p
 reducir/Vn
 reduciremos/Vi1p
 reducirlo
+reducirse
 reducirá/Vi3s
 reducirán/Vi3p
 reducirás/Vi2s
@@ -132756,7 +133515,9 @@ reedición
 reedificación
 reedificador
 reedificar
+reeditada
 reeditar
+reeditaron
 reeducación
 reeducar
 reelaboración
@@ -132771,6 +133532,7 @@ reembarque
 reembolsable
 reembolsar
 reembolso
+reemite
 reemplace/Ves
 reemplacemos/Ve1p
 reemplacen/Ve3p
@@ -132862,6 +133624,7 @@ reestrenar
 reestreno
 reestructuración
 reestructurar
+reestructuró
 reevaluar
 reeve
 reeves
@@ -133121,6 +133884,7 @@ reformativo
 reformatorio
 reformismo
 reformista
+reformó
 reforzaba/Vifs
 reforzabais/Vif2p
 reforzaban/Vif3p
@@ -133176,6 +133940,7 @@ refracto
 refractor
 refractómetro
 refranero
+refranes
 refranesco
 refrangibilidad
 refrangible
@@ -133384,8 +134149,10 @@ regeneración
 regenerador
 regenerar
 regenerativo
+regeneren
 regent
 regenta
+regentado
 regentar
 regente
 regentear
@@ -133421,6 +134188,7 @@ regionario
 regiones/FPN
 regir/Vn
 regiremos/Vi1p
+regirse
 regirá/Vi3s
 regirán/Vi3p
 regirás/Vi2s
@@ -133645,6 +134413,7 @@ regulareis/Vu2p
 regularemos/Vi1p
 regularen/Vu3p
 regulares/Vu2s
+regularice
 regularidad
 regularización
 regularizador
@@ -133669,6 +134438,7 @@ regulases/Vuf2s
 regulaste/Vi2s
 regulasteis/Vi2p
 regulativo
+regulatorias
 regule/Ves
 regulemos/Ve1p
 regulen/Ve3p
@@ -133770,6 +134540,7 @@ reimportar
 reimpresión
 reimpreso
 reimprimir
+reimprimió
 reina
 reinado
 reinador
@@ -133803,6 +134574,8 @@ reintegrable
 reintegración
 reintegrar
 reintegro
+reinventar
+reinventaron
 reinversión
 reir
 reiremos/Vi1p
@@ -134008,7 +134781,10 @@ relanciado
 relanzamiento
 relanzar
 relapso
+relata
 relatador
+relatan
+relatando
 relatar
 relativa/FSA
 relativamente
@@ -134046,6 +134822,8 @@ relevar
 relevista
 relevo/MSN
 relevos/MPN
+relexicalizada
+relexicalizadas
 relicario
 relicto
 relievar
@@ -134195,10 +134973,12 @@ remanso
 remar
 remarcar
 remasa
+remasterización
 rematadamente
 rematado
 rematador
 rematamiento
+rematan
 rematante
 rematar
 remate/MSN
@@ -134435,6 +135215,7 @@ removed/Vm2p
 removemos/Vie1p
 remover/Vn
 removeremos/Vi1p
+removerse
 removerá/Vi3s
 removerán/Vi3p
 removerás/Vi2s
@@ -134514,6 +135295,7 @@ ren
 rena
 renace
 renacentista
+renacentistas
 renacer
 renacido
 renacimiento
@@ -135071,6 +135853,7 @@ repetirían/Vc3p
 repetirías/Vc2s
 repetiste/Vi2s
 repetisteis/Vi2p
+repetitivas
 repetitividad
 repetitivo
 repetí/Vi1s
@@ -135148,6 +135931,7 @@ repletas/FPA
 repleto/MSA
 repletos/MPA
 replica
+replicaban
 replicación
 replicador
 replicantes
@@ -135306,6 +136090,7 @@ representaremos/Vi1p
 representaren/Vu3p
 representares/Vu2s
 representaron/Vi3p
+representarse
 representará/Vi3s
 representarán/Vi3p
 representarás/Vi2s
@@ -135973,6 +136758,8 @@ resignado
 resignar
 resignatario
 resiliencia
+resiliente
+resilientes
 resina
 resinación
 resinar
@@ -136480,8 +137267,10 @@ responsable
 responsablemente
 responsables
 responsar
+response
 responsear
 responseo
+responses
 responsiva
 responsivo
 responsión
@@ -136602,10 +137391,12 @@ restregón
 restribar
 restricciones/FPN
 restricción/FSN
+restrictiva
 restrictivamente
 restrictivo
 restricto
 restringa
+restringe
 restringente
 restringible
 restringida/FSA
@@ -137098,6 +137889,7 @@ retornar
 retornelo
 retorno/MSN
 retornos/MPN
+retornó
 retorromance
 retorromano
 retorrománico
@@ -137200,6 +137992,7 @@ retraséis/Vue2p
 retrasó/Vi3s
 retratable
 retratación
+retratado
 retratador
 retratar
 retratería
@@ -137226,7 +138019,9 @@ retro
 retroacción
 retroactividad
 retroactivo
+retroalimentaciones
 retroalimentación
+retroalimentador
 retrocar
 retrocarga
 retroceda/Ves
@@ -137806,6 +138601,7 @@ revolucionaria/FSA
 revolucionarias/FPA
 revolucionario/MSA
 revolucionarios/MPA
+revolucionaron
 revoluciones/FPN
 revolución/FSN
 revoluco
@@ -138217,6 +139013,7 @@ rilar
 riley
 rim
 rima
+rimado
 rimador
 rimar
 rimas
@@ -138258,6 +139055,7 @@ rindiese/Vufs
 rindieseis/Vuf2p
 rindiesen/Vuf3p
 rindieses/Vuf2s
+rindiéndole
 rindiéramos/Vuf1p
 rindiéremos/Vu1p
 rindiésemos/Vuf1p
@@ -138376,6 +139174,7 @@ riva
 rival
 rivales
 rivalidad
+rivalizada
 rivalizar
 river
 rivera
@@ -138780,6 +139579,7 @@ rodillazo
 rodillera
 rodillero
 rodillo
+rodillos
 rodilludo
 rodio
 rodiota
@@ -138943,6 +139743,7 @@ romanceador
 romancear
 romancerista
 romancero
+romanceros
 romances/MPN
 romancesco
 romanche
@@ -138950,6 +139751,7 @@ romancillo
 romancista
 romancístico
 romanear
+romanen
 romanense
 romaneo
 romanero
@@ -139135,6 +139937,7 @@ rondeña
 rondeño
 rondinear
 rondiz
+rondo
 rondín
 rondís
 rondó
@@ -139162,6 +139965,7 @@ ronzal
 ronzar
 ronzuela
 ronzuella
+roo
 room
 rooney
 roosevelt
@@ -139190,6 +139994,7 @@ roqueta
 roquete
 roqueño
 roqués
+roraima
 rorante
 rorar
 rorcual
@@ -139545,6 +140350,7 @@ rujiada
 rujiar
 rula
 rular
+rule
 rulemán
 rulero
 ruleta
@@ -139791,6 +140597,7 @@ rútilo
 s
 sa
 saab
+saadí
 sab
 saba
 sabacuante
@@ -140351,6 +141158,7 @@ sainetesco
 sainetista
 saint
 saints
+saipán
 saito
 saiyajin
 saja
@@ -140633,6 +141441,7 @@ salones/MPN
 saloon
 salpa
 salpica
+salpicada
 salpicadera
 salpicadero
 salpicado
@@ -141026,6 +141835,7 @@ samoano
 samosateno
 samosatense
 samotana
+samotracia
 samotracio
 samovar
 samoyedo
@@ -141058,6 +141868,7 @@ samuráis
 samán
 san
 sana/FSA
+sanaba
 sanable
 sanabrés
 sanación
@@ -141339,6 +142150,7 @@ santalucía
 santaláceo
 santamente
 santana
+santander
 santandereano
 santanderiense
 santanderino
@@ -141626,6 +142438,7 @@ satinadora
 satinar
 satiriasis
 satirio
+satiriza
 satirizante
 satirizar
 satirión
@@ -141718,7 +142531,9 @@ satélite/MSN
 satélites/MPN
 satén
 satín
+satírica
 satíricamente
+satíricas
 satírico
 sauce
 sauceda
@@ -141785,6 +142600,7 @@ sayugo
 sayuguina
 sayón
 saz
+sazonada
 sazonadamente
 sazonado
 sazonador
@@ -141955,6 +142771,7 @@ seccion
 seccionador
 seccionar
 secciones/FPN
+seccionó
 sección/FSN
 sece
 seceno
@@ -142660,6 +143477,7 @@ sempervirente
 sempiterna
 sempiternamente
 sempiterno
+semporna
 semáforo
 semáforos
 semántica
@@ -143059,6 +143877,7 @@ sereno/MSN
 serenos/MPN
 serení
 serenísimo
+sereque
 seres/MPN
 seresere
 serete
@@ -143129,6 +143948,7 @@ serpa
 serpear
 serpentaria
 serpentario
+serpenteada
 serpenteado
 serpentear
 serpenteo
@@ -143283,6 +144103,7 @@ sesgadura
 sesgamente
 sesgar
 sesgo
+sesgos
 sesion
 sesionar
 sesiones/FPN
@@ -143686,6 +144507,7 @@ siberiano
 sibil
 sibila
 sibilante
+sibilantes
 sibilino
 sibilítico
 sibley
@@ -144007,6 +144829,7 @@ silente
 silepsis
 silero
 silería
+silesia
 silesiano
 silesio
 silfo
@@ -144044,6 +144867,7 @@ silogismo
 silogizar
 silogístico
 silonia
+silos
 silueta
 siluetar
 siluetear
@@ -144063,6 +144887,7 @@ silvio
 silvoso
 silvático
 silvícola
+silábica
 silábico
 silíceo
 silícico
@@ -144144,6 +144969,8 @@ simplicísimo
 simplificable
 simplificación
 simplificador
+simplifican
+simplificando
 simplificar
 simplismo
 simplista
@@ -144233,6 +145060,7 @@ sinagoga
 sinalagmático
 sinalefa
 sinalefar
+sinaloa
 sinaloense
 sinamay
 sinamayera
@@ -144361,12 +145189,14 @@ sinsubstancia
 sinsustancia
 sinsépalo
 sintagma
+sintagmática
 sintagmático
 sintamos/Ve1p
 sintasol
 sintaxis
 sinterización
 sinterizar
+sintetiza
 sintetizable
 sintetizador
 sintetizar
@@ -144405,6 +145235,8 @@ sintonizar
 sintonía
 sintoísmo
 sintoísta
+sintáctica
+sintácticas
 sintáctico
 sintáis/Vue2p
 sintámonos/Vm1p
@@ -144440,6 +145272,7 @@ sinérgico
 sinó
 sinódico
 sinólogo
+sinónimas
 sinónimo
 sinópico
 sinóptico
@@ -144561,6 +145394,7 @@ sistematicidad
 sistematismo
 sistematización
 sistematizar
+sistematizó
 sistemática/FSA
 sistemáticamente
 sistemáticas/FPA
@@ -144569,6 +145403,7 @@ sistemáticos/MPA
 sister
 sisters
 sistro
+sistémica
 sistémico
 sistólica
 sistólico
@@ -144614,6 +145449,7 @@ situaremos/Vi1p
 situaren/Vu3p
 situares/Vu2s
 situaron/Vi3p
+situarse
 situará/Vi3s
 situarán/Vi3p
 situarás/Vi2s
@@ -145053,6 +145889,7 @@ sobrepintarse
 sobrepié
 sobreplán
 sobreponer
+sobreponerse
 sobreprecio
 sobrepresión
 sobreprimado
@@ -145060,6 +145897,7 @@ sobreproducción
 sobreprotector
 sobrepuerta
 sobrepuesto
+sobrepuestos
 sobrepujamiento
 sobrepujanza
 sobrepujar
@@ -145076,6 +145914,7 @@ sobresalienta
 sobresaliente
 sobresalientes
 sobresalir
+sobresalió
 sobresaltar
 sobresalto
 sobresanar
@@ -145261,6 +146100,8 @@ sociniano
 socio/MSN
 sociobiología
 sociocultural
+socioeconómico
+socioeconómicos
 sociolingüística
 sociolingüístico
 sociología
@@ -145724,6 +146565,7 @@ solucionaren/Vu3p
 solucionares/Vu2s
 solucionarlo
 solucionaron/Vi3p
+solucionarse
 solucionará/Vi3s
 solucionarán/Vi3p
 solucionarás/Vi2s
@@ -146002,6 +146844,7 @@ sonochada
 sonochar
 sonora
 sonoramente
+sonorantes
 sonoras
 sonorense
 sonoridad
@@ -146155,6 +146998,7 @@ sopladas/VdpFP
 sopladero
 soplado/VdsMS
 soplador
+sopladoras
 soplados/VdpMP
 sopladura
 soplagaitas
@@ -146320,6 +147164,7 @@ sorenson
 sorete
 sorgo
 sorguicultor
+soria
 sorianense
 soriano
 sorites
@@ -146959,6 +147804,7 @@ suavetón
 suavidad
 suavización
 suavizador
+suavizando
 suavizante
 suavizar
 suazi
@@ -146988,6 +147834,7 @@ subastero
 subatómico
 subbing
 subcampeón
+subcampos
 subcelular
 subcinericio
 subclase
@@ -147022,9 +147869,12 @@ subdirección
 subdirector
 subdirectora
 subdirectorio
+subdisciplina
 subdistinción
 subdistinguir
+subdividen
 subdividir
+subdividirse
 subdivisión
 subdiácono
 subdominante
@@ -147102,6 +147952,7 @@ subestimé/Vi1s
 subestiméis/Vue2p
 subestimó/Vi3s
 subete
+subfamilia
 subfebril
 subfiador
 subfilo
@@ -147219,6 +148070,7 @@ subo/Vie1s
 suboficial
 suborden
 subordinación
+subordinada
 subordinadamente
 subordinado
 subordinados
@@ -147316,6 +148168,7 @@ subsidiario
 subsidio/MSN
 subsidios/MPN
 subsiguiente
+subsimbólica
 subsistencia
 subsistente
 subsistir
@@ -147369,6 +148222,7 @@ subtitulado
 subtitular
 subtitulo
 subtitulos
+subtotales
 subtropical
 subtítulo/MSN
 subtítulos/MPN
@@ -147491,6 +148345,7 @@ suciedad/FSN
 suciedades/FPN
 sucierna
 sucinda
+sucinta
 sucintamente
 sucintarse
 sucinto
@@ -148056,6 +148911,7 @@ sumasen/Vuf3p
 sumases/Vuf2s
 sumaste/Vi2s
 sumasteis/Vi2p
+sumatoria
 sumatorio
 sume/Ves
 sumemos/Ve1p
@@ -148068,6 +148924,7 @@ sumergimiento
 sumergir
 sumergirse
 sumergió
+sumergían
 sumerio
 sumersión
 sumes/Vue2s
@@ -148308,11 +149165,13 @@ supernova
 supernovas
 supernumerario
 supero/Vie1s
+superordenador
 superpoblación
 superpoblado
 superpoblar
 superpoder
 superpoderes
+superponen
 superponer
 superponible
 superposición
@@ -148525,6 +149384,7 @@ supresión
 supresor
 suprimido
 suprimir
+suprimió
 suprior
 supriora
 supriorato
@@ -148691,6 +149551,7 @@ susceptible
 susceptibles
 susceptivo
 suscitación
+suscitando
 suscitar
 suscribir
 suscripción
@@ -148846,6 +149707,7 @@ sustantivo
 sustenido
 sustentable
 sustentación
+sustentado
 sustentador
 sustentamiento
 sustentante
@@ -148904,6 +149766,7 @@ sustituyesen/Vuf3p
 sustituyeses/Vuf2s
 sustituyo/Vie1s
 sustituyáis/Vue2p
+sustituyéndolas
 sustituyéramos/Vuf1p
 sustituyéremos/Vu1p
 sustituyésemos/Vuf1p
@@ -149358,6 +150221,7 @@ tabletear
 tableteo
 tableño
 tablilla
+tablillas
 tablizo
 tabloide
 tabloides
@@ -149712,6 +150576,7 @@ tamarrizquito
 tamarrusquito
 tamarugal
 tamarugo
+tamaulipas
 tamaulipeco
 tamañamente
 tamañito
@@ -150508,6 +151373,7 @@ tecnicidad
 tecnicismo
 tecnicolor
 tecnificación
+tecnifican
 tecnificar
 tecnocracia
 tecnocrático
@@ -150541,6 +151407,7 @@ tedero
 tedeum
 tediar
 tedio
+tediosas
 tedioso
 tee
 teeger
@@ -150573,6 +151440,7 @@ tejanos
 tejar
 tejaroz
 tejas
+tejate
 tejavana
 teje
 tejedera
@@ -150581,6 +151449,7 @@ tejedora
 tejedura
 tejeduría
 tejemaneje
+tejen
 tejer
 tejera
 tejeringo
@@ -150625,6 +151494,7 @@ telecomunicaciones/FPN
 telecomunicación/FSN
 teleconferencia
 telecontrol
+teledetección
 telediario
 teledifusión
 teledirigido
@@ -150726,6 +151596,7 @@ televisivo/MSA
 televisivos/MPA
 televisión/FSN
 televisor/MSN
+televisora
 televisores/MPN
 televisual
 teleño
@@ -151136,6 +152007,7 @@ tenerlos
 tenerme
 tenernos
 teneros
+tenerse
 tenerte
 tenería
 tenes
@@ -151294,6 +152166,7 @@ teológico
 teomanía
 teorema
 teoria
+teorizado
 teorizador
 teorizante
 teorizar
@@ -151391,6 +152264,7 @@ tercianario
 tercianela
 terciar
 terciario
+tercias
 terciazo
 terciazón
 tercio/MSN
@@ -151447,6 +152321,7 @@ terminaban/Vif3p
 terminabas/Vif2s
 terminable
 terminacho
+terminaciones
 terminación
 terminad/Vm2p
 terminada/FSAVds
@@ -151530,6 +152405,7 @@ termoestable
 termofón
 termografía
 termogravimetría
+termohalina
 termoiónico
 termología
 termolábil
@@ -151557,6 +152433,7 @@ terna
 ternada
 ternario
 ternasco
+ternate
 terne
 ternejal
 ternejón
@@ -151681,6 +152558,7 @@ tertuliano
 tertuliante
 tertuliar
 tertulio
+teruel
 teruncio
 teruteru
 teruvela
@@ -151811,6 +152689,7 @@ testifiquéis/Vue2p
 testigo
 testigos
 testiguar
+testimoniada
 testimonial
 testimoniar
 testimoniero
@@ -152039,6 +152918,7 @@ tictac
 ticuco
 ticuriche
 ticónico
+tidore
 tie
 tiembla/Ves
 tiemblan/Vie3p
@@ -152310,6 +153190,7 @@ tingladillo
 tinglado
 tingle
 tinguro
+tinian
 tiniebla/FSN
 tinieblas/FPN
 tinillo
@@ -152375,6 +153256,7 @@ tipografía
 tipográfico
 tipoi
 tipología
+tipológicamente
 tipológico
 tipometría
 tipos/MPN
@@ -152592,6 +153474,7 @@ titubeante
 titubear
 titubeo
 titula
+titulaba
 titulación
 titulada/FSA
 tituladas/FPA
@@ -153022,6 +153905,7 @@ tomatero
 tomates/MPN
 tomaticán
 tomatillo
+tomatillos
 tomavistas
 tomaza
 tomaína
@@ -153311,6 +154195,7 @@ torción
 torco
 torculado
 torcí
+torcía
 torda
 tordella
 tordillo
@@ -153437,6 +154322,7 @@ torno/MSNVie1s
 tornos/MPN
 tornábamos/Vif1p
 tornáis/Vie2p
+tornándose
 tornáramos/Vuf1p
 tornáremos/Vu1p
 tornásemos/Vuf1p
@@ -153854,6 +154740,7 @@ trace
 tracería
 tracey
 traci
+tracia
 traciano
 tracias
 tracio
@@ -153871,6 +154758,7 @@ tractoreo
 tractores/MPN
 tractorista
 tracy
+trad
 trade
 tradicional
 tradicionales
@@ -154230,6 +155118,7 @@ tralhuén
 tralla
 trallazo
 trama/FSN
+tramado
 tramador
 traman
 tramando
@@ -154388,7 +155277,9 @@ transcendental
 transcendentalismo
 transcender
 transcontinental
+transcribe
 transcribir
+transcribirlas
 transcripciones
 transcripción
 transcripto
@@ -154521,6 +155412,7 @@ transfiriese/Vufs
 transfirieseis/Vuf2p
 transfiriesen/Vuf3p
 transfirieses/Vuf2s
+transfiriéndose
 transfiriéramos/Vuf1p
 transfiriéremos/Vu1p
 transfiriésemos/Vuf1p
@@ -154631,6 +155523,7 @@ transitar
 transitario
 transitividad
 transitivo
+transitivos
 transito
 transitoriamente
 transitoriedad
@@ -154656,6 +155549,7 @@ transmisible
 transmisiones/FPN
 transmisión/FSN
 transmisor/MSN
+transmisoras
 transmisores/MPN
 transmita/Ves
 transmitamos/Ve1p
@@ -154725,6 +155619,7 @@ transmutar
 transmutativo
 transmutatorio
 transnacional
+transnistria
 transoceánico
 transpacífico
 transpadano
@@ -155081,6 +155976,7 @@ trasminar
 trasmisible
 trasmisión
 trasmitir
+trasmitirse
 trasmochar
 trasmocho
 trasmontana
@@ -155265,6 +156161,7 @@ trataremos/Vi1p
 trataren/Vu3p
 tratares/Vu2s
 tratarla
+tratarlas
 tratarle
 tratarlo
 tratarlos
@@ -155373,6 +156270,7 @@ trazas
 trazo
 trazos
 trazumar
+trazó
 traéis/Vie2p
 traérmelo
 traía/Vifs
@@ -155826,8 +156724,11 @@ trisílabo
 tritio
 triturable
 trituración
+trituradas
+triturado
 triturador
 trituradora
+trituran
 triturar
 tritíceo
 tritón
@@ -155846,6 +156747,7 @@ triunfados/VdpMP
 triunfal
 triunfalismo
 triunfalista
+triunfalistas
 triunfalmente
 triunfamos/Vie1p
 triunfan/Vie3p
@@ -155927,6 +156829,7 @@ trocamiento
 trocar
 trocatinta
 trocatinte
+troceadas
 trocear
 troceo
 trocha
@@ -156515,6 +157418,7 @@ tunantear
 tunantería
 tunar
 tunarra
+tunas
 tunca
 tunco
 tunda
@@ -156716,6 +157620,7 @@ tusón
 tut
 tuta
 tute
+tutea
 tutear
 tutela
 tutelaje
@@ -157749,6 +158654,7 @@ utilizarla
 utilizarlo
 utilizarlos
 utilizaron/Vi3p
+utilizarse
 utilizará/Vi3s
 utilizarán/Vi3p
 utilizarás/Vi2s
@@ -157914,6 +158820,7 @@ vació/Vi3s
 vaco
 vacuidad
 vacuna/FSN
+vacunaciones
 vacunación
 vacunado
 vacunador
@@ -158089,6 +158996,7 @@ valiato
 valida/VdsFS
 validación
 validador
+validados
 validar
 validas/VdpFP
 validez
@@ -158133,6 +159041,7 @@ valla/FSN
 valladar
 valladear
 vallado
+valladolid
 vallar
 vallas/FPN
 valle/MSN
@@ -158214,6 +159123,7 @@ valoré/Vi1s
 valoréis/Vue2p
 valoría
 valoró/Vi3s
+valpuesta
 valquiria
 vals
 valsar
@@ -158504,6 +159414,7 @@ vasto/MSA
 vastos/MPA
 vataje
 vate
+vaticana
 vaticanismo
 vaticanista
 vaticano
@@ -158678,6 +159589,7 @@ velamen
 velando
 velar
 velarización
+velarizada
 velarizar
 velarte
 velas/FPN
@@ -158690,6 +159602,7 @@ veleidad
 veleidoso
 velejar
 velero
+veleros
 velería
 veleta
 velete
@@ -158946,6 +159859,7 @@ venenoso/MSA
 venenosos/MPA
 venenífero
 venera
+veneraba
 venerable
 venerablemente
 veneración
@@ -159066,6 +159980,7 @@ ventaje
 ventajear
 ventajero
 ventajista
+ventajosa
 ventajosamente
 ventajoso
 ventalla
@@ -159422,6 +160337,7 @@ vernal
 verne
 vernon
 vernos/Vn
+vernáculas
 vernáculo
 vero
 verolís
@@ -159466,6 +160382,7 @@ versear
 versería
 versiculario
 versificación
+versificado
 versificador
 versificar
 version
@@ -159938,6 +160855,7 @@ viene/Vie3s
 vienen/Vie3p
 vienense
 vienes/Vie2s
+vienesa
 vienna
 viento/MSN
 vientos/MPN
@@ -160069,6 +160987,7 @@ vigota
 viguería
 vigueta
 vigués
+vigésima
 vigésimo
 vigía
 vigílala
@@ -160578,6 +161497,7 @@ visitó/Vi3s
 visitón
 visivo
 visión/FSN
+vislumbra
 vislumbrar
 vislumbre
 viso
@@ -160857,6 +161777,7 @@ vladimir
 vo
 voacé
 vocablo
+vocablos
 vocabulario
 vocabulista
 vocacional
@@ -160870,6 +161791,7 @@ vocalización
 vocalizador
 vocalizar
 vocalmente
+vocalías
 vocativo
 voceador
 vocear
@@ -160889,6 +161811,7 @@ vociferante
 vociferar
 vocinglero
 vocinglería
+vocálica
 vocálico
 vodca
 vodevil
@@ -160904,6 +161827,7 @@ voight
 voila
 voilà
 voilá
+vol
 volaba/Vifs
 volabais/Vif2p
 volaban/Vif3p
@@ -161166,6 +162090,7 @@ volvimos/Vi1p
 volvio
 volviste/Vi2s
 volvisteis/Vi2p
+volviéndolas
 volviéndome/Vg
 volviéndonos/Vg
 volviéndoos/Vg
@@ -161276,6 +162201,7 @@ vormela
 vortiginoso
 vorágine
 vos
+vosea
 vosear
 voseo
 voso
@@ -161605,6 +162531,7 @@ wau
 wave
 waverly
 way
+wayback
 wayne
 wayward
 we
@@ -162235,6 +163162,7 @@ yonqui
 yoo
 yool
 yoon
+yopará
 yoquepierdismo
 yoquepierdista
 yoreño
@@ -162267,6 +163195,7 @@ yubo
 yuca
 yucal
 yucateco
+yucatán
 yucazo
 yuchán
 yucpa
@@ -162533,6 +163462,7 @@ zambarco
 zambiano
 zambo
 zamboa
+zamboanga
 zambomba
 zambombazo
 zambombo
@@ -162554,6 +163484,7 @@ zambumbia
 zambutir
 zamina
 zaminar
+zamora
 zamorano
 zampa
 zampabodigos
@@ -162693,6 +163624,8 @@ zapito
 zapotal
 zapotazo
 zapote
+zapoteca
+zapotecas
 zapotero
 zapotillo
 zapoyol
@@ -162717,6 +163650,7 @@ zaragatear
 zaragatero
 zaragatona
 zaragocí
+zaragoza
 zaragozano
 zaragutear
 zaragutero
@@ -162774,6 +163708,7 @@ zarpado
 zarpamos
 zarpanel
 zarpar
+zarparía
 zarpas
 zarpazo
 zarpear
@@ -163324,9 +164259,12 @@ zúa
 árgoma
 árguenas
 árgueñas
+áridas
 árido
+áridos
 árnica
 ártabro
+ártica
 ártico
 árula
 ásaro
@@ -163345,11 +164283,13 @@ zúa
 áticos/MPN
 átomo/MSN
 átomos/MPN
+átonas
 átono
 áulico
 áureo
 áurico
 ávido
+ávila
 áxcale
 ázcale
 ázimo
@@ -163467,6 +164407,7 @@ zúa
 íngrimo
 ínsito
 ínsula
+íntegra
 íntegramente
 íntegro
 ínter
@@ -163592,6 +164533,7 @@ zúa
 óptica/FSN
 ópticas/FPN
 óptico
+ópticos
 óptima/FSA
 óptimamente
 óptimas/FPA
@@ -163641,6 +164583,7 @@ zúa
 únicas/FPA
 único/MSA
 únicos/MPA
+úri
 úrico
 úrsula
 úsala

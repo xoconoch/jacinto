@@ -38,6 +38,9 @@ impl<T: Dictionary> Linter for SentenceCapitalization<T> {
             }
 
             for sentence in paragraph.iter_sentences() {
+                if !crate::zones::is_prose(sentence, document.get_source()) {
+                    continue;
+                }
                 if !is_full_sentence(sentence) {
                     continue;
                 }
@@ -48,6 +51,23 @@ impl<T: Dictionary> Linter for SentenceCapitalization<T> {
                     }
 
                     let word_chars = document.get_span_content(&first_word.span);
+                    let start = first_word.span.start;
+
+                    // A sentence starts after whitespace and after a real
+                    // sentence-ending mark. This avoids URL fragments, phonetic
+                    // notation (`[at.le.'tis.mo]`) and text after a colon.
+                    if start > 0 && !document.get_source()[start - 1].is_whitespace() {
+                        continue;
+                    }
+                    let mut previous = start;
+                    while previous > 0 && document.get_source()[previous - 1].is_whitespace() {
+                        previous -= 1;
+                    }
+                    if previous > 0
+                        && !matches!(document.get_source()[previous - 1], '.' | '!' | '?' | '…')
+                    {
+                        continue;
+                    }
 
                     if let Some(first_char) = word_chars.first()
                         && first_char.is_alphabetic()

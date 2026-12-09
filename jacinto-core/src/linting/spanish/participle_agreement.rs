@@ -115,6 +115,9 @@ impl Linter for SpanishParticipleAgreement {
                 else {
                     continue;
                 };
+                if subject.index.abs_diff(auxiliary) > 6 {
+                    continue;
+                }
 
                 let participle_text = word.get_ch(source);
                 let Some(replacement) =
