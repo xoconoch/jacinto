@@ -1,15 +1,17 @@
-# Spanish morphology data
+# Datos de morfología del español
 
-`spanish_morphology.txt` is hand-curated.
+`spanish_morphology.txt` está curado a mano.
 
-`spanish_nominals.tsv` is derived from the Spanish Wiktionary extract published
-by [kaikki.org](https://kaikki.org/dictionary/Spanish/), which is available under
-**CC BY-SA 4.0** (and GFDL). Only derived grammatical facts (surface form,
-lemma, part of speech, gender, number) are stored here. The file is used at
-build time to emit Rune flags in `jacinto-core/dictionary.es.dict`.
+`spanish_nominals.tsv` se deriva del extracto del Wikcionario en español
+publicado por [kaikki.org](https://kaikki.org/dictionary/Spanish/), disponible
+bajo **CC BY-SA 4.0** (y GFDL). Aquí solo se guardan hechos gramaticales
+derivados (forma superficial, lema, categoría gramatical, género y número). El
+archivo se usa en tiempo de construcción para emitir los flags de Rune en
+`jacinto-core/dictionary.es.dict`.
 
-The derived data remains under CC BY-SA 4.0 and is kept separate from the
-Apache-2.0 source code. Review the licensing before distributing binaries that
-embed the generated dictionary.
+Los datos derivados siguen bajo CC BY-SA 4.0 y se mantienen separados del código
+fuente Apache-2.0. Revisa la licencia antes de distribuir binarios que incorporen
+el diccionario generado.
 
-Generate the dictionary with `just dictionary-es`.
+Regenera el diccionario con `just dictionary-es`, que también reconstruye el
+léxico de acentos y los mapas verbales.

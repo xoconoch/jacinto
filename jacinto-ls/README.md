@@ -1,20 +1,26 @@
 # `jacinto-ls`
 
-The Jacinto language server. It speaks LSP over stdio and is consumed by the
-`jacinto.nvim` plugin.
+El servidor de lenguaje de Jacinto. Habla LSP por stdio y lo consume el plugin
+`jacinto.nvim`.
 
 ```sh
 cargo build --release -p jacinto-ls
 ```
 
-Run it with:
+Ejecútalo con:
 
 ```sh
 jacinto-ls --stdio
 ```
 
-Neovim setup lives in [`editors/nvim`](../editors/nvim/README.md). The settings
-namespace is `jacinto`.
+La configuración de Neovim vive en
+[`editors/nvim`](../editors/nvim/README.md). El espacio de nombres de
+configuración es `jacinto`.
 
-The server publishes diagnostics and quick-fix code actions for Spanish prose
-in Markdown and MDX, plain text, LaTeX, Typst, and Org buffers.
+El servidor publica diagnósticos y acciones rápidas para prosa española en
+búferes Markdown y MDX, texto plano, LaTeX, Typst y Org.
+
+Opciones principales: `maxSentenceWords`, `dialect`, `linters`,
+`diagnosticSeverity`, las rutas de diccionarios e lints ignorados,
+`maxFileLength`, `excludePatterns` y las opciones de Markdown y acciones de
+código. `diagnosticDelayMs` se acepta por compatibilidad, pero no se aplica.

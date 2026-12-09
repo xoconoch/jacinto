@@ -1,30 +1,34 @@
-# Contributing to Jacinto
+# Contribuir a Jacinto
 
-Jacinto is a personal, Spanish-only fork of Harper. Contributions should keep the
-project focused: Spanish prose checking in Neovim.
+Jacinto es un fork personal de Harper, solo para español. Las contribuciones
+deben mantener el proyecto centrado: revisión de prosa española en Neovim.
 
-## Development
+## Desarrollo
 
 ```sh
 nix develop
 just check
 just format
+just lint
+just test-rust
 just test-nvim
+just test-corpus
 ```
 
+## Reglas
 
-
-## Rules
-
-- Spanish rules belong in the Spanish linting path; do not port English rules.
-- Add tests for true positives, false positives, and true negatives.
-- Add clean prose to `jacinto-core/tests/corpus/` when adding rules; the corpus gate must stay green.
-- Prefer Weir for simple phrase/style rules and Rust when morphology or context
-  is required.
-- Regenerate the dictionary with `just dictionary-es` if you change the source or
-  supplement.
+- Las reglas de español pertenecen a la ruta de linting de español; no portes
+  reglas de inglés.
+- Añade pruebas para verdaderos positivos, falsos positivos y verdaderos
+  negativos.
+- Añade prosa limpia a `jacinto-core/tests/corpus/` al añadir reglas; la puerta
+  del corpus debe seguir en verde.
+- Prefiere Weir para reglas simples de frase o estilo, y Rust cuando se
+  requiera morfología o contexto.
+- Regenera el diccionario con `just dictionary-es` si cambias la fuente o el
+  suplemento.
 
 ## Commits
 
-Keep commits small and focused. Prefix with a conventional type where it helps:
-`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.
+Mantén los commits pequeños y centrados. Usa un prefijo de tipo convencional
+cuando ayude: `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.

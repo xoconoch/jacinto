@@ -1,9 +1,9 @@
-# Spanish morphology seed data.
+# Datos semilla de morfología del español.
 #
-# Format: <word> <flags>
-# Flags combine gender (M/F) and number (S/P).
-# This is intentionally curated: only add words whose gender is unambiguous.
-# Regenerate the dictionary after editing with `just dictionary-es`.
+# Formato: <palabra> <flags>
+# Los flags combinan género (M/F) y número (S/P).
+# Está curado a propósito: solo añade palabras cuyo género sea inequívoco.
+# Regenera el diccionario después de editar con `just dictionary-es`.
 
 # Masculine nouns
 libro MSN

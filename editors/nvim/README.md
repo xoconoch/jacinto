@@ -1,26 +1,26 @@
 # jacinto.nvim
 
-Neovim integration for [Jacinto](https://github.com/xoconoch/jacinto), a Spanish
-grammar and spelling checker.
+Integración de Neovim para [Jacinto](https://github.com/xoconoch/jacinto), un
+corrector ortográfico y gramatical de español.
 
-Jacinto is Spanish-only. It checks Markdown and MDX, plain text, LaTeX, Typst,
-and Org buffers through a local language server. Nothing leaves your machine.
+Jacinto es solo para español. Revisa búferes Markdown y MDX, texto plano, LaTeX,
+Typst y Org a través de un servidor de lenguaje local. Nada sale de tu máquina.
 
-## Requirements
+## Requisitos
 
-- Neovim 0.11+ (0.10 works through a fallback, but is not supported).
-- `jacinto-ls` on your `PATH`.
+- Neovim 0.11+ (0.10 funciona con una alternativa, pero no está soportado).
+- `jacinto-ls` en tu `PATH`.
 
-Build the server from this repository:
+Compila el servidor desde este repositorio:
 
 ```sh
 cargo build --release -p jacinto-ls
-# then put target/release/jacinto-ls on your PATH
+# después pon target/release/jacinto-ls en tu PATH
 ```
 
-## Installation
+## Instalación
 
-With `lazy.nvim` (monorepo path):
+Con `lazy.nvim` (ruta del monorepo):
 
 ```lua
 {
@@ -31,7 +31,7 @@ With `lazy.nvim` (monorepo path):
 }
 ```
 
-Once published as a standalone plugin:
+Cuando se publique como plugin independiente:
 
 ```lua
 {
@@ -42,10 +42,11 @@ Once published as a standalone plugin:
 }
 ```
 
-## Native setup (no plugin)
+## Configuración nativa (sin plugin)
 
-If you only want the language server, Neovim 0.11+ can use the bundled
-`lsp/jacinto.lua` config directly when the plugin directory is on `runtimepath`:
+Si solo quieres el servidor de lenguaje, Neovim 0.11+ puede usar directamente
+la configuración incluida `lsp/jacinto.lua` cuando el directorio del plugin está
+en `runtimepath`:
 
 ```lua
 vim.lsp.config("jacinto", {
@@ -59,10 +60,11 @@ vim.lsp.config("jacinto", {
 vim.lsp.enable("jacinto")
 ```
 
-## Configuration
+## Configuración
 
-`.mdx` files are detected as `markdown.mdx` automatically. MDX imports, JSX
-components, and `{expressions}` are skipped so only prose is checked.
+Los archivos `.mdx` se detectan como `markdown.mdx` automáticamente. Las
+importaciones MDX, los componentes JSX y las expresiones `{...}` se omiten para
+revisar solo la prosa.
 
 ```lua
 require("jacinto").setup({
@@ -72,16 +74,36 @@ require("jacinto").setup({
     jacinto = {
       diagnosticDelayMs = 400,
       maxSentenceWords = 60,
+      dialect = "Spain", -- "Spain" | "Mexico" | "Argentina"
     },
   },
 })
 ```
 
-`maxSentenceWords` is the word count above which the `LongSentences` rule
-warns. It defaults to 60. To disable that rule entirely, set
-`linters = { LongSentences = false }`.
+`maxSentenceWords` es el número de palabras a partir del cual avisa la regla
+`LongSentences`. Por defecto es 60. Para desactivar esa regla por completo,
+usa `linters = { LongSentences = false }`.
 
-Diagnostics presentation is left to your own `vim.diagnostic.config`:
+`diagnosticDelayMs` se conserva por compatibilidad con la configuración del
+plugin, pero el servidor actual no aplica un retraso configurable.
+
+Otras opciones del servidor:
+
+| Opción | Descripción |
+|---|---|
+| `linters` | Activa o desactiva reglas por nombre: `{ SpanishVoseo = false }` |
+| `diagnosticSeverity` | `"error"`, `"warning"`, `"information"` o `"hint"` |
+| `userDictPath` | Diccionario personal del usuario |
+| `fileDictPath` | Directorio de diccionarios por archivo |
+| `workspaceDictPath` | Diccionario del espacio de trabajo (por defecto `.jacinto-dictionary.txt`) |
+| `ignoredLintsPath` | Directorio de lints ignorados |
+| `maxFileLength` | Tamaño máximo del archivo antes de omitirlo (120 000 bytes) |
+| `excludePatterns` | Lista de patrones glob que no se deben revisar |
+| `markdown.IgnoreLinkTitle` | Ignora el título de los enlaces Markdown |
+| `codeActions.ForceStable` | Coloca las acciones inestables al final |
+
+La presentación de los diagnósticos queda a cargo de tu propio
+`vim.diagnostic.config`:
 
 ```lua
 vim.diagnostic.config({
@@ -91,16 +113,16 @@ vim.diagnostic.config({
 })
 ```
 
-## Commands
+## Comandos
 
-| Command | Description |
+| Comando | Descripción |
 |---|---|
-| `:JacintoFix` | Show quickfix suggestions at the cursor |
-| `:JacintoNext` / `:JacintoPrev` | Jump between diagnostics |
-| `:JacintoAddWord` | Add the word under the cursor to the user dictionary |
-| `:JacintoIgnoreLint` | Ignore the diagnostic under the cursor |
-| `:JacintoDiagnostics` | Put diagnostics in the quickfix list |
-| `:JacintoInfo` | Show client information |
-| `:checkhealth jacinto` | Check the server and client setup |
+| `:JacintoFix` | Muestra las sugerencias rápidas en el cursor |
+| `:JacintoNext` / `:JacintoPrev` | Salta entre diagnósticos |
+| `:JacintoAddWord` | Añade la palabra bajo el cursor al diccionario de usuario |
+| `:JacintoIgnoreLint` | Ignora el diagnóstico bajo el cursor |
+| `:JacintoDiagnostics` | Coloca los diagnósticos en la lista de quickfix |
+| `:JacintoInfo` | Muestra información del cliente |
+| `:checkhealth jacinto` | Comprueba la configuración del servidor y del cliente |
 
-No default keymaps are set.
+No se define ningún atajo de teclado por defecto.

@@ -1,26 +1,29 @@
-# Spanish regression corpus
+# Corpus de regresión de español
 
-## Gold corpus
+## Corpus dorado
 
-`gold/` contains clean Spanish prose used as a zero-lint false-positive gate.
+`gold/` contiene prosa española limpia usada como puerta de falsos positivos con
+cero lints.
 
-- `manana.md`, `viaje.md`, `tecnologia.md`, `receta.md` are hand-written.
-- `generado-*.md` is a deterministic synthetic regression corpus covering
-  everyday declarative prose and common noun/verb/adjective combinations.
-- The gate requires at least 10,000 words and zero lints.
+- `manana.md`, `viaje.md`, `tecnologia.md`, `receta.md` son de escritura manual.
+- `generado-*.md` es un corpus de regresión sintético y determinista que cubre
+  prosa declarativa cotidiana y combinaciones habituales de
+  sustantivo/verbo/adjetivo.
+- La puerta exige al menos 10 000 palabras y cero lints. El corpus actual ronda
+  las 10 300 palabras.
 
-The hand-written samples are original text written for Jacinto and may be reused
-under the repository's Apache-2.0 license.
+Las muestras escritas a mano son texto original creado para Jacinto y pueden
+reutilizarse bajo la licencia Apache-2.0 del repositorio.
 
-## Error corpus
+## Corpus de errores
 
-`error/cases.tsv` contains `rule`, `wrong`, and `right` columns and currently
-has 90 curated cases. The `error_corpus` test requires every case to be detected
-by the named rule and, when a correction is provided, the correction to be exact
-and the corrected sentence to produce zero lints.
+`error/cases.tsv` contiene las columnas `rule`, `wrong` y `right`, y actualmente
+tiene 98 casos curados. La prueba `error_corpus` exige que cada caso sea
+detectado por la regla indicada y, cuando se proporciona una corrección, que la
+corrección sea exacta y que la oración corregida no produzca ningún lint.
 
-Together these form the precision/recall gate:
+Juntas, ambas piezas forman la puerta de precisión/recall:
 
-- gold corpus: zero false positives, minimum 10,000 words
-- error corpus: every curated error detected, every correction exact, corrected
-  sentences clean
+- corpus dorado: cero falsos positivos, mínimo de 10 000 palabras
+- corpus de errores: todo error curado detectado, toda corrección exacta y toda
+  oración corregida limpia

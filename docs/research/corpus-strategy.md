@@ -1,82 +1,148 @@
-# Spanish QA corpus strategy for Jacinto
+# Estrategia de corpus de control de calidad del español para Jacinto
 
-**Current state:** the clean gate is four generic Spain-neutral documents, 329 words, `MAX_LINTS = 0`. The registry currently contains **28 Spanish linters**, not 19 (the brief is stale; it also lists `haber_si`, `language_case`, `month_day_case`, `opening_marks`, `se_que`, `aun_no`, `clitic_order`, `ha_participle`, `preposition_regime`). One FP at this size is **3.0 per 1000 words**, so the gate catches breakage but cannot measure precision. `Dialect` already has `Spain`, `Mexico`, `Argentina`, but all 28 rules run for all three; dialect only changes the dictionary.
+**Estado actual:** la puerta limpia tiene 14 documentos (4 escritos a mano y 10
+generados), unas 10 300 palabras y `MAX_LINTS = 0`. El registro contiene **103
+reglas de español** registradas en `LintGroup`. Un falso positivo a este tamaño
+es aproximadamente **0,1 por 1000 palabras**, así que la puerta ya detecta
+regresiones y empieza a medir precisión. `Dialect` ya tiene `Spain`, `Mexico` y
+`Argentina`; el dialecto cambia el diccionario y las reglas sensibles (voseo,
+leísmo y variantes léxicas). El corpus de errores vive en
+`jacinto-core/tests/corpus/error/cases.tsv` con 98 casos curados.
 
-## 1. Sources that permit redistribution
+## 1. Fuentes que permiten redistribución
 
-| Source | Genre / dialect | License | Conditions |
+| Fuente | Género / dialecto | Licencia | Condiciones |
 |---|---|---|---|
-| [Gutenberg ES](https://www.gutenberg.org/browse/languages/es), [Wikisource](https://es.wikisource.org/) | Literature; ES/MX/AR | PD (check term); Wikisource contributions CC BY-SA 4.0 | Cite author/work/URL; strip Gutenberg trademark |
-| [BOE](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) | Government; ES | Reuse conditions (commercial/non-commercial) | “Fuente: Agencia Estatal BOE”; say consolidated text is informative; give update date; no official claim |
-| [DOF / Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf) | Government; MX | Official texts not protected, LFDA art. 14.8 | Cite DOF; adhere to official text |
-| [Argentina.gob.ar](https://www.argentina.gob.ar/acerca) | Government/news; AR | CC BY 4.0 | Credit, link, indicate changes |
-| [EUR-Lex](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=es) | Government/technical; EU | CC BY 4.0 | Credit EU, link, changes |
-| [SINC](https://www.agenciasinc.es/Sobre-SINC/Licencia-CC) | Science news; ES | CC BY 4.0 (exclude EFE content) | Cite SINC + author, link |
-| [Global Voices ES](https://es.globalvoices.org/) | News; LatAm | CC BY 3.0 | Author + original link at top; changes |
-| [Wikinoticias](https://es.wikinews.org/) | News; LatAm/ES | CC BY 4.0 after 25-09-2005; older 2.5 | Link, changes; quality varies |
-| [Wikipedia ES](https://es.wikipedia.org/) | Encyclopedic; all | CC BY-SA 4.0 | Link, changes, share-alike; isolate in `third-party/` |
+| [Gutenberg ES](https://www.gutenberg.org/browse/languages/es), [Wikisource](https://es.wikisource.org/) | Literatura; ES/MX/AR | Dominio público (revisar plazo); las contribuciones de Wikisource son CC BY-SA 4.0 | Cita autor/obra/URL; elimina la marca de Gutenberg |
+| [BOE](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) | Administración; ES | Condiciones de reutilización (comercial/no comercial) | “Fuente: Agencia Estatal BOE”; indica que el texto consolidado es informativo; incluye la fecha de actualización; no reclames oficialidad |
+| [DOF / Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf) | Administración; MX | Los textos oficiales no están protegidos, LFDA art. 14.8 | Cita el DOF; respeta el texto oficial |
+| [Argentina.gob.ar](https://www.argentina.gob.ar/acerca) | Administración/noticias; AR | CC BY 4.0 | Atribución, enlace e indicación de cambios |
+| [EUR-Lex](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=es) | Administración/técnico; UE | CC BY 4.0 | Atribución a la UE, enlace y cambios |
+| [SINC](https://www.agenciasinc.es/Sobre-SINC/Licencia-CC) | Noticias de ciencia; ES | CC BY 4.0 (excluye contenido de EFE) | Cita SINC + autor y enlace |
+| [Global Voices ES](https://es.globalvoices.org/) | Noticias; LatAm | CC BY 3.0 | Autor + enlace original al inicio; cambios |
+| [Wikinoticias](https://es.wikinews.org/) | Noticias; LatAm/ES | CC BY 4.0 desde el 25-09-2005; anteriores 2.5 | Enlace y cambios; calidad variable |
+| [Wikipedia ES](https://es.wikipedia.org/) | Enciclopédico; todos | CC BY-SA 4.0 | Enlace, cambios, compartir igual; aislar en `third-party/` |
 
-True CC0 Spanish prose is scarce; PD is the practical equivalent. **Avoid:** The Conversation (CC BY-ND), BVMC (edition rights reserved), `eldiario.es` (CC BY-NC), RAE/Fundéu. Short attributed samples are in `samples.md`.
+La prosa española realmente CC0 es escasa; el dominio público es el equivalente
+práctico. **Evita:** The Conversation (CC BY-ND), BVMC (derechos de edición
+reservados), `eldiario.es` (CC BY-NC), RAE/Fundéu. Hay muestras cortas
+atribuidas en `samples.md`.
 
-**Fetch/normalize:** pin URL + revision/oldid + date + SHA-256 in `sources.toml`; take 200–400-word excerpts, never full works. Use `action=raw` (Wikisource), `prop=extracts&explaintext=1` (Wikipedia), `?tn=1`/PDF (BOE, DOF). Strip nav, refs, captions, templates, `cita requerida`, zero-width spaces. UTF-8 NFC, LF, single spaces; keep `«»`, `¿¡`, accents. Fix real typos by hand; record edits. CI never downloads.
+**Descarga/normalización:** fija URL + revisión/oldid + fecha + SHA-256 en
+`sources.toml`; toma extractos de 200–400 palabras, nunca obras completas. Usa
+`action=raw` (Wikisource), `prop=extracts&explaintext=1` (Wikipedia), `?tn=1`/PDF
+(BOE, DOF). Elimina navegación, referencias, pies de foto, plantillas, `cita
+requerida` y espacios de ancho cero. UTF-8 NFC, LF, espacios simples; conserva
+`«»`, `¿¡` y las tildes. Corrige las erratas reales a mano y registra las
+ediciones. La CI nunca descarga.
 
-## 2. Layout
+## 2. Estructura
 
 ```text
 tests/corpus/
   README.md  ATTRIBUTION.md  sources.toml
-  gold/                     # 1–2k words, hand-vetted, zero lints
+  gold/                     # 1–2k palabras, revisadas a mano, cero lints
   clean/es-ES|es-MX|es-AR/{literature,government,news,encyclopedic,technical}/
   errors/{grammar,orthography,punctuation,dialect-negatives}.jsonl
-  third-party/              # Wikipedia/SA, separate notice
+  third-party/              # Wikipedia/SA, aviso separado
 ```
 
-Filenames `source-slug-year.md`; dialect/genre inferred from path, so the harness walks the tree instead of hard-coding files. Target 8–10k words per dialect (30k total, ~250 KB), then 40–50k. One excerpt per source, 200–400 words, cap 500.
+Nombres de archivo `source-slug-year.md`; el dialecto y el género se deducen de
+la ruta, de modo que el arnés recorre el árbol en lugar de codificar archivos a
+mano. Objetivo: 8–10k palabras por dialecto (30k en total, ~250 KB), luego
+40–50k. Un extracto por fuente, de 200–400 palabras, con un máximo de 500.
 
-## 3. Error corpus and CI harness
+## 3. Corpus de errores y arnés de CI
 
-One JSON object per line:
+El corpus actual usa `error/cases.tsv` con tres columnas: `rule`, `wrong` y
+`right`. Cada fila debe ser detectada por la regla indicada, la corrección debe
+coincidir exactamente y la oración corregida debe producir cero lints.
+
+El formato JSONL propuesto para ampliar el corpus es un objeto por línea:
 
 ```json
 {"id":"es-grammar-dequeismo-001","dialect":"es-ES","genre":"grammar","category":"Grammar","rule":"SpanishDequeismo","input":"Creo de que vendrá.","output":"Creo que vendrá.","expect_lints":1}
 {"id":"es-AR-voseo-001","dialect":"es-AR","genre":"dialect","category":"Regionalism","rule":null,"input":"Vos tenés razón y podés venir cuando quieras.","expect_lints":0}
 ```
 
-`category` deserializes into `LintKind`. `rule` is the registered linter name; **prerequisite:** add a stable rule id to `Lint` (today it has only kind, message, span, suggestions). Without it, per-rule recall is impossible; the harness can still match category + span + suggestion.
+`category` se deserializa en `LintKind`. `rule` es el nombre registrado del
+linter; el arnés actual ya compara por regla y por corrección exacta.
 
-Harness (Rust integration test, offline):
-1. Walk `clean/**/*.md`; infer dialect/genre; count words; run `LintGroup::new_curated`.
-2. `gold/`: zero lints in `Agreement`, `Grammar`, `WordChoice`, `Spelling`.
-3. `clean/`: compute `lints / words * 1000`; compare per-genre budgets.
-4. `errors/*.jsonl`: assert `lint_kind == category`; apply the expected lint’s suggestion; assert exact `output`; extra lints are FPs.
-5. Metrics: recall = corrected/total; correction accuracy = exact outputs/cases; clean FP = lints/1000 words; error precision = expected/all emitted.
-6. Gates: recall ≥95% overall, ≥90% per rule (≥20 cases/rule); correction accuracy ≥98%; clean FP ≤1.0/1000; zero grammar/spelling FPs on `gold/`; extra lints ≤2%.
-7. `baseline.json`; fail on >5% relative regression; update only with `UPDATE_CORPUS_BASELINE=1`. `just test-corpus` (<2 s); larger runs nightly.
+Arnés (prueba de integración de Rust, sin conexión):
+1. Recorrer `gold/**/*.md`; contar palabras y ejecutar
+   `LintGroup::new_curated`.
+2. `gold/`: cero lints en `Agreement`, `Grammar`, `WordChoice` y `Spelling`.
+3. `clean/`: calcular `lints / words * 1000` y comparar con los presupuestos por
+   género.
+4. `errors/*.jsonl`: comprobar `lint_kind == category`; aplicar la sugerencia
+   esperada; verificar la salida exacta; los lints extra son falsos positivos.
+5. Métricas: recall = corregidos/total; precisión de corrección = salidas
+   exactas/casos; falsos positivos limpios = lints/1000 palabras; precisión de
+   errores = esperados/emitidos.
+6. Puertas: recall ≥95 % global, ≥90 % por regla (≥20 casos/regla); precisión de
+   corrección ≥98 %; falsos positivos limpios ≤1,0/1000; cero falsos positivos
+   gramaticales/ortográficos en `gold/`; lints extra ≤2 %.
+7. `baseline.json`; fallar con una regresión relativa >5 %; actualizar solo con
+   `UPDATE_CORPUS_BASELINE=1`. `just test-corpus` (<2 s); ejecuciones mayores por
+   la noche.
 
-## 4. Budgets and growth
+## 4. Presupuestos y crecimiento
 
-| Genre | Words | Grammar/spelling | Style | Total |
+| Género | Palabras | Gramática/ortografía | Estilo | Total |
 |---|---:|---:|---:|---:|
-| Government/legal | 8k | 0 | 0.2/1000 | 0.2 |
-| News/essay | 10k | 0 | 0.5/1000 | 0.5 |
-| Literature | 8k | 0 | 1.0/1000 | 1.0 |
-| Encyclopedic | 8k | 0.5/1000 (names) | 1.0/1000 | 1.5 |
-| Technical | 8k | 0 | 0.5/1000 | 0.5 |
+| Administración/legal | 8k | 0 | 0,2/1000 | 0,2 |
+| Noticias/ensayo | 10k | 0 | 0,5/1000 | 0,5 |
+| Literatura | 8k | 0 | 1,0/1000 | 1,0 |
+| Enciclopédico | 8k | 0,5/1000 (nombres) | 1,0/1000 | 1,5 |
+| Técnico | 8k | 0 | 0,5/1000 | 0,5 |
 
-Overall cap **1.0/1000**, hard fail 1.5. At 40k words that is 40 lints; zero FPs in 10k words only proves ≲0.3/1000 (rule of three), so 30–50k is the minimum. Grow by 2–4 excerpts per dialect per quarter; cap each source at 500 words; deduplicate with SHA-256 + 5-gram shingles; keep frozen `v1`. `sources.toml` + a non-CI fetch script reproduce excerpts; no PDFs/binaries/full corpora. Cap corpus ~2 MB.
+Límite global **1,0/1000**, fallo duro 1,5. Con 40k palabras son 40 lints; cero
+falsos positivos en 10k palabras solo demuestra ≲0,3/1000 (regla de tres), así
+que 30–50k es el mínimo. Crece con 2–4 extractos por dialecto y trimestre; limita
+cada fuente a 500 palabras; deduplica con SHA-256 + shingles de 5 gramos;
+mantén congelado `v1`. `sources.toml` + un script de descarga fuera de la CI
+reproducen los extractos; sin PDFs, binarios ni corpus completos. Limita el
+corpus a ~2 MB.
 
-## 5. Dialect pitfalls
+## 5. Trampas de dialecto
 
-- **Voseo:** `vos tenés`, `sos`, `hablás`, `decís`, `vení`, `andá`, `decime`, `contame`, `fijate`; `ustedes` as informal plural. Never typos/nonstandard; add to AR dictionary; test all three configs.
-- **Leísmo:** RAE accepts `le/les` for a masculine person direct object (`A Juan le vi`; plural less frequent but accepted). Do not flag it. `la dije` (laísmo) and `lo dije a ella` (loísmo) are errors; only rule those with clear context.
-- **Regional lexicon:** `ordenador/computadora`, `móvil/celular`, `coche/carro/auto`, `piso/departamento`, `nevera/refrigerador`, `patata/papa`, `zumo/jugo`, `bolígrafo/lapicero/pluma`, `gafas/lentes`, `conducir/manejar`, `subte/metro`, `colectivo/autobús/camión`, `banqueta/acera/vereda`, `palta/aguacate`, `frutilla/fresa`, `plata/lana/dinero`. Accept all.
-- **`solo/sólo`:** modern norm writes `solo`; tilde only in genuine ambiguity. Accept both; never a Spelling error. BOE’s 1978 text has `sólo`/`éstas/aquéllos`: use as true-negative, not correction target.
-- **Demonstratives:** `este/ese/aquel` without tilde; old `éste/ése/aquél` appears in legal/historical prose. Accept; no auto-correct.
-- **Context accents:** `aún/aun`, `más/mas`, `tú/tu`, `mí/mi`, `sí/si`, `dé/de`, `sé/se`, `qué/que`, `cómo/como`, `dónde/donde`, `cuándo/cuando`, `porqué/porque/por qué/por que`. Require POS/context.
-- **`el agua/hacha/águila`:** feminine with stressed initial /a/ takes `el`, but `la misma`, `las aguas`; test exceptions.
-- **Impersonal plurals:** `hubieron`/`habían` vs plural subject (`Ellos habían llegado`); `hubieron de` = `tuvieron que`; `habemos` restricted. Test both directions.
-- **`dequeísmo`/`queísmo`:** include voseo triggers (`decís`, `pensás`) and correct `me di cuenta de que`.
-- **`sino` vs `si no`:** `No solo… sino también` vs `Si no querés, no vayas`.
-- **Regional gender/usage:** `el/la sida`, `el/la internet`, `el/la COVID` vary; avoid rules. `coger` is taboo in AR/MX but not grammar. `guagua` = baby in Chile, bus in the Caribbean; never synonym-correct.
+- **Voseo:** `vos tenés`, `sos`, `hablás`, `decís`, `vení`, `andá`, `decime`,
+  `contame`, `fijate`; `ustedes` como plural informal. Nunca son erratas ni
+  formas no estándar; añádelos al diccionario de AR y prueba las tres
+  configuraciones.
+- **Leísmo:** la RAE acepta `le/les` para un objeto directo masculino de persona
+  (`A Juan le vi`; el plural es menos frecuente pero aceptado). No lo señales.
+  `la dije` (laísmo) y `lo dije a ella` (loísmo) son errores; solo regúlalos con
+  contexto claro.
+- **Léxico regional:** `ordenador/computadora`, `móvil/celular`,
+  `coche/carro/auto`, `piso/departamento`, `nevera/refrigerador`,
+  `patata/papa`, `zumo/jugo`, `bolígrafo/lapicero/pluma`, `gafas/lentes`,
+  `conducir/manejar`, `subte/metro`, `colectivo/autobús/camión`,
+  `banqueta/acera/vereda`, `palta/aguacate`, `frutilla/fresa`,
+  `plata/lana/dinero`. Acepta todas.
+- **`solo/sólo`:** la norma moderna escribe `solo`; la tilde solo en ambigüedad
+  real. Acepta ambas; nunca como error de ortografía. El texto del BOE de 1978
+  tiene `sólo`/`éstas/aquéllos`: úsalo como verdadero negativo, no como objetivo
+  de corrección.
+- **Demostrativos:** `este/ese/aquel` sin tilde; `éste/ése/aquél` aparece en
+  prosa legal o histórica. Acéptalos; sin autocorrección.
+- **Acentos de contexto:** `aún/aun`, `más/mas`, `tú/tu`, `mí/mi`, `sí/si`,
+  `dé/de`, `sé/se`, `qué/que`, `cómo/como`, `dónde/donde`, `cuándo/cuando`,
+  `porqué/porque/por qué/por que`. Requieren POS/contexto.
+- **`el agua/hacha/águila`:** los femeninos con /a/ tónica inicial llevan `el`,
+  pero `la misma`, `las aguas`; prueba las excepciones.
+- **Plurales impersonales:** `hubieron`/`habían` frente a sujeto plural (`Ellos
+  habían llegado`); `hubieron de` = `tuvieron que`; `habemos` restringido.
+  Prueba ambas direcciones.
+- **`dequeísmo`/`queísmo`:** incluye disparadores de voseo (`decís`, `pensás`) y
+  el correcto `me di cuenta de que`.
+- **`sino` frente a `si no`:** `No solo… sino también` frente a `Si no querés,
+  no vayas`.
+- **Género/uso regional:** `el/la sida`, `el/la internet`, `el/la COVID` varían;
+  evita reglas. `coger` es tabú en AR/MX pero no es gramática. `guagua` = bebé
+  en Chile, autobús en el Caribe; nunca corrijas sinónimos.
 
-**Next steps:** move the four files to `gold/`; add 6–9 CC BY/PD excerpts per dialect; add one case per rule (28) + 30 dialect negatives; add the walker/budget harness; add `rule_id`; set first budgets/baseline.
+**Próximos pasos:** mover los cuatro archivos manuales a `gold/` ya está hecho;
+añadir 6–9 extractos CC BY/PD por dialecto; añadir un caso por regla (103) y 30
+negativos de dialecto; ampliar el recorrido y los presupuestos; y fijar los
+primeros presupuestos/línea base.

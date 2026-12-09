@@ -1,14 +1,24 @@
 # `jacinto-cli`
 
-A developer/debug CLI for Jacinto.
+CLI de desarrollo y depuración para Jacinto.
 
-It is used to inspect tokenization, dictionaries, and lint output while working
-on the engine. It is not a supported end-user surface; Neovim is.
+Sirve para inspeccionar la tokenización, los diccionarios y la salida de lints
+mientras se trabaja en el motor. No es una superficie soportada para usuarios
+finales; esa superficie es Neovim.
 
 ```sh
-# Lint text
+# Revisar un texto
 cargo run -p jacinto-cli -- lint "Voy a el mercado."
 
-# Dump the curated dictionary
+# Volcar el diccionario curado
 cargo run -p jacinto-cli -- words
+
+# Analizar tokens, spans o sintaxis superficial
+cargo run -p jacinto-cli -- parse "Texto de ejemplo."
+cargo run -p jacinto-cli -- spans "Texto de ejemplo."
+cargo run -p jacinto-cli -- syntax "Texto de ejemplo."
 ```
+
+`lint` acepta archivos o texto, lee de la entrada estándar si no se indica nada,
+y permite filtrar reglas con `--only` / `--ignore`, elegir el dialecto con
+`--dialect` y ajustar `--max-sentence-words`.

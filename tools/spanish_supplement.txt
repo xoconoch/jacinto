@@ -1,9 +1,9 @@
-# Extra Spanish words that are not in the public-domain lemario.
+# Palabras españolas adicionales que no están en el lemario de dominio público.
 #
-# One word per line. Blank lines and `#` comments are ignored.
-# Keep this list small: it is for common function words and forms that the
-# lemma-oriented source does not include. Prefer fixing the upstream source or
-# adding affix rules for anything systematic.
+# Una palabra por línea. Las líneas en blanco y los comentarios `#` se ignoran.
+# Mantén esta lista corta: es para palabras funcionales y formas comunes que la
+# fuente orientada a lemas no incluye. Prefiere corregir la fuente upstream o
+# añadir reglas de afijos para todo lo sistemático.
 aquella
 aquellas
 aquello

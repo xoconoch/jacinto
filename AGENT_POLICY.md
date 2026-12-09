@@ -1,13 +1,13 @@
-# Agent Policy
+# Política para agentes
 
-Jacinto is a personal fork of Harper. Changes may be authored with AI agents.
-Review generated changes before pushing them anywhere public, and do not send
-agent-authored patches to upstream Harper without reading upstream's
-`AGENT_POLICY.md` first.
+Jacinto es un fork personal de Harper. Los cambios pueden escribirse con agentes
+de IA. Revisa los cambios generados antes de publicarlos en cualquier sitio, y no
+envíes parches escritos por agentes a Harper upstream sin leer antes el
+`AGENT_POLICY.md` de upstream.
 
-The important rules for this repository:
+Las reglas importantes de este repositorio:
 
-- Keep the project Spanish-only and Neovim-first.
-- Run `just format` before handing work back.
-- Run `just check` and `just test-nvim` for code changes.
-- Keep the dictionary reproducible with `just dictionary-es`.
+- Mantén el proyecto solo para español y con Neovim como prioridad.
+- Ejecuta `just format` antes de entregar trabajo.
+- Ejecuta `just check` y `just test-nvim` para cambios de código.
+- Mantén el diccionario reproducible con `just dictionary-es`.

@@ -1,53 +1,62 @@
 # Jacinto
 
-Jacinto is a Spanish grammar and spelling checker for Neovim. It is a hard fork
-of [Harper](https://github.com/automattic/harper), trimmed to a single language
-and a single editor.
+Jacinto es un corrector ortográfico y gramatical de español para Neovim. Es un
+fork duro de [Harper](https://github.com/automattic/harper), recortado a un solo
+idioma y a un solo editor.
 
-It runs entirely offline. Nothing you write leaves your machine.
+Funciona completamente sin conexión. Nada de lo que escribes sale de tu máquina.
 
-## Status
+## Estado
 
-Early development. The Spanish dictionary, tokenizer, morphology/POS layer, LSP,
-Neovim plugin, and 101 Spanish rules work. The engine includes a syllabifier and
-stress engine, a generated lexical accent table, the core diacritic rules, a
-full agreement block, a verb block covering subjunctive mood, conditional
-protasis, periphrasis, gerund misuse, `ser/estar`, clitics, imperatives,
-irregular forms, and impersonal `haber`, plus a preposition/régime block,
-homophone rules, capitalization and orthography rules for demonyms, seasons,
-titles, acronyms, abbreviations, units, prefixes, and fixed expressions, punctuation-style rules
-for nested quotes, angle-quote spacing, dashes, and complex lists, style and
-anglicism checks, and dialect-aware voseo/leísmo handling. The English rule set
-has been removed.
+Desarrollo activo. Versión actual: **2.7.1**. Funcionan el diccionario de
+español, el tokenizador, la capa de morfología/POS, el LSP, el plugin de Neovim
+y **103 reglas de español**. El motor incluye un silabificador y un motor de
+acentuación, una tabla léxica de acentos generada, las reglas centrales de
+tildes diacríticas, un bloque completo de concordancia, un bloque verbal que
+cubre el modo subjuntivo, la prótasis condicional, las perífrasis, el mal uso
+del gerundio, `ser/estar`, los clíticos, los imperativos, las formas irregulares
+y el `haber` impersonal; además de un bloque de preposiciones y régimen,
+reglas de homófonos, reglas de mayúsculas y ortografía para gentilicios,
+estaciones, títulos, siglas, abreviaturas, unidades, prefijos y expresiones
+fijas, reglas de estilo de puntuación para comillas anidadas, espaciado de
+comillas angulares, rayas y listas complejas, comprobaciones de estilo y
+anglicismos, y manejo de voseo/leísmo según el dialecto. El conjunto de reglas
+de inglés se ha eliminado.
 
-### Performance
+Los documentos Markdown, MDX, texto plano, LaTeX, Typst y Org se comprueban a
+través del servidor local. En MDX se omiten las importaciones, los componentes
+JSX y las expresiones `{...}` para revisar solo la prosa.
 
-- LSP `initialize` responds in about **1.5 ms**.
-- First diagnostics after opening a typical document: about **30 ms**.
-- Typical `didChange` diagnostics: about **2.5 ms**.
-- `jacinto-cli lint` on a short text: about **35 ms** total.
-- The curated dictionary is shipped as precompiled `bincode`/FST blobs, so it
-  loads in about **26 ms** instead of parsing and expanding the text word list
-  at startup.
-- The LSP defers dictionary construction and linting until a document is opened,
-  and reuses dictionaries, ignored lints, and linters across edits.
+### Rendimiento
 
-## Requirements
+- El `initialize` del LSP responde en unos **1,5 ms**.
+- Los primeros diagnósticos tras abrir un documento típico tardan unos
+  **30 ms**.
+- Los diagnósticos típicos de `didChange` tardan unos **2,5 ms**.
+- `jacinto-cli lint` sobre un texto corto tarda unos **35 ms** en total.
+- El diccionario curado se distribuye como blobs `bincode`/FST precompilados,
+  así que carga en unos **26 ms** en lugar de analizar y expandir la lista de
+  palabras en texto al arrancar.
+- El LSP aplaza la construcción del diccionario y el linting hasta que se abre
+  un documento, y reutiliza diccionarios, lints ignorados y linters entre
+  ediciones.
 
-- Neovim 0.11+ (the plugin has a best-effort 0.10 fallback).
-- A Rust toolchain, or the Nix dev shell in `flake.nix`.
+## Requisitos
 
-## Build
+- Neovim 0.11+ (el plugin tiene una alternativa de mejor esfuerzo para 0.10).
+- Una toolchain de Rust, o el entorno de desarrollo de Nix en `flake.nix`.
+
+## Compilación
 
 ```sh
 nix develop --command cargo build --release -p jacinto-ls
 ```
 
-Put `target/release/jacinto-ls` on your `PATH`.
+Pon `target/release/jacinto-ls` en tu `PATH`.
 
-## Neovim setup
+## Configuración de Neovim
 
-With `lazy.nvim`:
+Con `lazy.nvim`:
 
 ```lua
 {
@@ -58,46 +67,51 @@ With `lazy.nvim`:
 }
 ```
 
-Or use the bundled `lsp/jacinto.lua` config directly with Neovim 0.11+.
+También puedes usar directamente la configuración incluida `lsp/jacinto.lua`
+con Neovim 0.11+.
 
-Commands: `:JacintoFix`, `:JacintoNext`, `:JacintoPrev`, `:JacintoAddWord`,
-`:JacintoDiagnostics`, `:JacintoInfo`, `:JacintoLanguage` is intentionally absent
-(Jacinto is Spanish-only). See `editors/nvim/README.md` for details.
+Comandos: `:JacintoFix`, `:JacintoNext`, `:JacintoPrev`, `:JacintoAddWord`,
+`:JacintoIgnoreLint`, `:JacintoDiagnostics`, `:JacintoInfo`. `:JacintoLanguage`
+está ausente a propósito (Jacinto es solo para español). Consulta
+`editors/nvim/README.md` para los detalles y las opciones de configuración.
 
-## Development
+## Desarrollo
 
 ```sh
 just check        # cargo check --workspace
 just format       # cargo fmt --all
-just test-nvim    # headless Neovim smoke test
-just build        # release binaries
-just dictionary-es # regenerate the dictionary and derived accent lexicon
+just lint         # clippy con los avisos como errores
+just test-rust    # toda la suite de Rust
+just test-nvim    # prueba de humo de Neovim sin interfaz
+just build        # binarios de release
+just dictionary-es # regenera el diccionario y los datos derivados
 ```
 
-The Nix shell provides Rust and the rest of the toolchain:
+El entorno de Nix proporciona Rust y el resto de la toolchain:
 
 ```sh
 nix develop
 ```
 
-## Workspace
+## Espacio de trabajo
 
-- `jacinto-core` — engine: lexing, spans, edits, dictionaries, lints.
-- `jacinto-ls` — language server consumed by Neovim.
-- `jacinto-cli` — developer/debug CLI.
-- `jacinto-dictionary-wordlist` — dictionary load/save helpers.
-- `jacinto-typst`, `jacinto-tex` — prose parsers.
-- `jacinto-brill`, `jacinto-pos-utils` — POS tagging primitives.
-- `editors/nvim` — the `jacinto.nvim` Lua plugin.
-- `tools` — dictionary build and supplement data.
+- `jacinto-core` — motor: lexing, spans, ediciones, diccionarios, lints.
+- `jacinto-ls` — servidor de lenguaje que consume Neovim.
+- `jacinto-cli` — CLI de desarrollo y depuración.
+- `jacinto-dictionary-wordlist` — utilidades de carga y guardado de
+  diccionarios.
+- `jacinto-typst`, `jacinto-tex` — analizadores de prosa.
+- `jacinto-brill`, `jacinto-pos-utils` — primitivas de etiquetado POS.
+- `editors/nvim` — el plugin Lua `jacinto.nvim`.
+- `tools` — script de construcción del diccionario y datos suplementarios.
 
-## Dictionary data
+## Datos del diccionario
 
-The curated word list is generated from the public-domain
-[olea/lemarios](https://github.com/olea/lemarios) project. See
+La lista de palabras curada se genera a partir del proyecto de dominio público
+[olea/lemarios](https://github.com/olea/lemarios). Consulta
 `tools/build_spanish_dictionary.py`.
 
-## Acknowledgements
+## Agradecimientos
 
-Jacinto builds on Harper by Automattic and contributors, used under the
-Apache-2.0 license.
+Jacinto se apoya en Harper, de Automattic y sus colaboradores, usado bajo la
+licencia Apache-2.0.

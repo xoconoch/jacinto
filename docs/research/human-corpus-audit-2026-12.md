@@ -1,32 +1,33 @@
-# Human corpus audit — December 2026
+# Auditoría de corpus humano — diciembre de 2026
 
-## Goal
+## Objetivo
 
-Measure Jacinto's diagnostics against prose that people actually wrote, not
-against constructed test sentences, and fix the most misleading rule.
+Medir los diagnósticos de Jacinto frente a prosa que personas reales escribieron,
+no frente a oraciones de prueba construidas, y corregir la regla más engañosa.
 
-## Sources
+## Fuentes
 
-A one-off sample of 1,004 sentences (18,440 words) was collected from:
+Se recogió una muestra puntual de 1.004 oraciones (18.440 palabras) de:
 
-- Spanish Stack Overflow questions (`api.stackexchange.com`, `site=es.stackoverflow`)
-- BBC Mundo RSS descriptions
-- Hipertextual RSS article bodies
+- Preguntas de Stack Overflow en español (`api.stackexchange.com`,
+  `site=es.stackoverflow`)
+- Descripciones RSS de BBC Mundo
+- Cuerpos de artículos RSS de Hipertextual
 
-Reddit's public JSON endpoint returned HTTP 403 without authentication, so it was
-not used. Sentences were split from paragraphs, code blocks and markup were
-removed, and each sentence was linted in its own document so that one sentence
-could not influence the next.
+El endpoint JSON público de Reddit devolvió HTTP 403 sin autenticación, por lo
+que no se usó. Las oraciones se separaron de los párrafos, se eliminaron los
+bloques de código y el marcado, y cada oración se analizó en su propio documento
+para que una oración no pudiera influir en la siguiente.
 
-The raw sample is intentionally **not** committed: it is third-party text and
-would make the clean-prose corpus non-reproducible. This note records the
-aggregate findings and the regression cases that were kept.
+La muestra cruda **no** se versiona a propósito: es texto de terceros y haría que
+el corpus de prosa limpia no fuera reproducible. Esta nota registra los
+hallazgos agregados y los casos de regresión que se conservaron.
 
-## Findings before the change
+## Hallazgos antes del cambio
 
-Of 1,671 diagnostics:
+De 1.671 diagnósticos:
 
-| Rule | Count |
+| Regla | Recuento |
 | --- | ---: |
 | `SpellCheck` | 998 |
 | `Spaces` | 128 |
@@ -37,180 +38,190 @@ Of 1,671 diagnostics:
 | `SpanishAdjectiveAgreement` | 34 |
 | `SpanishDeterminerAgreement` | 24 |
 
-`SpellCheck` mostly flagged technical terms, product names, and English
-identifiers. That is expected for Stack Overflow text and is not evidence of a
-grammar bug.
+`SpellCheck` marcaba sobre todo términos técnicos, nombres de productos e
+identificadores en inglés. Eso es lo esperable en texto de Stack Overflow y no es
+prueba de un fallo gramatical.
 
-`SpanishSubjectVerbAgreement` was the clear outlier. Manual review found that
-almost all 116 hits were false positives. Recurring causes:
+`SpanishSubjectVerbAgreement` era el caso atípico claro. La revisión manual
+encontró que casi las 116 coincidencias eran falsos positivos. Causas
+recurrentes:
 
-- A distant or prepositional noun was chosen instead of the real subject
+- Se elegía un sustantivo lejano o preposicional en lugar del sujeto real
   (`La cirugía ... en pacientes ... están`).
-- Proper names and acronyms were guessed to be plural because they end in `-s`
-  (`Santos`, `Studios`, `Awards`) or singular for the same reason.
-- Object relative clauses were read as subject relatives
+- Se suponía que nombres propios y siglas eran plurales por terminar en `-s`
+  (`Santos`, `Studios`, `Awards`) o singulares por la misma razón.
+- Las oraciones relativas de objeto se leían como relativas de sujeto
   (`revelaciones que realizó ...`).
-- Adverbial and fronted phrases were read as subjects
+- Las frases adverbiales y anticipadas se leían como sujetos
   (`En solo dos semanas llegará ...`).
-- Coordinated appositions were forced to plural
+- Las aposiciones coordinadas se forzaban a plural
   (`La escritora y activista ... cree`).
-- First/third-person syncretic forms were treated as person errors
-  (`Yo esperaría ...`).
+- Las formas sincréticas de primera/tercera persona se trataban como errores de
+  persona (`Yo esperaría ...`).
 
-## Change
+## Cambio
 
-`SpanishSubjectVerbAgreement` now parses only a local noun phrase before the
-verb instead of scanning backwards up to 14 words. It:
+`SpanishSubjectVerbAgreement` ahora analiza solo un sintagma nominal local antes
+del verbo, en lugar de escanear hacia atrás hasta 14 palabras. Ahora:
 
-- stops at punctuation, finite verbs, non-`de` prepositions, and conjunctions;
-- treats `de` complements as part of the noun phrase and resets determiner
-  agreement at each `de` boundary;
-- reads number from the nearest head determiner, falling back to dictionary
-  number;
-- treats proper names as singular unless the dictionary gives another number;
-- accepts `y` coordination only when both sides are nominal, and keeps a single
-  determiner plus coordinated nouns singular (apposition);
-- crosses `que` only for linking verbs, and only when the verb has no explicit
-  postverbal subject;
-- does not treat `ser`, `estar`, `parecer`, or `resultar` as inverted-subject
-  verbs, because their postverbal noun is usually a predicate;
-- skips person mismatches for `-ía` forms, where first and third person
-  singular are identical.
+- se detiene en puntuación, verbos finitos, preposiciones distintas de `de` y
+  conjunciones;
+- trata los complementos con `de` como parte del sintagma nominal y reinicia la
+  concordancia del determinante en cada frontera `de`;
+- lee el número del determinante núcleo más cercano, recurriendo al número del
+  diccionario como alternativa;
+- trata los nombres propios como singulares salvo que el diccionario dé otro
+  número;
+- acepta la coordinación con `y` solo cuando ambos lados son nominales, y
+  mantiene en singular un único determinante con sustantivos coordinados
+  (aposición);
+- cruza `que` solo para verbos copulativos, y solo cuando el verbo no tiene
+  sujeto posverbal explícito;
+- no trata `ser`, `estar`, `parecer` ni `resultar` como verbos de sujeto
+  invertido, porque su sustantivo posverbal suele ser un predicado;
+- omite las discordancias de persona en las formas en `-ía`, donde la primera y
+  la tercera persona del singular son idénticas.
 
-`SpanishGustarAgreement` now also covers `sorprender`, including the original
-report (`Cada día me sorprende más los límites`), and shares its verb table with
-the subject-verb rule.
+`SpanishGustarAgreement` ahora cubre también `sorprender`, incluido el informe
+original (`Cada día me sorprende más los límites`), y comparte su tabla de verbos
+con la regla de concordancia sujeto-verbo.
 
-## Findings after the change
+## Hallazgos después del cambio
 
-On the same sample, `SpanishSubjectVerbAgreement` fell from 116 diagnostics to
-4. Two were true positives:
+En la misma muestra, `SpanishSubjectVerbAgreement` bajó de 116 diagnósticos a 4.
+Dos eran verdaderos positivos:
 
 - `¿Qué consideraciones debería tener en cuenta?` → `deberían`
 - `Acá importan un archivo.` → `importa`
 
-Two remained false positives:
+Dos siguieron siendo falsos positivos:
 
-- `¿Cuál de las siguientes comparaciones es ...?` (interrogative pronoun subject)
-- `... solo algunos salen ...` (tokenization/English-token artefact)
+- `¿Cuál de las siguientes comparaciones es ...?` (sujeto con pronombre
+  interrogativo)
+- `... solo algunos salen ...` (artefacto de tokenización con token en inglés)
 
-Further precision work should focus on interrogative pronouns and on the
-adjective/determiner rules, which also showed false positives around English
-tokens and technical names. False positives are worse than missed lints here, so
-the rule was deliberately narrowed rather than extended.
+El trabajo de precisión posterior debería centrarse en los pronombres
+interrogativos y en las reglas de adjetivo/determinante, que también mostraron
+falsos positivos con tokens en inglés y nombres técnicos. Aquí los falsos
+positivos son peores que los avisos omitidos, así que la regla se acotó
+deliberadamente en lugar de ampliarse.
 
-## Regression cases
+## Casos de regresión
 
-The false-positive categories above are covered in
+Las categorías de falsos positivos anteriores están cubiertas en
 `jacinto-core/src/linting/spanish/subject_verb_agreement.rs`.
 
 
-## FineWeb-2 spot check
+## Comprobación puntual con FineWeb-2
 
-A second, smaller spot check used three FineWeb-2 `spa_Latn` shards
-(`000_00000`, `002_00007`, `004_00008`) and a balanced 3,000-sentence sample
-(1,000 per shard). The full Spanish subset is roughly 638 GB; downloading all of
-it is unnecessary for rule iteration.
+Una segunda comprobación puntual, más pequeña, usó tres fragmentos `spa_Latn` de
+FineWeb-2 (`000_00000`, `002_00007`, `004_00008`) y una muestra equilibrada de
+3.000 oraciones (1.000 por fragmento). El subconjunto completo de español ocupa
+unos 638 GB; descargarlo entero es innecesario para iterar sobre reglas.
 
-Before the spot-check fixes, the grammar-relevant counts were:
+Antes de las correcciones de la comprobación puntual, los recuentos relevantes
+para la gramática eran:
 
-| Rule | Count |
+| Regla | Recuento |
 | --- | ---: |
 | `SpanishAdjectiveAgreement` | 107 |
 | `SpanishDeterminerAgreement` | 80 |
 | `SpanishSubjectVerbAgreement` | 76 |
 
-The fixes from this pass were deliberately conservative:
+Las correcciones de esta pasada fueron deliberadamente conservadoras:
 
-- adjective agreement now ignores past participles, hyphenated compounds, and
-  adjectives that agree with the noun on their other side
+- la concordancia de adjetivo ahora ignora participios pasados, compuestos con
+  guion y adjetivos que concuerdan con el sustantivo de su otro lado
   (`la campaña Pequeños cambios`);
-- ambiguous borrowings such as `app`, `web`, `demo`, `review`, and `sauna` are
-  skipped;
-- determiner agreement skips capitalized nouns, foreign borrowings, and
-  ambiguous day names;
-- subject-verb agreement stops at the determiner that opens the subject noun
-  phrase, skips coordinated nouns with a single determiner when the reading is
-  ambiguous, and stops at non-`de` prepositions.
+- se omiten préstamos ambiguos como `app`, `web`, `demo`, `review` y `sauna`;
+- la concordancia de determinante omite sustantivos en mayúscula, préstamos
+  extranjeros y nombres de días ambiguos;
+- la concordancia sujeto-verbo se detiene en el determinante que abre el
+  sintagma nominal sujeto, omite sustantivos coordinados con un único
+  determinante cuando la lectura es ambigua y se detiene en preposiciones
+  distintas de `de`.
 
-On the same 3,000 sentences:
+En las mismas 3.000 oraciones:
 
-| Rule | Before | After |
+| Regla | Antes | Después |
 | --- | ---: | ---: |
 | `SpanishAdjectiveAgreement` | 107 | 77 |
 | `SpanishDeterminerAgreement` | 80 | 58 |
 | `SpanishSubjectVerbAgreement` | 76 | 75 |
-| Total diagnostics | 3,990 | 3,937 |
+| Diagnósticos totales | 3.990 | 3.937 |
 
-The remaining volume is dominated by `SpellCheck` on names, technical terms and
-English identifiers, which is expected for web text. The next iteration should
-sample by rule rather than by corpus size: take the remaining adjective,
-determiner, appositive and participle clusters, label 50–100 examples per rule,
-and fix only the categories with a clear false-positive mechanism.
+El volumen restante está dominado por `SpellCheck` sobre nombres, términos
+técnicos e identificadores en inglés, lo cual es esperable en texto web. La
+siguiente iteración debería muestrear por regla en lugar de por tamaño de corpus:
+tomar los grupos restantes de adjetivo, determinante, aposición y participio,
+etiquetar de 50 a 100 ejemplos por regla y corregir solo las categorías con un
+mecanismo claro de falso positivo.
 
-## Spell-check precision pass (10-article Wikipedia sample)
+## Pasada de precisión del corrector ortográfico (muestra de 10 artículos de Wikipedia)
 
-`SpellCheck` was the largest false-positive cluster: 638 reports on the same
-10 Spanish Wikipedia articles, dominated by proper names, Latin/Italian titles,
-English loanwords, Nahuatl and Mexican regionalisms, taxonomic epithets and
-phonetic notation.
+`SpellCheck` era el mayor grupo de falsos positivos: 638 informes en los mismos
+10 artículos de Wikipedia en español, dominados por nombres propios, títulos en
+latín/italiano, préstamos del inglés, nahuatlismos y regionalismos mexicanos,
+epítetos taxonómicos y notación fonética.
 
-The pass added four layers rather than word-by-word exceptions:
+La pasada añadió cuatro capas en lugar de excepciones palabra por palabra:
 
-- unknown capitalized words are treated as proper names;
-- quoted, parenthetical, hyphenated, starred and domain-fragment contexts are
-  skipped;
-- a lexical-plausibility layer accepts productive Spanish inflection,
-  derivation, compounds, gerunds and clitic forms;
-- a report requires a correction one edit away; otherwise the token is treated
-  as unknown vocabulary, not a demonstrable misspelling.
+- las palabras desconocidas en mayúscula se tratan como nombres propios;
+- se omiten los contextos entrecomillados, entre paréntesis, con guion, con
+  asterisco y de fragmento de dominio;
+- una capa de plausibilidad léxica acepta flexión, derivación, compuestos,
+  gerundios y formas con clítico productivos del español;
+- un informe exige una corrección a una edición de distancia; en caso contrario,
+  el token se trata como vocabulario desconocido, no como una falta demostrable.
 
-The pass also fixed a lexer bug: `lex_plural_digit` matched any word whose second
-character was `s` followed by a non-ASCII letter, splitting `así`, `usó`,
-`esófago` and `isótopo` into two tokens.
+La pasada también corrigió un fallo del lexer: `lex_plural_digit` coincidía con
+cualquier palabra cuyo segundo carácter fuera `s` seguido de una letra no ASCII,
+partiendo `así`, `usó`, `esófago` e `isótopo` en dos tokens.
 
-Result on the 10 articles:
+Resultado en los 10 artículos:
 
-| Metric | Before | After |
+| Métrica | Antes | Después |
 | --- | ---: | ---: |
-| `SpellCheck` reports | 638 | 5 |
-| Total reports | 1,291 | 668 |
+| Informes de `SpellCheck` | 638 | 5 |
+| Informes totales | 1.291 | 668 |
 
-All five remaining `SpellCheck` reports are genuine errors in the source text:
-`difunfir` → `difundir`, `concumir` → `consumir`, `musíca` → `música`,
-`méxicana` → `mexicana`, and `cósidos` → `cosidos`. The false-positive count for
-this rule on this sample is zero.
+Los cinco informes restantes de `SpellCheck` son errores genuinos del texto
+fuente: `difunfir` → `difundir`, `concumir` → `consumir`, `musíca` → `música`,
+`méxicana` → `mexicana` y `cósidos` → `cosidos`. El recuento de falsos positivos
+de esta regla en esta muestra es cero.
 
-## Fresh corpus from the Wikipedia dump (December 2026)
+## Corpus nuevo a partir del volcado de Wikipedia (diciembre de 2026)
 
-The first 10-article sample was retired to avoid tuning against the same texts.
-The replacement corpus comes from `eswiki-latest-pages-articles6.xml-p8794873p10294872.bz2`
-(733 MB, from the public Spanish Wikipedia dump), converted with pandoc and
-cleaned of templates, tables, references and image captions. The 10 articles are
-listed in `/tmp/opencode/wikipedia-jacinto/manifest.json`.
+La primera muestra de 10 artículos se retiró para evitar ajustar sobre los mismos
+textos. El corpus de reemplazo proviene de
+`eswiki-latest-pages-articles6.xml-p8794873p10294872.bz2` (733 MB, del volcado
+público de Wikipedia en español), convertido con pandoc y limpiado de plantillas,
+tablas, referencias y pies de imagen. Los 10 artículos están listados en
+`/tmp/opencode/wikipedia-jacinto/manifest.json`.
 
-| Metric | Value |
+| Métrica | Valor |
 | --- | ---: |
-| Articles | 10 |
-| Characters | ~165,000 |
-| Total diagnostics | 192 |
+| Artículos | 10 |
+| Caracteres | ~165.000 |
+| Diagnósticos totales | 192 |
 | `SpellCheck` | 0 |
 
-This pass also fixed two false-positive mechanisms found on the new texts:
+Esta pasada también corrigió dos mecanismos de falsos positivos encontrados en
+los textos nuevos:
 
-- `SpellCheck` was flagging accented finite verb forms (`archivó`, `recaudó`,
-  `anticipaba`, `especializó`, `tituló`) and agent nouns (`impulsora`,
-  `agregador`). The lexical layer now recognizes these compositionally.
-- `SpanishMisplacedSpaces` was flagging valid pairs such as `colocarlos en`
-  because shifting the final `s` produced `colocarlo sen`. The rule now checks
-  whether both fragments are already plausible Spanish forms, including clitics
-  and inflections.
+- `SpellCheck` marcaba formas verbales finitas con tilde (`archivó`, `recaudó`,
+  `anticipaba`, `especializó`, `tituló`) y sustantivos de agente (`impulsora`,
+  `agregador`). La capa léxica ahora los reconoce de forma composicional.
+- `SpanishMisplacedSpaces` marcaba pares válidos como `colocarlos en`, porque
+  desplazar la `s` final producía `colocarlo sen`. La regla ahora comprueba si
+  ambos fragmentos son ya formas plausibles del español, incluidas las formas con
+  clítico y las flexiones.
 
-The remaining diagnostics are dominated by style/typography policy
+Los diagnósticos restantes están dominados por política de estilo/tipografía
 (`LongSentences` 35, `NumericRangeEnDash` 28, `SpanishPrefixHyphen` 8,
-`SpanishUnitSpacing` 8, `SpanishDecimalComma` 6), foreign titles and proper
-names (`SpanishCommonAccents` 17), and residual POS/attachment ambiguity
+`SpanishUnitSpacing` 8, `SpanishDecimalComma` 6), títulos extranjeros y nombres
+propios (`SpanishCommonAccents` 17), y ambigüedad residual de POS/adjunción
 (`SpanishAdjectiveAgreement` 16, `SpanishSubjectVerbAgreement` 7,
-`SpanishDeterminerAgreement` 7). The syntax cluster is mostly false positives
-on common-gender nouns, predicate adjectives, postverbal subjects and copula +
-infinitive predicates.
+`SpanishDeterminerAgreement` 7). El grupo de sintaxis son en su mayoría falsos
+positivos sobre sustantivos de género común, adjetivos predicativos, sujetos
+posverbales y predicados de cópula + infinitivo.

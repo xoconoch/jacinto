@@ -1,51 +1,86 @@
-# Spanish morphology pipeline — research report
+# Canalización de morfología del español — informe de investigación
 
-**Bottom line:** no source gives complete Spanish gender + verb TAM under a permissive licence. RLA-ES is spelling-only; Wiktionary/kaikki is the practical source for noun/adjective gender and verb person/number/tense/mood; UD is validation. Recommended: kaikki → frequency-filtered TSV → conservative Rune flags, with CC BY-SA legal review.
+**Conclusión:** ninguna fuente ofrece género y TAM verbal completos del español
+con una licencia permisiva. RLA-ES solo cubre ortografía; Wiktionary/kaikki es
+la fuente práctica para género de sustantivos/adjetivos y persona/número/tiempo/
+modo de verbos; UD sirve de validación. Recomendación: kaikki → TSV filtrado por
+frecuencia → flags de Rune conservadores, con revisión legal de CC BY-SA.
 
-## Licence / coverage / conversion
+## Licencia / cobertura / conversión
 
-| Source | Licence | Coverage | Conversion |
+| Fuente | Licencia | Cobertura | Conversión |
 |---|---|---|---|
-| **RLA-ES** `es_ES` — https://github.com/sbosio/rla-es | MPL-1.1 **or** GPL-3+ **or** LGPL-3+ | 71,934 stems; `unmunch` gives 865,313 unique forms; 6,690 affix rules | Spelling only. `.dic`/`.aff` have **no morphological fields**; `G` derives feminine, `S` plural, `R/E/I/X/D` verb forms, but no POS/gender/TAM tags. |
-| **morph-fst** — https://github.com/CoderDayton/morph-fst | Apache-2.0 code; `data/spanish.morph` MPL-1.1 | 36,280 lemmas, 1,041,540 forms | UD-ish `V;IND;PRS;1;SG`, `N;SG`, `ADJ;SG`; **no noun/adjective gender**. |
-| **Wiktionary/kaikki** — https://kaikki.org/dictionary/Spanish/kaikki.org-dictionary-Spanish.jsonl.gz | CC BY-SA 4.0 + GFDL | 775,464 words, 879,175 senses; 8,850 verb tables; 92,024 gendered noun lemmas; 75,038 adjective lemmas | Direct: `pos`, `head_templates` (`m`/`f`), `forms[]` tags, `senses[]`. 1.0 GB JSONL; 102.5 MB gzip. |
-| **UD AnCora** — https://github.com/UniversalDependencies/UD_Spanish-AnCora | CC BY 4.0 per `LICENSE.txt`; README says GNU inherited — conflicting | 547,558 tokens, 38,806 forms, 25,959 lemmas; 2,235 verb lemmas | Gold features; only corpus occurrences, not paradigms. Validate/disambiguate. |
-| **UD GSD** — https://github.com/UniversalDependencies/UD_Spanish-GSD | CC BY-SA 4.0 | 423,258 tokens, 45,480 forms, 34,111 lemmas | Automatically tagged; lower authority. |
-| **olea/lemarios** — https://github.com/olea/lemarios | Public-domain dedication | 10,783 verb lemmas, 543,570 forms; no features | Surface fallback. Conjugations were scraped from RAE pages; provenance needs review. |
-| **esMorph** — https://github.com/SergeyShk/esMorph | MIT code; dictionary CC BY-SA 4.0 | 5.3 MB wheel; full analyses/forms | Easy converter, but overgenerates archaic forms (`fablar`, `fablava`); filter. |
-| **doozan/spanish_data** — https://github.com/doozan/spanish_data | CC-BY-4.0 repo; `frequency.csv` says CC-BY-SA 3.0 | 25,018 lemmas, 159,351 surfaces with POS | Ranking only; 88.7% of surfaces are in kaikki (verbs 91.2%, nouns 99.2%, adjectives 99.6%). |
-| **Fred Jehle** — https://github.com/ghidinelli/fred-jehle-spanish-verbs | CC BY-NC-SA 3.0 | 600 verbs, 11k forms | **Reject** (NonCommercial). |
-| **SVMorph** — https://github.com/CoDaS-Lab/SVMorph | No licence | ~1,000 verbs | **Reject** until licensed. |
+| **RLA-ES** `es_ES` — https://github.com/sbosio/rla-es | MPL-1.1 **o** GPL-3+ **o** LGPL-3+ | 71 934 raíces; `unmunch` da 865 313 formas únicas; 6 690 reglas de afijos | Solo ortografía. `.dic`/`.aff` no tienen **campos morfológicos**; `G` deriva femenino, `S` plural, `R/E/I/X/D` formas verbales, pero no etiquetas POS/género/TAM. |
+| **morph-fst** — https://github.com/CoderDayton/morph-fst | Código Apache-2.0; `data/spanish.morph` MPL-1.1 | 36 280 lemas, 1 041 540 formas | `V;IND;PRS;1;SG`, `N;SG`, `ADJ;SG` al estilo UD; **sin género de sustantivos/adjetivos**. |
+| **Wiktionary/kaikki** — https://kaikki.org/dictionary/Spanish/kaikki.org-dictionary-Spanish.jsonl.gz | CC BY-SA 4.0 + GFDL | 775 464 palabras, 879 175 acepciones; 8 850 tablas verbales; 92 024 lemas nominales con género; 75 038 lemas adjetivales | Directo: `pos`, `head_templates` (`m`/`f`), etiquetas de `forms[]`, `senses[]`. JSONL de 1,0 GB; 102,5 MB gzip. |
+| **UD AnCora** — https://github.com/UniversalDependencies/UD_Spanish-AnCora | CC BY 4.0 según `LICENSE.txt`; el README dice GNU heredado — contradictorio | 547 558 tokens, 38 806 formas, 25 959 lemas; 2 235 lemas verbales | Rasgos oro; solo ocurrencias del corpus, no paradigmas. Validar/desambiguar. |
+| **UD GSD** — https://github.com/UniversalDependencies/UD_Spanish-GSD | CC BY-SA 4.0 | 423 258 tokens, 45 480 formas, 34 111 lemas | Etiquetado automáticamente; menor autoridad. |
+| **olea/lemarios** — https://github.com/olea/lemarios | Dedicación al dominio público | 10 783 lemas verbales, 543 570 formas; sin rasgos | Respaldo superficial. Las conjugaciones se extrajeron de páginas de la RAE; la procedencia debe revisarse. |
+| **esMorph** — https://github.com/SergeyShk/esMorph | Código MIT; diccionario CC BY-SA 4.0 | Wheel de 5,3 MB; análisis/formas completos | Conversor sencillo, pero sobregenera formas arcaicas (`fablar`, `fablava`); filtra. |
+| **doozan/spanish_data** — https://github.com/doozan/spanish_data | Repo CC-BY-4.0; `frequency.csv` dice CC-BY-SA 3.0 | 25 018 lemas, 159 351 superficies con POS | Solo ranking; el 88,7 % de las superficies están en kaikki (verbos 91,2 %, sustantivos 99,2 %, adjetivos 99,6 %). |
+| **Fred Jehle** — https://github.com/ghidinelli/fred-jehle-spanish-verbs | CC BY-NC-SA 3.0 | 600 verbos, 11k formas | **Rechazar** (No comercial). |
+| **SVMorph** — https://github.com/CoDaS-Lab/SVMorph | Sin licencia | ~1 000 verbos | **Rechazar** hasta que tenga licencia. |
 
-Frequency: existing `hermitdave/FrequencyWords` `es_50k.txt` is MIT code / CC BY-SA 4.0 content; use at build time. `doozan` adds lemma ranks but another CC-BY-SA source. Avoid SUBTLEX-ESP (research/non-commercial).
+Frecuencia: el `es_50k.txt` de `hermitdave/FrequencyWords` es código MIT /
+contenido CC BY-SA 4.0; úsalo en tiempo de construcción. `doozan` añade rangos
+de lema, pero es otra fuente CC-BY-SA. Evita SUBTLEX-ESP
+(investigación/no comercial).
 
-## Findings
+## Hallazgos
 
-- **RLA-ES cannot answer “is `libro` masculine?” or “is `hablaba` 1st or 3rd person?”** `unmunch` gives spellings only. `morph-fst` recovers verb TAM and plural, but loses lexical gender.
-- **kaikki has what is needed**: verb `forms` like `{"form":"hablo","tags":["first-person","indicative","present","singular"]}`; nouns with `head_templates:[{"name":"es-noun","args":{"1":"m"}}]` and plural forms. Caveats: form-of records, obsolete/dialectal forms, `padre`→`madre` being another lemma, clitics, and `el/la` nouns.
-- **UD AnCora validates well.** On AnCora dev, the top-1,000-verb sample matches **99.95%** of finite feature sets on covered tokens; the top-5,000-nominal sample matches **99.96%** of gender/number (common-gender adjectives as wildcards). Coverage: 94.5% of AnCora finite verb tokens, 81.6% of nominal tokens.
+- **RLA-ES no puede responder “¿`libro` es masculino?” ni “¿`hablaba` es 1.ª o
+  3.ª persona?”** `unmunch` solo da grafías. `morph-fst` recupera TAM verbal y
+  plural, pero pierde el género léxico.
+- **kaikki tiene lo necesario**: `forms` verbales como
+  `{"form":"hablo","tags":["first-person","indicative","present","singular"]}`;
+  sustantivos con `head_templates:[{"name":"es-noun","args":{"1":"m"}}]` y
+  formas de plural. Advertencias: registros form-of, formas obsoletas o
+  dialectales, `padre`→`madre` como otro lema, clíticos y sustantivos `el/la`.
+- **UD AnCora valida bien.** En el dev de AnCora, la muestra de los 1 000 verbos
+  principales coincide con el **99,95 %** de los conjuntos de rasgos finitos en
+  los tokens cubiertos; la muestra de los 5 000 nominales principales coincide
+  con el **99,96 %** de género/número (adjetivos de género común como comodín).
+  Cobertura: 94,5 % de los tokens verbales finitos de AnCora y 81,6 % de los
+  tokens nominales.
 
-## Recommended pipeline
+## Canalización recomendada
 
-1. Cache `kaikki.org-dictionary-Spanish.jsonl.gz` (102.5 MB) with a pinned SHA-256; stream it, never commit the dump.
-2. Filter:
-   - Nouns: exactly one gender; lemma + `plural` forms; drop `feminine` counterparts and proper names; leave `el/la` ambiguous nouns (`frente`, `capital`, `orden`, `cura`) unannotated.
-   - Adjectives: four-form → M/F × S/P; invariable (`feliz`, `libre`) → no gender, S/P.
-   - Verbs: keep `source=conjugation`; drop `obsolete, archaic, dialectal, alternative, combined-form, table-tags, negative, vos-form, voseo`; drop multiword/clitic forms. Keep infinitive, gerund, past participle, finite indicative/subjunctive/imperative/conditional.
-3. Rank with `es_50k` by summing a lemma’s form counts. Include all lemmas, all forms of top ~1,000–1,500 verbs and top ~5,000–8,000 nominals; full paradigms (~1M forms) are too large.
-4. Write `tools/spanish_morphology.tsv` (gzip, derived facts only):
+1. Guarda en caché `kaikki.org-dictionary-Spanish.jsonl.gz` (102,5 MB) con un
+   SHA-256 fijado; procésalo en streaming y nunca confirmes el volcado.
+2. Filtra:
+   - Sustantivos: exactamente un género; lema + formas de `plural`; descarta
+     contrapartes `feminine` y nombres propios; deja sin anotar los sustantivos
+     ambiguos `el/la` (`frente`, `capital`, `orden`, `cura`).
+   - Adjetivos: cuatro formas → M/F × S/P; invariable (`feliz`, `libre`) → sin
+     género, S/P.
+   - Verbos: conserva `source=conjugation`; descarta `obsolete`, `archaic`,
+     `dialectal`, `alternative`, `combined-form`, `table-tags`, `negative`,
+     `vos-form`, `voseo`; descarta formas con varias palabras o con clíticos.
+     Conserva infinitivo, gerundio, participio pasado, indicativo/subjuntivo/
+     imperativo/condicional finitos.
+3. Ordena con `es_50k` sumando los recuentos de formas de cada lema. Incluye
+   todos los lemas y todas las formas de los ~1 000–1 500 verbos principales y
+   de los ~5 000–8 000 nominales principales; los paradigmas completos (~1M de
+   formas) son demasiado grandes.
+4. Escribe `tools/spanish_morphology.tsv` (gzip, solo hechos derivados):
    `surface  lemma  pos  gender  number  verb_form  mood  tense  person  lemma_rank  lemma_freq  source`
-5. In `build_spanish_dictionary.py`: read TSV, merge duplicate surfaces conservatively (intersection of gender/number/mood/tense/person), let `spanish_morphology.txt` overrides win, emit `word/FLAGS`.
-6. Add `SpanishVerbData { mood, tense, person, number, non_finite }` under `VerbData.spanish`; add `Mood`, `Tense`, `NonFiniteVerbForm`; merge in `VerbData::or`; extend `annotations.es.json` and the allowed-flag check.
-7. Add 15+ metadata tests, AnCora validation, and `just test-corpus`.
+5. En `build_spanish_dictionary.py`: lee el TSV, fusiona superficies duplicadas
+   de forma conservadora (intersección de género/número/modo/tiempo/persona),
+   deja que las anulaciones de `spanish_morphology.txt` ganen y emite
+   `word/FLAGS`.
+6. Añade `SpanishVerbData { mood, tense, person, number, non_finite }` bajo
+   `VerbData.spanish`; añade `Mood`, `Tense`, `NonFiniteVerbForm`; fusiona en
+   `VerbData::or`; amplía `annotations.es.json` y la comprobación de flags
+   permitidos.
+7. Añade 15+ pruebas de metadatos, validación con AnCora y `just test-corpus`.
 
-### Rune flags
+### Flags de Rune
 
-| Flag | Meaning | Flag | Meaning |
+| Flag | Significado | Flag | Significado |
 |---|---|---|---|
-| `V` | verb | `n/g/d` | infinitive/gerund/past participle |
-| `i/u/m/c` | indicative/subjunctive/imperative/conditional | `e/t/f/w` | present/preterite/imperfect/future |
-| `1/2/3` | person | `S/P` | singular/plural (top-level + verb) |
+| `V` | verbo | `n/g/d` | infinitivo/gerundio/participio pasado |
+| `i/u/m/c` | indicativo/subjuntivo/imperativo/condicional | `e/t/f/w` | presente/pretérito/imperfecto/futuro |
+| `1/2/3` | persona | `S/P` | singular/plural (nivel superior + verbo) |
 
 `annotations.es.json`:
 ```json
@@ -55,9 +90,13 @@ Frequency: existing `hermitdave/FrequencyWords` `es_50k.txt` is MIT code / CC BY
                     "verb": {"spanish": {"number": "Singular"}}}}
 ```
 
-**Limit:** one Rune entry holds one value per field. Syncretic forms (`hablaba` 1/3 sg; `casas` noun pl vs verb 2 sg) cannot carry both readings; emit only shared features (`hablaba/VifS`, `casas/Vie2FN`). For exact analyses, keep the TSV sidecar or make `VerbData.spanish` a `SmallVec<[SpanishVerbData; 2]>`.
+**Límite:** una entrada de Rune guarda un solo valor por campo. Las formas
+sincréticas (`hablaba` 1/3 sg; `casas` sustantivo pl frente a verbo 2 sg) no
+pueden llevar ambas lecturas; emite solo los rasgos compartidos
+(`hablaba/VifS`, `casas/Vie2FN`). Para análisis exactos, conserva el TSV
+sidecar o convierte `VerbData.spanish` en `SmallVec<[SpanishVerbData; 2]>`.
 
-### Sample rows
+### Filas de ejemplo
 
 ```text
 hablar  hablar  verb  -  -  Inf  -  -  -  16  1051556  kaikki
@@ -70,15 +109,34 @@ bueno   bueno   adj   M  S  -  -  -  -  55  259609  kaikki
 feliz   feliz   adj   -  S  -  -  -  -  110  159733  kaikki
 ```
 
-Rune: `hablar/Vn`, `hablo/Vie1S`, `hablaba/VifS`, `hablado/VdSM`, `libro/MSN`, `libros/MPN`, `bueno/MSA`, `feliz/SA`.
+Rune: `hablar/Vn`, `hablo/Vie1S`, `hablaba/VifS`, `hablado/VdSM`, `libro/MSN`,
+`libros/MPN`, `bueno/MSA`, `feliz/SA`.
 
-Samples: `sample_verbs_top1000.tsv` (999 lemmas, 66,266 rows), `sample_nominals_top5000.tsv` (3,371 nouns + 1,359 adjectives, 11,342 rows), `sample_rune.dict` (64,896 surfaces), `annotations.es.proposed.json`, `tsv_to_rune.py`, `build_samples.py`.
+Muestras: `sample_verbs_top1000.tsv` (999 lemas, 66 266 filas),
+`sample_nominals_top5000.tsv` (3 371 sustantivos + 1 359 adjetivos, 11 342
+filas), `sample_rune.dict` (64 896 superficies),
+`annotations.es.proposed.json`, `tsv_to_rune.py`, `build_samples.py`.
 
-## Legal review required
+## Revisión legal necesaria
 
-- **CC BY-SA:** the derived TSV/dictionary is a derivative database; keep it CC BY-SA 4.0 with notices; do not relicense as Apache-2.0. Confirm Apache code + CC BY-SA data.
-- **MPL-1.1:** RLA-ES/morph-fst data has file-level copyleft/notice obligations; compatibility with Apache-2.0 needs counsel.
-- **AnCora:** `LICENSE.txt` says CC BY 4.0; README says GNU inherited. Resolve before use.
-- **olea:** public-domain dedication may not clear RAE-scraped conjugations.
-- **Frequency selection:** CC BY-SA counts may make the selection derivative.
-- **Proper names / EU database rights:** filter names; confirm sui-generis rights.
+- **CC BY-SA:** el TSV/diccionario derivado es una base de datos derivada;
+  mantenlo bajo CC BY-SA 4.0 con avisos; no lo relicencies como Apache-2.0.
+  Confirma código Apache + datos CC BY-SA.
+- **MPL-1.1:** los datos de RLA-ES/morph-fst tienen obligaciones de copyleft y
+  aviso a nivel de archivo; la compatibilidad con Apache-2.0 necesita asesoría
+  legal.
+- **AnCora:** `LICENSE.txt` dice CC BY 4.0; el README dice GNU heredado.
+  Resuélvelo antes de usarlo.
+- **olea:** la dedicación al dominio público puede no aclarar las conjugaciones
+  extraídas de la RAE.
+- **Selección por frecuencia:** los recuentos CC BY-SA pueden hacer que la
+  selección sea derivada.
+- **Nombres propios / derechos de bases de datos de la UE:** filtra nombres;
+  confirma los derechos sui generis.
+
+## Estado de implementación
+
+La canalización ya está integrada de forma parcial: `tools/spanish_nominals.tsv`
+contiene los hechos derivados de kaikki y `just dictionary-es` reconstruye el
+diccionario, el léxico de acentos y los mapas verbales. El análisis esMorph se
+usa en tiempo de ejecución para POS y morfología en `jacinto-core/src/pos.rs`.

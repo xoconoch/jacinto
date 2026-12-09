@@ -1,54 +1,59 @@
-*jacinto.txt*  Spanish grammar and spelling checking for Neovim
+*jacinto.txt*  Corrección ortográfica y gramatical de español para Neovim
 
 ==============================================================================
-CONTENTS                                                     *jacinto-contents*
+ÍNDICE                                                     *jacinto-contents*
 
-1. Introduction ........................................... |jacinto-intro|
-2. Setup .................................................. |jacinto-setup|
-3. Commands ............................................... |jacinto-commands|
-4. Health ................................................. |jacinto-health|
-
-==============================================================================
-1. INTRODUCTION                                                 *jacinto-intro*
-
-Jacinto checks Spanish prose in Markdown and MDX, plain text, LaTeX, Typst, and
-Org buffers through the `jacinto-ls` language server. It is Spanish-only and
-runs entirely offline.
+1. Introducción ........................................... |jacinto-intro|
+2. Configuración .......................................... |jacinto-setup|
+3. Comandos ............................................... |jacinto-commands|
+4. Salud .................................................. |jacinto-health|
 
 ==============================================================================
-2. SETUP                                                       *jacinto-setup*
+1. INTRODUCCIÓN                                                 *jacinto-intro*
+
+Jacinto revisa prosa española en búferes Markdown y MDX, texto plano, LaTeX,
+Typst y Org a través del servidor de lenguaje `jacinto-ls`. Es solo para
+español y funciona completamente sin conexión.
+
+==============================================================================
+2. CONFIGURACIÓN                                               *jacinto-setup*
 
     require("jacinto").setup()
 
-`.mdx` files are detected as `markdown.mdx`; imports, JSX components, and
-`{expressions}` are skipped.
+Los archivos `.mdx` se detectan como `markdown.mdx`; se omiten las
+importaciones, los componentes JSX y las expresiones `{...}`.
 
-Optional configuration: >lua
+Configuración opcional: >lua
     require("jacinto").setup({
       cmd = { "jacinto-ls", "--stdio" },
       filetypes = { "markdown", "markdown.mdx", "mdx", "text", "tex", "typst", "org" },
       settings = {
-        jacinto = { diagnosticDelayMs = 400 },
+        jacinto = {
+          diagnosticDelayMs = 400,
+          maxSentenceWords = 60,
+          dialect = "Spain",
+        },
       },
     })
 <
-Diagnostics presentation is controlled by `vim.diagnostic.config()`.
+La presentación de los diagnósticos se controla con `vim.diagnostic.config()`.
+Consulta `editors/nvim/README.md` para el resto de opciones del servidor.
 
 ==============================================================================
-3. COMMANDS                                                 *jacinto-commands*
+3. COMANDOS                                                 *jacinto-commands*
 
-:JacintoFix             Show quickfix suggestions at the cursor.
-:JacintoNext            Jump to the next diagnostic.
-:JacintoPrev            Jump to the previous diagnostic.
-:JacintoAddWord         Add the word under the cursor to the user dictionary.
-:JacintoIgnoreLint      Ignore the diagnostic under the cursor.
-:JacintoDiagnostics     Put diagnostics in the quickfix list.
-:JacintoInfo            Show Jacinto client information.
+:JacintoFix             Muestra las sugerencias rápidas en el cursor.
+:JacintoNext            Salta al siguiente diagnóstico.
+:JacintoPrev            Salta al diagnóstico anterior.
+:JacintoAddWord         Añade la palabra bajo el cursor al diccionario de usuario.
+:JacintoIgnoreLint      Ignora el diagnóstico bajo el cursor.
+:JacintoDiagnostics     Coloca los diagnósticos en la lista de quickfix.
+:JacintoInfo            Muestra información del cliente de Jacinto.
 
 ==============================================================================
-4. HEALTH                                                     *jacinto-health*
+4. SALUD                                                      *jacinto-health*
 
-Run `:checkhealth jacinto` to verify that `jacinto-ls` is installed and that
-the client is attached.
+Ejecuta `:checkhealth jacinto` para verificar que `jacinto-ls` está instalado y
+que el cliente está conectado.
 
 vim:tw=78:ts=8:noet:ft=help:norl:

@@ -1,12 +1,12 @@
 # `jacinto-core`
 
-`jacinto-core` is the Spanish checker engine behind Jacinto, a Neovim-focused
-fork of Harper.
+`jacinto-core` es el motor de corrección de español detrás de Jacinto, un fork
+de Harper centrado en Neovim.
 
-It provides tokenization, document modeling, spans, edits, dictionaries,
-spellchecking, and lint rules. It is Spanish-only.
+Proporciona tokenización, modelado de documentos, spans, ediciones,
+diccionarios, corrección ortográfica y reglas de lint. Es solo para español.
 
-## Example
+## Ejemplo
 
 ```rust
 use jacinto_core::linting::{LintGroup, Linter};
@@ -27,12 +27,18 @@ for lint in linter.lint(&document) {
 }
 ```
 
-## Features
+## Características
 
-`concurrent`: use thread-safe primitives (`Arc` instead of `Rc`). Enabled by
-`jacinto-ls` because the server is async.
+- Parser de Markdown, MDX, texto plano, LaTeX, Typst y Org.
+- Diccionario curado, capa de morfología/POS y plausibilidad léxica para
+  reducir falsos positivos.
+- 103 reglas de español agrupadas por concordancia, verbos, preposiciones,
+  homófonos, puntuación, mayúsculas, ortografía, estilo y dialecto.
+- Corpus de regresión con puertas de falsos positivos y de errores.
+- `concurrent`: usa primitivas seguras entre hilos (`Arc` en lugar de `Rc`).
+  Lo activa `jacinto-ls` porque el servidor es asíncrono.
 
-## Related packages
+## Paquetes relacionados
 
-- `jacinto-ls` — the language server.
-- `jacinto-cli` — a developer/debug CLI.
+- `jacinto-ls` — el servidor de lenguaje.
+- `jacinto-cli` — CLI de desarrollo y depuración.

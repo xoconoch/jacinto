@@ -1,4 +1,4 @@
 # `jacinto-dictionary-wordlist`
 
-Provides utility methods for loading wordlists into Jacinto dictionaries. 
-See `cargo doc` for more details.
+Proporciona utilidades para cargar listas de palabras en los diccionarios de
+Jacinto. Consulta `cargo doc` para más detalles.

@@ -1,251 +1,331 @@
-# Jacinto Architecture
+# Arquitectura de Jacinto
 
-Jacinto is a Spanish-only, Neovim-only fork of Harper. The engine is Rust; the
-editor integration is Lua and the standard LSP protocol.
+Jacinto es un fork de Harper solo para español y solo para Neovim. El motor está
+escrito en Rust; la integración con el editor es Lua y el protocolo LSP estándar.
+El conjunto curado registra **103 reglas de español**; las reglas y los datos de
+inglés se han eliminado.
 
 ## Crates
 
-- `jacinto-core` — the checker engine: tokenization, documents, spans, edits,
-  dictionaries, spelling, and lint rules.
-- `jacinto-ls` — the language server. Speaks stdio LSP and publishes diagnostics
-  and code actions.
-- `jacinto-cli` — a developer tool for inspecting tokens, dictionaries, and lints.
-- `jacinto-dictionary-wordlist` — loads and saves user/workspace dictionaries.
-- `jacinto-typst`, `jacinto-tex` — parsers for prose filetypes.
-- `jacinto-pos-utils` — POS/chunking traits and legacy English models.
-- `esmorph` (crates.io) — Spanish morphological analyzer and POS tagger used by
-  `jacinto-core/src/pos.rs`; English Brill/Burn models are no longer used at
-  runtime.
+- `jacinto-core` — el motor del corrector: tokenización, documentos, spans,
+  ediciones, diccionarios, ortografía y reglas de lint.
+- `jacinto-ls` — el servidor de lenguaje. Habla LSP por stdio y publica
+  diagnósticos y acciones de código.
+- `jacinto-cli` — herramienta de desarrollo para inspeccionar tokens,
+  diccionarios y lints.
+- `jacinto-dictionary-wordlist` — carga y guarda diccionarios de usuario y de
+  espacio de trabajo.
+- `jacinto-typst`, `jacinto-tex` — analizadores para tipos de archivo de prosa.
+- `jacinto-pos-utils` — traits de POS/chunking y modelos heredados de inglés.
+- `jacinto-brill` — primitivas del etiquetador Brill.
+- `esmorph` (crates.io) — analizador morfológico y etiquetador POS de español
+  usado por `jacinto-core/src/pos.rs`; los modelos Brill/Burn de inglés ya no se
+  usan en tiempo de ejecución.
 
-## Neovim integration
+## Integración con Neovim
 
-`editors/nvim` contains the `jacinto.nvim` plugin:
+`editors/nvim` contiene el plugin `jacinto.nvim`:
 
-- `lsp/jacinto.lua` — Neovim 0.11+ LSP config, auto-discovered.
-- `lua/jacinto/init.lua` — `setup()` and user commands.
+- `lsp/jacinto.lua` — configuración LSP para Neovim 0.11+, autodescubierta.
+- `lua/jacinto/init.lua` — `setup()` y comandos de usuario.
 - `lua/jacinto/health.lua` — `:checkhealth jacinto`.
-- `tests/` — headless Neovim smoke test.
+- `tests/` — prueba de humo de Neovim sin interfaz.
 
-The server is started over stdio. It sends `textDocument/publishDiagnostics` and
-serves `textDocument/codeAction` quick fixes plus dictionary/ignore commands.
-There is no completion, hover, or formatting support.
+El servidor se inicia por stdio. Envía `textDocument/publishDiagnostics` y sirve
+acciones rápidas de `textDocument/codeAction`, además de los comandos de
+diccionario e ignorar lints. No hay autocompletado, hover ni formateo.
 
-## Dictionary pipeline
+El plugin registra los tipos de archivo `markdown`, `markdown.mdx`, `mdx`,
+`text`, `tex`, `typst` y `org`. Los archivos `.mdx` se detectan como
+`markdown.mdx` y el parser omite importaciones, componentes JSX y expresiones
+`{...}` para revisar únicamente la prosa.
 
-`tools/build_spanish_dictionary.py` downloads the public-domain `olea/lemarios`
-lemma list and a Spanish frequency list, keeps every lemma plus the most frequent
-surface forms, adds `tools/spanish_supplement.txt`, normalizes, deduplicates, and
-writes `jacinto-core/dictionary.es.dict`. The frequency list is used at build time
-only and is not shipped.
+## Configuración del servidor
 
-Spelling uses the curated dictionary plus a conservative Spanish plural fallback
-(`-s`, `-es`, `-ces` → `-z`) so plurals of known lemmas are accepted without
-expanding every form into the word list.
+El espacio de nombres de configuración es `jacinto`. `jacinto-ls` acepta, entre
+otras, estas opciones:
 
-## Accentuation
+- `diagnosticDelayMs` — se acepta por compatibilidad con la configuración del
+  plugin, pero el servidor actual no aplica ningún retraso configurable.
+- `maxSentenceWords` — número de palabras a partir del cual avisa
+  `LongSentences` (por defecto, 60).
+- `dialect` — `Spain` (por defecto), `Mexico` o `Argentina`.
+- `linters` — activa o desactiva reglas concretas por nombre.
+- `diagnosticSeverity` — `Error`, `Warning`, `Information` o `Hint`.
+- `userDictPath`, `fileDictPath`, `workspaceDictPath`, `ignoredLintsPath` —
+  rutas de los diccionarios y de los lints ignorados.
+- `maxFileLength` — tamaño máximo de archivo antes de omitirlo (120 000 bytes
+  por defecto).
+- `excludePatterns` — patrones glob de archivos que no se deben revisar.
+- `markdown.IgnoreLinkTitle` — ignora el título de los enlaces Markdown.
+- `codeActions.ForceStable` — coloca las acciones inestables al final.
 
-`jacinto-core/src/syllables.rs` implements orthographic syllabification, stress
-assignment, and written-accent placement for Spanish. It is validated against
-`jacinto-core/tests/syllables/vectors.json` (570 vectors covering hiatus,
-diphthongs, triphthongs, `h`, `ü`, prefixes, and disputed forms).
+## Canalización del diccionario
 
-`jacinto-core/data/spanish_accent_lexicon.tsv` maps common unaccented forms to
-their standard accented spellings. It is generated from the shipped dictionary
-and the build-time frequency list by
-`tools/build_spanish_accent_lexicon.py`; the generator filters out valid
-unaccented lemmas so pairs such as `papa`/`papá` and `sabana`/`sábana` are not
-confused. The lexicon feeds `SpanishCommonAccents` and also catches accents on
-the wrong vowel (`cáido` → `caído`).
+`tools/build_spanish_dictionary.py` descarga la lista de lemas de dominio
+público `olea/lemarios` y una lista de frecuencias del español, conserva cada
+lema más las formas superficiales más frecuentes, añade
+`tools/spanish_supplement.txt`, normaliza, deduplica y escribe
+`jacinto-core/dictionary.es.dict`. La lista de frecuencias se usa solo en tiempo
+de construcción y no se distribuye.
 
-The context rules on top of the engine are:
+La ortografía usa el diccionario curado más una alternativa conservadora para
+plurales del español (`-s`, `-es`, `-ces` → `-z`), de modo que se aceptan los
+plurales de lemas conocidos sin expandir todas las formas en la lista de
+palabras.
 
-- `SpanishStressAccent` — removes written accents the stress rules do not
-  require.
-- `SpanishDeTilde` — `dé` (verb) vs `de` (preposition).
-- `SpanishSiTilde` — `sí` (pronoun/adverb/answer) vs `si` (conditional).
-- `SpanishMasTilde` — `más` (comparative) vs `mas` (literary “but”).
-- `SpanishPorQueFamily` — `por qué`, `porque`, `porqué`, and `por que`.
+## Acentuación
 
-## Agreement
+`jacinto-core/src/syllables.rs` implementa la silabificación ortográfica, la
+asignación de acento prosódico y la colocación de la tilde escrita en español.
+Se valida contra `jacinto-core/tests/syllables/vectors.json` (570 vectores que
+cubren hiatos, diptongos, triptongos, `h`, `ü`, prefijos y formas discutidas).
 
-`jacinto-core/src/linting/spanish/agreement.rs` holds the shared clause helpers:
-subject discovery (before and after the verb), coordinated and relative
-subjects, prepositional-complement skipping, gender/number inflection, and a
-conservative third-person verb number change.
+`jacinto-core/data/spanish_accent_lexicon.tsv` relaciona formas átonas comunes
+con su grafía acentuada estándar. Se genera a partir del diccionario distribuido
+y de la lista de frecuencias de construcción con
+`tools/build_spanish_accent_lexicon.py`; el generador filtra los lemas átonos
+válidos para no confundir pares como `papa`/`papá` y `sabana`/`sábana`. El
+léxico alimenta `SpanishCommonAccents` y también detecta tildes en la vocal
+equivocada (`cáido` → `caído`).
 
-A named-entity layer lives in `jacinto-core/src/names/`. It groups capitalized
-sequences, acronyms, URL-like tokens and multiword names such as
-`Real Academia Española` or `Estados Unidos`, and exposes reliable name spans
-for `SpellCheck`, `SpanishDemonymCase`, `SpanishTitleCase` and
-`SpanishMisplacedSpaces`. `SpellCheck` treats an unknown capitalized word as a
-proper name and does not report it; capitalized typos are the accepted cost of
-not flagging the open class of Spanish names.
+Las reglas de contexto sobre el motor son:
 
-A document-zone layer lives in `jacinto-core/src/zones/`. It classifies
-sentences as prose, heading, table, reference, URL or foreign text, recognizes
-common abbreviations and symbolic/IPA tokens, and lets rules skip material that
-is not Spanish prose. It also detects quoted or parenthetical material,
-deliberately starred reconstructions, hyphen chains and domain fragments.
+- `SpanishStressAccent` — elimina tildes escritas que las reglas de acentuación
+  no exigen.
+- `SpanishDeTilde` — `dé` (verbo) frente a `de` (preposición).
+- `SpanishSiTilde` — `sí` (pronombre/adverbio/respuesta) frente a `si`
+  (condicional).
+- `SpanishMasTilde` — `más` (comparativo) frente a `mas` (“pero” literario).
+- `SpanishElAccent` — `él` (pronombre) frente a `el` (artículo).
+- `SpanishMiAccent`, `SpanishTeTilde`, `SpanishTuAccent` — pares como `mí/mi`,
+  `té/te` y `tú/tu`.
+- `SpanishSeQue` y `SpanishSiMismo` — `sé`/`se` y el reflexivo `sí mismo`.
+- `SpanishPorQueFamily` — `por qué`, `porque`, `porqué` y `por que`.
+- `SpanishInterrogativeAccents` y `SpanishIndirectInterrogatives` — tilde de
+  `que`, `quien`, `cual`, `donde`, `cuando`, `como`, `cuanto` y `por que` tras
+  `¿`/`¡` o en interrogativas indirectas.
 
-A lexical-plausibility layer lives in `jacinto-core/src/lexicon/`. Spanish has
-productive inflection, derivation and clitics, so absence from the dictionary
-is not evidence of a misspelling. The layer accepts gender/number inflection,
-`-mente`, `-ción`, `-ísimo`, diminutives, agent and quality suffixes, productive
-prefixes, compounds, gerunds and clitic forms. It also recognizes
-Latin/Italian/French/German/English orthographic signatures. `SpellCheck` only
-reports a lowercase word when a correction one edit away exists; otherwise the
-word is treated as a loanword, regionalism or technical term. This keeps the
-checker high-precision and leaves unknown vocabulary to future lexicon growth.
+## Concordancia
 
-The lexer also guards plural-digit forms (`1990s`) so that a word beginning with
-a letter and `s` before an accented vowel (`así`, `isótopo`) is not split into
-two tokens.
+`jacinto-core/src/linting/spanish/agreement.rs` contiene los ayudantes
+compartidos de cláusula: descubrimiento del sujeto (antes y después del verbo),
+sujetos coordinados y relativos, omisión de complementos preposicionales,
+inflexión de género/número y un cambio conservador del número del verbo en
+tercera persona.
 
-A shallow syntax layer lives in `jacinto-core/src/syntax/`. It builds noun,
-preposition and adjective phrases, finds their heads, segments clauses, groups
-coordinations and exposes `subject_of`, `modifier_target` and
-`appositive_head` for agreement rules. It is deliberately shallow and abstains
-when the structure is ambiguous. `jacinto-cli syntax` prints the analysis for
-debugging.
+Una capa de entidades nombradas vive en `jacinto-core/src/names/`. Agrupa
+secuencias de mayúsculas, siglas, tokens con forma de URL y nombres de varias
+palabras como `Real Academia Española` o `Estados Unidos`, y expone spans de
+nombre fiables para `SpellCheck`, `SpanishDemonymCase`, `SpanishTitleCase` y
+`SpanishMisplacedSpaces`. `SpellCheck` trata una palabra desconocida con
+mayúscula inicial como nombre propio y no la reporta; las erratas con mayúscula
+son el coste aceptado de no señalar la clase abierta de nombres españoles.
 
-The agreement rules are:
+Una capa de zonas de documento vive en `jacinto-core/src/zones/`. Clasifica las
+oraciones como prosa, encabezado, tabla, referencia, URL o texto extranjero,
+reconoce abreviaturas comunes y tokens simbólicos/IPA, y permite que las reglas
+omitan material que no es prosa española. También detecta material entre
+comillas o paréntesis, reconstrucciones marcadas deliberadamente con asterisco,
+cadenas con guiones y fragmentos de dominio.
 
-- `SpanishSubjectVerbAgreement` — explicit pronouns, noun phrases, inverted
-  subjects, coordinated subjects, object relatives, long-distance subjects,
-  collectives, and metonymic singular subjects.
-- `SpanishPredicateAdjectiveAgreement` — predicate adjectives after `ser`,
-  `estar`, `parecer`, `resultar`, including relative clauses and coordinated
-  predicates.
-- `SpanishParticipleAgreement` — passive and `estar` participles, while leaving
-  `haber` compound tenses invariant.
-- `SpanishImpersonalSeAgreement` — passive-reflexive `se` with plural/singular
-  noun phrases.
-- `SpanishAppositiveAgreement` — comma-set adjective appositives.
+Una capa de plausibilidad léxica vive en `jacinto-core/src/lexicon/`. El español
+tiene inflexión, derivación y clíticos productivos, así que la ausencia en el
+diccionario no es prueba de una errata. La capa acepta inflexión de
+género/número, `-mente`, `-ción`, `-ísimo`, diminutivos, sufijos de agente y
+cualidad, prefijos productivos, compuestos, gerundios y formas con clíticos.
+También reconoce firmas ortográficas del latín, italiano, francés, alemán e
+inglés. `SpellCheck` solo reporta una palabra en minúscula cuando existe una
+corrección a una edición de distancia; en caso contrario, la palabra se trata
+como préstamo, regionalismo o tecnicismo. Esto mantiene el corrector con alta
+precisión y deja el vocabulario desconocido al crecimiento futuro del léxico.
+
+El lexer también protege las formas con dígitos en plural (`1990s`) para que una
+palabra que empieza por letra y `s` antes de vocal acentuada (`así`, `isótopo`)
+no se divida en dos tokens.
+
+Una capa de sintaxis superficial vive en `jacinto-core/src/syntax/`. Construye
+sintagmas nominales, preposicionales y adjetivales, encuentra sus núcleos,
+segmenta cláusulas, agrupa coordinaciones y expone `subject_of`,
+`modifier_target` y `appositive_head` para las reglas de concordancia. Es
+deliberadamente superficial y se abstiene cuando la estructura es ambigua.
+`jacinto-cli syntax` imprime el análisis para depuración.
+
+Las reglas de concordancia son:
+
+- `SpanishSubjectVerbAgreement` — pronombres explícitos, sintagmas nominales,
+  sujetos invertidos, sujetos coordinados, relativas de objeto, sujetos a
+  distancia, colectivos y sujetos singulares metonímicos.
+- `SpanishPredicateAdjectiveAgreement` — adjetivos predicativos tras `ser`,
+  `estar`, `parecer`, `resultar`, incluidas las relativas y los predicados
+  coordinados.
+- `SpanishAdjectiveAgreement` — concordancia de género y número entre el
+  adjetivo y el sustantivo.
+- `SpanishDeterminerAgreement` — concordancia del artículo con el sustantivo.
+- `SpanishQuantifierAgreement` — concordancia de `mucho`, `poco`, `todo` y
+  similares con el sustantivo.
+- `SpanishParticipleAgreement` — participios pasivos y con `estar`, sin tocar
+  los tiempos compuestos con `haber`.
+- `SpanishImpersonalSeAgreement` — `se` pasivo-reflejo con sintagmas nominales
+  en plural o singular.
+- `SpanishGustarAgreement` — concordancia de `gustar`, `encantar`, `doler` y
+  `sorprender` con su sujeto.
+- `SpanishAppositiveAgreement` — aposiciones adjetivas entre comas.
 - `SpanishApocope` — `cualquier`, `gran`, `veintiún`, `cien`, `primer`,
-  `algún`, `ningún`, plus feminine forms.
-- `SpanishGenderSuffix` — productive gender endings such as `-ción`, `-dad`,
-  `-tad`, `-umbre`, `-ie`, `-sis`, `-itis`, `-osis`, `-triz`, and Greek `-ma`.
+  `algún`, `ningún`, además de las formas femeninas.
+- `SpanishGenderSuffix` — terminaciones productivas de género como `-ción`,
+  `-dad`, `-tad`, `-umbre`, `-ie`, `-sis`, `-itis`, `-osis`, `-triz` y la `-ma`
+  griega.
+- `SpanishElAgua` — femeninos que empiezan por `a` tónica y llevan `el`/`un` en
+  singular.
+- `SpanishFeminineExceptions` y `SpanishMasculineExceptions` — sustantivos que
+  no siguen la terminación esperada (`-o` femenino, `-a` masculino).
 
-## Verb system
+## Sistema verbal
 
-`tools/build_spanish_verb_maps.py` generates compact maps from the Wiktionary
-verb morphology:
+`tools/build_spanish_verb_maps.py` genera mapas compactos a partir de la
+morfología verbal de Wiktionary:
 
-- `spanish_subjunctive_map.tsv` — present indicative → present subjunctive.
-- `spanish_conditional_subjunctive.tsv` — conditional → imperfect subjunctive.
-- `spanish_gerund_map.tsv` — infinitive → gerund.
-- `spanish_ser_estar.tsv` — `ser` form → `estar` form for the same features.
-- `spanish_periphrasis.tsv` — finite auxiliary form → lemma.
+- `spanish_subjunctive_map.tsv` — presente de indicativo → presente de
+  subjuntivo.
+- `spanish_conditional_subjunctive.tsv` — condicional → imperfecto de
+  subjuntivo.
+- `spanish_gerund_map.tsv` — infinitivo → gerundio.
+- `spanish_ser_estar.tsv` — forma de `ser` → forma de `estar` para los mismos
+  rasgos.
+- `spanish_periphrasis.tsv` — forma auxiliar finita → lema.
 
-The verb rules are:
+Las reglas verbales son:
 
-- `SpanishSubjunctiveMood` — triggers such as `quiero que`, `ojalá`, `para que`,
-  `antes de que`, `no creo que`, and impersonal expressions.
+- `SpanishSubjunctiveMood` — disparadores como `quiero que`, `ojalá`, `para
+  que`, `antes de que`, `no creo que` y expresiones impersonales.
 - `SpanishConditionalProtasis` — `Si tendría` → `Si tuviera`.
 - `SpanishVerbPeriphrasis` — `voy comer` → `voy a comer`, `acabo comer` →
   `acabo de comer`, `estoy comer` → `estoy comiendo`.
 - `SpanishGerundMisuse` — `es estudiando` → `está estudiando`.
-- `SpanishSerEstar` — state adjectives with `ser`, professions with `estar`,
-  and evaluative adverbs.
+- `SpanishSerEstar` — adjetivos de estado con `ser`, profesiones con `estar` y
+  adverbios evaluativos.
 - `SpanishCliticPlacement` — `Quiero lo ver` → `Lo quiero ver`.
+- `SpanishCliticOrder` — `me se` → `se me` y variantes.
 - `SpanishCliticDuplication` — `A mí gusta` → `A mí me gusta`.
+- `SpanishPronounOrder` — orden de los pronombres átonos.
 - `SpanishImperativeClitics` — `da me lo` → `dámelo`.
-- `SpanishPreteriteEndings` and `SpanishIrregularForms` — nonstandard paradigms.
-- `SpanishHaberImpersonal` — `haber que` → `hay que`; existing rules cover
-  `han habido`, `habían`, `hubieron`, `habemos`, and `a`/`ha` before participles.
+- `SpanishPreteriteEndings` y `SpanishIrregularForms` — paradigmas no
+  estándar.
+- `SpanishHaberImpersonal` — `haber que` → `hay que`; las reglas existentes
+  cubren `han habido`, `habían`, `hubieron`, `habemos` y `a`/`ha` antes de
+  participio.
+- `SpanishHaParticiple` — `a` preposicional frente a `ha` auxiliar.
+- `SpanishHabemos` — `habemos` → `hemos` en la primera persona del plural.
+- `SpanishHaberSi` — `haber si` → `a ver si`.
 
-## Prepositions, homophones and punctuation
+## Preposiciones, homófonos y puntuación
 
-- `SpanishPrepositionRegime` and `SpanishNominalRegime` cover verb and
-  adjective/noun régime (`depende de`, `insiste en`, `capaz de`, `fiel a`).
-- `SpanishPorPara`, `SpanishPlacePrepositions`, and
-  `SpanishPrepositionalLocutions` cover fixed `por/para` expressions, place
-  prepositions, and locutions such as `antes de que` and `en caso de que`.
-- Homophone rules cover `haya/halla/allá`, `vaya/valla/baya`, `tubo/tuvo`,
-  `abría/habría`, `conque/con que`, and `ahí/hay`.
-- Punctuation rules cover vocative commas, enumeration commas, decimal commas,
-  ordinal marks (`1.º`, `2.ª`), and ellipsis spacing.
+- `SpanishPrepositionRegime` y `SpanishNominalRegime` cubren el régimen verbal y
+  el de adjetivos/sustantivos (`depende de`, `insiste en`, `capaz de`,
+  `fiel a`).
+- `SpanishPorPara`, `SpanishPlacePrepositions` y
+  `SpanishPrepositionalLocutions` cubren expresiones fijas con `por`/`para`,
+  preposiciones de lugar y locuciones como `antes de que` y `en caso de que`.
+- `SpanishContractions` contrae `a el` → `al` y `de el` → `del`.
+- `SpanishDequeismo`, `SpanishQueismo` y `SpanishRegimeQueismo` cubren el uso
+  incorrecto de `de que` y las preposiciones exigidas por el verbo.
+- Las reglas de homófonos cubren `haya/halla/allá`, `vaya/valla/baya`,
+  `tubo/tuvo`, `abría/habría`, `conque/con que`, `ahí/hay`, `echo/hecho` y
+  `sino/si no`.
+- Las reglas de puntuación cubren la coma vocativa, la coma enumerativa, la coma
+  decimal, las marcas de ordinal (`1.º`, `2.ª`), el espaciado de los puntos
+  suspensivos, y la apertura y el cierre de `¿?` y `¡!`.
 
-## Capitalization and orthography
+## Mayúsculas y ortografía
 
-- `SpanishDemonymCase`, `SpanishSeasonCase`, and `SpanishTitleCase` lowercase
-  demonyms, seasons, and common titles in the middle of a sentence.
-- `SpanishAcronymCase` lowercases lexicalized acronyms such as `sida` and `ovni`
-  while leaving uppercase initialisms like `ONU` alone.
-- `SpanishAbbreviation` adds the missing period in `Sr`, `Ud`, and `etc`.
-- `SpanishAbbreviationSpacing` fixes compound abbreviations such as `EE.UU.`
-  and `nº`.
-- `SpanishUnitSpacing` separates numbers from units and percent signs.
-- `SpanishPrefixHyphen` removes an unnecessary hyphen after productive prefixes
-  while preserving uppercase acronyms (`pro-UE`).
-- `SpanishCompoundWords` separates fixed expressions such as `através` and
-  `osea`.
-- Accented `-mente` adverbs are covered by the generated accent lexicon and the
-  common-accent rule.
+- `SpanishDemonymCase`, `SpanishSeasonCase` y `SpanishTitleCase` escriben en
+  minúscula gentilicios, estaciones y títulos comunes en medio de una oración.
+- `SpanishLanguageCase` escribe en minúscula los nombres de idiomas.
+- `SpanishMonthDayCase` escribe en minúscula los meses y los días de la semana.
+- `SpanishAcronymCase` escribe en minúscula siglas lexicalizadas como `sida` y
+  `ovni`, y deja intactas las siglas en mayúscula como `ONU`.
+- `SpanishAbbreviation` añade el punto que falta en `Sr`, `Ud` y `etc`.
+- `SpanishAbbreviationSpacing` corrige abreviaturas compuestas como `EE.UU.` y
+  `nº`.
+- `SpanishUnitSpacing` separa los números de las unidades y del signo de
+  porcentaje.
+- `SpanishPrefixHyphen` elimina un guion innecesario después de prefijos
+  productivos y conserva las siglas en mayúscula (`pro-UE`).
+- `SpanishCompoundWords` separa expresiones fijas como `através` y `osea`.
+- Los adverbios en `-mente` con tilde están cubiertos por el léxico de acentos
+  generado y por la regla de acentos comunes.
 
-## Punctuation style
+## Estilo de puntuación
 
-- `SpanishQuoteHierarchy` switches nested quotes to the next typographic level:
-  `«… “…” …»` and `“…” → ‘…’`.
-- `SpanishAngleQuoteSpacing` removes spaces just inside `«»`.
-- `SpanishEllipsisQuoteSpacing` removes spaces between an ellipsis and a
-  quotation or citation bracket.
-- `SpanishDialogueDash` normalizes `--` and spaced hyphens used as dashes to an
-  em dash.
-- `SpanishComplexListSemicolon` separates coordinated groups in long lists with
-  a semicolon.
-- `SpanishQuoteStyle` is a disabled-by-default, dialect-aware rule that suggests
-  `«»` in Spain and `“”` elsewhere. It never touches source text that already
-  uses smart or angle quotes, which keeps Typst and similar smart-quote parsers
-  safe.
-- The lexer treats ASCII quotes, smart quotes, and `«»` as quotation tokens, and
-  quote matching supports nesting.
+- `SpanishQuoteHierarchy` cambia las comillas anidadas al siguiente nivel
+  tipográfico: `«… “…” …»` y `“…” → ‘…’`.
+- `SpanishAngleQuoteSpacing` elimina los espacios justo dentro de `«»`.
+- `SpanishEllipsisQuoteSpacing` elimina los espacios entre unos puntos
+  suspensivos y una comilla o un corchete de cita.
+- `SpanishDialogueDash` normaliza `--` y los guiones con espacios usados como
+  raya a una raya tipográfica.
+- `SpanishComplexListSemicolon` separa grupos coordinados en listas largas con
+  punto y coma.
+- `SpanishQuoteStyle` es una regla desactivada por defecto y sensible al
+  dialecto que sugiere `«»` en España y `“”` fuera de España. Nunca toca texto
+  que ya usa comillas tipográficas o angulares, lo que mantiene seguros a Typst
+  y a otros analizadores de comillas tipográficas.
+- El lexer trata las comillas ASCII, las comillas tipográficas y `«»` como
+  tokens de cita, y el emparejamiento de comillas admite anidamiento.
 
-## Style and dialect
+## Estilo y dialecto
 
 - `SpanishAnglicisms`, `SpanishWordiness`, `SpanishLightVerb`,
-  `SpanishMenteStacking`, and `SpanishLongNounChain` cover style, anglicism,
-  wordiness, light-verb, `-mente` stacking, and long-noun-chain issues.
-- `SpanishMuletillas` flags common filler expressions such as `de hecho`,
-  `en plan`, `es que` at the start of a sentence, and `pues`.
-- `SpanishMisplacedSpaces` catches a character that crossed a word boundary,
-  such as `Quieroh acer` → `Quiero hacer` and `N opuede serc ierto` →
-  `No puede ser cierto`. It only fires when the corrected words are known and
-  the joined pair is not a single known word.
-- `SpanishInclusiveStyle` is an optional, disabled-by-default style-policy rule.
-- `SpanishVoseo` and `SpanishLeismo` are dialect-aware: voseo is flagged only in
-  the Spain profile, and leísmo only outside Spain. `SpanishLaismoLoismo` flags
-  laísmo/loísmo in all variants.
-- Accepted variants such as `guion/guión` and `periodo/período` are left alone.
+  `SpanishMenteStacking` y `SpanishLongNounChain` cubren estilo, anglicismos,
+  verbosidad, verbos ligeros, acumulación de `-mente` y cadenas nominales
+  largas.
+- `SpanishMuletillas` señala expresiones de relleno habituales como `de hecho`,
+  `en plan`, `es que` al inicio de una oración y `pues`.
+- `SpanishRedundancy` señala redundancias como `subir arriba` o `más mejor`.
+- `SpanishMisplacedSpaces` detecta un carácter que ha cruzado un límite de
+  palabra, como `Quieroh acer` → `Quiero hacer` y `N opuede serc ierto` →
+  `No puede ser cierto`. Solo actúa cuando las palabras corregidas son
+  conocidas y el par unido no forma una única palabra conocida.
+- `SpanishInclusiveStyle` es una regla opcional de política de estilo,
+  desactivada por defecto.
+- `SpanishVoseo` y `SpanishLeismo` dependen del dialecto: el voseo solo se
+  señala en el perfil de España, y el leísmo solo fuera de España.
+  `SpanishLaismoLoismo` señala laísmo y loísmo en todas las variantes.
+- Se dejan intactas variantes aceptadas como `guion/guión` y
+  `periodo/período`.
 
-## Regression corpus
+## Corpus de regresión
 
-- `jacinto-core/tests/corpus/gold/` is the zero-lint false-positive gate with a
-  minimum of 10,000 words.
-- `jacinto-core/tests/corpus/error/cases.tsv` drives the error corpus. Each case
-  must be detected by the named rule, the correction must match exactly, and the
-  corrected sentence must produce zero lints.
-- `just test-corpus` runs both gates.
+- `jacinto-core/tests/corpus/gold/` es la puerta de falsos positivos con cero
+  lints y un mínimo de 10 000 palabras.
+- `jacinto-core/tests/corpus/error/cases.tsv` impulsa el corpus de errores.
+  Cada caso debe ser detectado por la regla indicada, la corrección debe
+  coincidir exactamente y la oración corregida no debe producir ningún lint.
+- `just test-corpus` ejecuta ambas puertas.
 
-## Performance
+## Rendimiento
 
-- The curated dictionary is generated into `jacinto-core/data/spanish_words.bin`
-  and `spanish_fst.bin` by the examples invoked from `just dictionary-es`. The
-  LSP and CLI load these precompiled blobs instead of parsing and expanding the
-  text dictionary at startup.
-- `FstDictionary` stores a lowercase-word FST plus an indexed word/metadata
-  vector. Exact lookups use the FST; fuzzy lookups use the same map with a
-  Levenshtein automaton.
-- `jacinto-ls` defers dictionary and linter construction until a document is
-  opened. On subsequent changes it reuses the document's dictionary, ignored
-  lints, and linter, and only reparses/lints the buffer.
-- The release profile uses fat LTO, one codegen unit, and symbol stripping.
-- `jacinto-core/examples/bench_startup.rs` is a small profiling aid for
-  dictionary/LintGroup startup costs.
+- El diccionario curado se genera en `jacinto-core/data/spanish_words.bin` y
+  `spanish_fst.bin` mediante los ejemplos invocados desde `just dictionary-es`.
+  El LSP y la CLI cargan estos blobs precompilados en lugar de analizar y
+  expandir el diccionario en texto al arrancar.
+- `FstDictionary` guarda un FST de palabras en minúscula más un vector
+  indexado de palabra/metadatos. Las consultas exactas usan el FST; las
+  difusas usan el mismo mapa con un autómata de Levenshtein.
+- `jacinto-ls` aplaza la construcción del diccionario y del linter hasta que se
+  abre un documento. En los cambios posteriores reutiliza el diccionario, los
+  lints ignorados y el linter del documento, y solo reanaliza y revisa el
+  búfer.
+- El perfil de release usa LTO fat, una unidad de codegen y eliminación de
+  símbolos.
+- `jacinto-core/examples/bench_startup.rs` es una pequeña ayuda de perfilado
+  para los costes de arranque del diccionario y de `LintGroup`.
 
-## Design constraints
+## Restricciones de diseño
 
-- Spanish only; the English rule set and data have been removed.
-- Neovim is the only supported surface.
-- No telemetry and no network access at runtime.
-- Diagnostics are configurable in the client, not forced by the server.
+- Solo español; el conjunto de reglas y los datos de inglés se han eliminado.
+- Neovim es la única superficie soportada.
+- Sin telemetría y sin acceso a la red en tiempo de ejecución.
+- Los diagnósticos son configurables en el cliente, no impuestos por el
+  servidor.

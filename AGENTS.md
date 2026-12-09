@@ -1,9 +1,9 @@
-# Jacinto Agent Guide
+# Guía para agentes de Jacinto
 
-Jacinto is a **Spanish-only, Neovim-only** fork of Harper. Keep changes inside
-that scope.
+Jacinto es un fork **solo para español y solo para Neovim** de Harper. Mantén
+los cambios dentro de ese alcance.
 
-## Read first
+## Lee primero
 
 1. `AGENT_POLICY.md`
 2. `README.md`
@@ -11,59 +11,72 @@ that scope.
 4. `editors/nvim/README.md`
 5. `CONTRIBUTING.md`
 
-## Repository map
+## Mapa del repositorio
 
-- `jacinto-core` — checker engine (lexing, documents, spelling, lints).
-- `jacinto-ls` — stdio LSP server used by Neovim.
-- `jacinto-cli` — developer/debug CLI.
-- `jacinto-dictionary-wordlist` — dictionary load/save helpers.
-- `jacinto-typst`, `jacinto-tex` — prose parsers.
-- `jacinto-brill`, `jacinto-pos-utils` — POS primitives.
-- `editors/nvim` — `jacinto.nvim` Lua plugin and tests.
-- `tools` — Spanish dictionary build script and supplement.
+- `jacinto-core` — motor del corrector (lexing, documentos, ortografía, lints).
+- `jacinto-ls` — servidor LSP por stdio que usa Neovim.
+- `jacinto-cli` — CLI de desarrollo y depuración.
+- `jacinto-dictionary-wordlist` — utilidades de carga y guardado del
+  diccionario.
+- `jacinto-typst`, `jacinto-tex` — analizadores de prosa.
+- `jacinto-brill`, `jacinto-pos-utils` — primitivas POS.
+- `editors/nvim` — plugin Lua `jacinto.nvim` y sus pruebas.
+- `tools` — script de construcción del diccionario de español y suplemento.
 
-Do not add VS Code, browser, wasm/npm, desktop, or other editor targets.
+No añadas objetivos de VS Code, navegador, wasm/npm, escritorio ni otros
+editores.
 
-## Commands
+## Comandos
 
-The toolchain lives in the Nix dev shell (`flake.nix`):
+La toolchain vive en el entorno de desarrollo de Nix (`flake.nix`):
 
 ```sh
 nix develop
 just --list
 just check        # cargo check --workspace
 just format       # cargo fmt --all
-just lint         # clippy, warnings denied
-just build        # release jacinto-ls + jacinto-cli
-just test-nvim    # headless Neovim smoke test
+just lint         # clippy, avisos como errores
+just build        # binarios de release jacinto-ls + jacinto-cli
+just test-nvim    # prueba de humo de Neovim sin interfaz
 just dictionary-es
 ```
 
-Run `just format` before handing work back. The full Rust test suite is green.
+Ejecuta `just format` antes de entregar trabajo. La suite completa de pruebas
+de Rust está en verde.
 
-## Rust style
+## Estilo de Rust
 
-- Keep items private by default. Use plain `pub` when an item must be visible
-  outside its module; never `pub(crate)` or `pub(super)`.
-- Linters run on every keystroke. Avoid unnecessary allocations in hot paths.
-- Prefer the zero-allocation helpers in `char_string.rs` and `token_string_ext.rs`.
-- Keep dictionary/linter construction centralized in `jacinto-ls`.
+- Mantén los elementos privados por defecto. Usa `pub` simple cuando un
+  elemento deba ser visible fuera de su módulo; nunca `pub(crate)` ni
+  `pub(super)`.
+- Los linters se ejecutan en cada pulsación. Evita asignaciones innecesarias en
+  rutas calientes.
+- Prefiere los ayudantes sin asignación de `char_string.rs` y
+  `token_string_ext.rs`.
+- Mantén centralizada la construcción de diccionarios y linters en
+  `jacinto-ls`.
 
-## Spanish rules
+## Reglas de español
 
-- Never port or add English grammar rules.
-- Put Spanish rules in the Spanish linting path (`jacinto-core/src/linting/`).
-- Include at least 15 tests covering true positives, false positives, and true
-  negatives.
-- Prefer Weir for simple phrase/style rules; use Rust when morphology or context
-  is required.
-- Regenerate the dictionary with `just dictionary-es` after source changes.
-- Keep results conservative: false positives are worse than missed lints.
-- Add clean prose to `jacinto-core/tests/corpus/` when adding rules; `just test-corpus` must stay green.
+- Nunca portes ni añadas reglas gramaticales de inglés.
+- Coloca las reglas de español en la ruta de linting de español
+  (`jacinto-core/src/linting/`).
+- Incluye al menos 15 pruebas que cubran verdaderos positivos, falsos positivos
+  y verdaderos negativos.
+- Prefiere Weir para reglas simples de frase o estilo; usa Rust cuando se
+  requiera morfología o contexto.
+- Regenera el diccionario con `just dictionary-es` después de cambiar la
+  fuente.
+- Mantén los resultados conservadores: los falsos positivos son peores que los
+  lints omitidos.
+- Añade prosa limpia a `jacinto-core/tests/corpus/` al añadir reglas;
+  `just test-corpus` debe seguir en verde.
 
-## Neovim plugin
+## Plugin de Neovim
 
-- `editors/nvim/lsp/jacinto.lua` is the 0.11+ config.
-- `editors/nvim/lua/jacinto/init.lua` owns setup and commands.
-- Add or update the headless test in `editors/nvim/tests/` for behavior changes.
-- Do not add default keymaps; ship commands and documented examples.
+- `editors/nvim/lsp/jacinto.lua` es la configuración para 0.11+.
+- `editors/nvim/lua/jacinto/init.lua` contiene `setup` y los comandos.
+- Añade o actualiza la prueba sin interfaz en `editors/nvim/tests/` para los
+  cambios de comportamiento.
+- No añadas atajos de teclado por defecto; publica comandos y ejemplos
+  documentados.
