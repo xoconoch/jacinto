@@ -3111,7 +3111,7 @@ checksum = "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
 
 [[package]]
 name = "jacinto-brill"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "jacinto-pos-utils",
  "serde_json",
@@ -3143,7 +3143,7 @@ dependencies = [
 
 [[package]]
 name = "jacinto-core"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "ammonia",
  "bincode",
@@ -3183,7 +3183,7 @@ dependencies = [
 
 [[package]]
 name = "jacinto-dictionary-wordlist"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "itertools 0.14.0",
  "jacinto-core",
@@ -3192,7 +3192,7 @@ dependencies = [
 
 [[package]]
 name = "jacinto-ls"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -3215,7 +3215,7 @@ dependencies = [
 
 [[package]]
 name = "jacinto-pos-utils"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "burn",
  "burn-ndarray",
@@ -3233,7 +3233,7 @@ dependencies = [
 
 [[package]]
 name = "jacinto-tex"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "jacinto-core",
  "paste",
@@ -3241,7 +3241,7 @@ dependencies = [
 
 [[package]]
 name = "jacinto-typst"
-version = "2.7.0"
+version = "2.7.1"
 dependencies = [
  "itertools 0.14.0",
  "jacinto-core",

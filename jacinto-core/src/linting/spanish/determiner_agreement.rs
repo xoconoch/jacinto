@@ -100,6 +100,38 @@ static EL_SINGULAR_EXCEPTIONS: &[&str] = &[
     "asa", "asta", "haba", "ánfora", "áncora", "álgebra", "alga", "alba", "acta", "actas",
 ];
 
+/// Fixed locutions where a masculine noun legitimately follows `la`.
+/// The noun is masculine on its own (`el par`), but the phrase is invariable:
+/// `a la par`, `a la par que`.
+static FEMININE_ARTICLE_LOCUTIONS: &[(&str, &str)] = &[("par", "a")];
+
+fn is_fixed_feminine_locution(
+    matched_tokens: &[Token],
+    source: &[char],
+    context: Option<(&[Token], &[Token])>,
+) -> bool {
+    let (Some(article), Some(noun)) = (matched_tokens.first(), matched_tokens.last()) else {
+        return false;
+    };
+    if !article.get_ch(source).eq_str("la") {
+        return false;
+    }
+    let Some((before, _)) = context else {
+        return false;
+    };
+    let Some(previous_word) = before.iter().rev().find(|token| token.kind.is_word_like()) else {
+        return false;
+    };
+    let previous_text = previous_word.get_ch(source).to_lower();
+    let noun_text = noun.get_ch(source).to_lower();
+
+    FEMININE_ARTICLE_LOCUTIONS
+        .iter()
+        .any(|(expected_noun, expected_previous)| {
+            noun_text.eq_str(expected_noun) && previous_text.eq_str(expected_previous)
+        })
+}
+
 /// Checks determiner gender/number against the noun's dictionary metadata.
 pub struct SpanishDeterminerAgreement {
     expr: SequenceExpr,
@@ -118,6 +150,18 @@ impl ExprLinter for SpanishDeterminerAgreement {
 
     fn expr(&self) -> &dyn Expr {
         &self.expr
+    }
+
+    fn match_to_lint_with_context(
+        &self,
+        matched_tokens: &[Token],
+        source: &[char],
+        context: Option<(&[Token], &[Token])>,
+    ) -> Option<Lint> {
+        if is_fixed_feminine_locution(matched_tokens, source, context) {
+            return None;
+        }
+        self.match_to_lint(matched_tokens, source)
     }
 
     fn match_to_lint(&self, matched_tokens: &[Token], source: &[char]) -> Option<Lint> {
@@ -392,6 +436,42 @@ mod tests {
             "La catalana es una modalidad.",
             SpanishDeterminerAgreement::default(),
             0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_a_la_par() {
+        assert_lint_count(
+            "Corrí a la par del conejo.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_a_la_par_que() {
+        assert_lint_count(
+            "A la par que estudiaba, trabajaba.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_a_la_par_in_sentence() {
+        assert_lint_count(
+            "Iban a la par por la carretera.",
+            SpanishDeterminerAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn still_corrects_la_par_outside_locution() {
+        assert_suggestion_result(
+            "La par de zapatos es nueva.",
+            SpanishDeterminerAgreement::default(),
+            "El par de zapatos es nueva.",
         );
     }
 }

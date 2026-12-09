@@ -62,7 +62,7 @@
           packages = {
             jacinto-ls = mkJacintoPackage {
               pname = "jacinto-ls";
-              version = "2.7.0";
+              version = "2.7.1";
               package = "jacinto-ls";
             };
 
@@ -74,7 +74,7 @@
 
             jacinto-nvim = pkgs.stdenvNoCC.mkDerivation {
               pname = "jacinto-nvim";
-              version = "2.7.0";
+              version = "2.7.1";
               src = ./editors/nvim;
               dontBuild = true;
               installPhase = ''
