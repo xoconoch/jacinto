@@ -2,6 +2,7 @@ use super::super::expr_linter::Chunk;
 use super::super::{ExprLinter, Lint, LintKind, Suggestion};
 use crate::expr::{Expr, SequenceExpr};
 use crate::{Gender, GrammaticalNumber, Token};
+use jacinto_brill::UPOS;
 
 static QUANTIFIERS: &[&str] = &[
     "mucho",
@@ -82,6 +83,13 @@ impl ExprLinter for SpanishQuantifierAgreement {
     fn match_to_lint(&self, matched_tokens: &[Token], source: &[char]) -> Option<Lint> {
         let quantifier = matched_tokens.first()?;
         let noun = matched_tokens.last()?;
+
+        // Words like `carga` are both a noun and a verb. Trust the POS tagger
+        // when it identifies the following word as a verb, so adverbial uses
+        // (`poco a poco carga…`) are not treated as quantifier + noun.
+        if noun.kind.is_upos(UPOS::VERB) || noun.kind.is_upos(UPOS::AUX) {
+            return None;
+        }
 
         let metadata = noun.kind.as_word()?.as_ref()?;
         metadata.noun?;
@@ -205,6 +213,38 @@ mod tests {
     #[test]
     fn no_lint_for_adverb_mucho() {
         assert_lint_count("Trabaja mucho.", SpanishQuantifierAgreement::default(), 0);
+    }
+
+    #[test]
+    fn no_lint_for_poco_a_poco_with_verb() {
+        assert_lint_count(
+            "Un cable que poco a poco carga el dispositivo.",
+            SpanishQuantifierAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_todo_before_verb_carga() {
+        assert_lint_count(
+            "Todo carga el dispositivo.",
+            SpanishQuantifierAgreement::default(),
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_poco_before_verb_suma() {
+        assert_lint_count("Poco suma.", SpanishQuantifierAgreement::default(), 0);
+    }
+
+    #[test]
+    fn still_corrects_mucha_trabajo_as_noun() {
+        assert_suggestion_result(
+            "Mucha trabajo hoy.",
+            SpanishQuantifierAgreement::default(),
+            "Mucho trabajo hoy.",
+        );
     }
 
     #[test]
