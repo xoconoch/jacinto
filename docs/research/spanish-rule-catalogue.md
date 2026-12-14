@@ -90,7 +90,7 @@ verbal del español, así que los recuentos de abajo cambiarán.
 | 2 | SpanishAunNo | `aun no` + 48 verbos comunes → `aún no`. | Solo el marco `aun no`; otros contextos de `aun`/`aún` quedan sin cubrir. |
 | 3 | SpanishCliticOrder | `lo me` → `me lo` y los demás órdenes de objeto + indirecto. | No cubre `le lo` → `se lo`, los órdenes enclíticos ni `me se` (regla aparte). |
 | 4 | SpanishClosingMarks | Cierra `¿...` con `?` y `¡...` con `!`. | No hay signos mixtos (`¿¡...!?`) ni tratamiento de preguntas entrecomilladas. |
-| 5 | SpanishContractions | `a el` → `al`, `de el` → `del`. | Completa para las dos contracciones del español. |
+| 5 | SpanishContractions | `a el` → `al`, `de el` → `del`; `a el`/`de el` + pronombre → `a él`/`de él`. | Las dos contracciones del español, con distinción artículo/pronombre. |
 | 6 | SpanishDequeismo | 20 verbos de cognición/habla (120 formas) + `de que` → `que`. | No cubre casos copulativos (`parece de que`, `es posible de que`) ni de oración sustantiva; no incluye la familia `a medida de que`. |
 | 7 | SpanishDeterminerAgreement | Concordancia de artículos + sustantivo usando metadatos del diccionario. | Hay 3,371 lemas de sustantivo disponibles; la regla solo cubre artículos, así que demostrativos y cuantificadores siguen siendo huecos. |
 | 8 | SpanishEchoHecho | `un/el/... echo` → `hecho`; `de echo` → `hecho`. | No cubre `estar echo` ni `echo` frente a `hecho` fuera de los marcos con determinante. |

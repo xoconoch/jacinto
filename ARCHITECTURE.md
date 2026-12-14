@@ -227,7 +227,8 @@ Las reglas verbales son:
 - `SpanishPorPara`, `SpanishPlacePrepositions` y
   `SpanishPrepositionalLocutions` cubren expresiones fijas con `por`/`para`,
   preposiciones de lugar y locuciones como `antes de que` y `en caso de que`.
-- `SpanishContractions` contrae `a el` → `al` y `de el` → `del`.
+- `SpanishContractions` contrae `a el` → `al` y `de el` → `del` cuando `el`
+  es artículo; si es pronombre, propone `a él`/`de él` (`Eres hermano de el`).
 - `SpanishDequeismo`, `SpanishQueismo` y `SpanishRegimeQueismo` cubren el uso
   incorrecto de `de que` y las preposiciones exigidas por el verbo.
 - Las reglas de homófonos cubren `haya/halla/allá`, `vaya/valla/baya`,
