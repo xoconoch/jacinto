@@ -22,3 +22,4 @@ fastlane/README.md
 # Python bytecode
 __pycache__/
 *.pyc
+./result
