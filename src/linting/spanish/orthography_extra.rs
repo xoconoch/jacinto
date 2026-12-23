@@ -64,7 +64,6 @@ impl Linter for SpanishUnitSpacing {
                 continue;
             }
             let is_unit = match unit.kind {
-                TokenKind::Punctuation(Punctuation::Percent) => true,
                 TokenKind::Punctuation(Punctuation::Currency(_)) => true,
                 _ => unit.get_ch(source).eq_any_ignore_ascii_case_str(UNITS),
             };
@@ -233,8 +232,13 @@ mod tests {
     }
 
     #[test]
-    fn corrects_percent_spacing() {
-        assert_suggestion_result("Sube un 20%.", SpanishUnitSpacing, "Sube un 20 %.");
+    fn no_lint_for_percent_without_space() {
+        assert_lint_count("Sube un 20%.", SpanishUnitSpacing, 0);
+    }
+
+    #[test]
+    fn no_lint_for_hundred_percent() {
+        assert_lint_count("Están hechos al 100% con la sal.", SpanishUnitSpacing, 0);
     }
 
     #[test]

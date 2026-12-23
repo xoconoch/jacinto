@@ -117,6 +117,21 @@ pub(super) fn is_relative_pronoun(token: &Token, source: &[char]) -> bool {
     )
 }
 
+/// Words that introduce a subordinate or interrogative clause. A noun that
+/// follows one of these does not belong to the main verb's subject.
+fn is_clause_marker(token: &Token, source: &[char]) -> bool {
+    word_in(
+        token,
+        source,
+        &[
+            "que", "qué", "si", "cuando", "cuándo", "como", "cómo", "donde", "dónde", "mientras",
+            "porque", "aunque", "cuanto", "cuanta", "cuantos", "cuantas", "cuánto", "cuánta",
+            "cuántos", "cuántas", "quien", "quién", "quienes", "quiénes", "cual", "cuál", "cuales",
+            "cuáles",
+        ],
+    )
+}
+
 pub(super) fn is_linking_verb(token: &Token, source: &[char]) -> bool {
     word_in(
         token,
@@ -1071,6 +1086,10 @@ fn find_subject_after(
     let limit = (verb_index + 13).min(words.len().saturating_sub(1));
     for index in (verb_index + 1)..=limit {
         if index > verb_index + 1 && sentence_boundary(source, words[index - 1], words[index]) {
+            break;
+        }
+
+        if is_clause_marker(words[index], source) {
             break;
         }
 

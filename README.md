@@ -16,7 +16,7 @@ Funciona completamente sin conexión: nada de lo que escribes sale de tu máquin
 
 ## Estado
 
-Desarrollo activo. Versión actual: **2.7.1**. El motor incluye un silabificador
+Desarrollo activo. Versión actual: **3.0.0**. El motor incluye un silabificador
 y un motor de acentuación, una tabla léxica de acentos generada, tildes
 diacríticas, concordancia nominal y verbal, modo subjuntivo, prótasis
 condicional, perífrasis, `ser/estar`, clíticos, imperativos, formas irregulares

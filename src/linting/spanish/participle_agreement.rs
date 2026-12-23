@@ -87,6 +87,31 @@ fn auxiliary_chain(
     Some((earliest, passive_chain))
 }
 
+/// Collective and quantity nouns whose agreement can follow the implied
+/// referent rather than the noun itself: `la mitad están hechos`.
+static COLLECTIVE_SUBJECTS: &[&str] = &[
+    "mitad",
+    "mitades",
+    "mayoría",
+    "mayorías",
+    "minoría",
+    "minorías",
+    "resto",
+    "restos",
+    "totalidad",
+    "totalidades",
+    "cantidad",
+    "cantidades",
+    "montón",
+    "montones",
+    "serie",
+    "series",
+    "conjunto",
+    "conjuntos",
+    "parte",
+    "partes",
+];
+
 /// Checks participle agreement in passive and resultative constructions.
 ///
 /// Compound tenses with `haber` alone do not agree: `He escrito cartas`.
@@ -116,6 +141,9 @@ impl Linter for SpanishParticipleAgreement {
                     continue;
                 };
                 if subject.index.abs_diff(auxiliary) > 6 {
+                    continue;
+                }
+                if word_in(words[subject.index], source, COLLECTIVE_SUBJECTS) {
                     continue;
                 }
 
@@ -224,5 +252,37 @@ mod tests {
     #[test]
     fn no_lint_for_no_auxiliary() {
         assert_lint_count("Escribió cartas.", SpanishParticipleAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_collective_subject() {
+        assert_lint_count("La mitad están hechos.", SpanishParticipleAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_collective_subject_with_phrase_before() {
+        assert_lint_count(
+            "Por lo menos la mitad están hechos.",
+            SpanishParticipleAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_collective_subject_in_clause() {
+        assert_lint_count(
+            "No entiendes que la mitad están hechos.",
+            SpanishParticipleAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_exact_collective_sentence() {
+        assert_lint_count(
+            "Chingada madre, por lo menos la mitad están _hechos_ al 100% con esta misma.",
+            SpanishParticipleAgreement,
+            0,
+        );
     }
 }

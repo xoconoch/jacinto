@@ -747,4 +747,22 @@ mod tests {
             "El precio sería 100 euros.",
         );
     }
+
+    #[test]
+    fn no_lint_for_interrogative_clause_after_importar() {
+        assert_lint_count(
+            "No importa cuántas veces te lo diga.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_exact_importar_sentence() {
+        assert_lint_count(
+            "No importa cuántas veces te lo diga, no entiendes que la mitad están hechos al 100% con la sal.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
 }
