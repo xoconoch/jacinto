@@ -27,11 +27,11 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DICTIONARY = ROOT / "jacinto-core" / "dictionary.es.dict"
+DICTIONARY = ROOT / "data" / "dictionary.es.dict"
 CACHE = ROOT / ".cache" / "spanish-dictionary"
 LEMARIO = CACHE / "lemario-general-del-espanol.txt"
 FREQUENCY = CACHE / "es_50k.txt"
-OUTPUT = ROOT / "jacinto-core" / "data" / "spanish_accent_lexicon.tsv"
+OUTPUT = ROOT / "data" / "spanish_accent_lexicon.tsv"
 
 # Accents that change a word's grammatical category are handled by dedicated
 # context rules. They must not be guessed from spelling alone.

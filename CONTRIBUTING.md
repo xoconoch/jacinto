@@ -21,7 +21,7 @@ just test-corpus
   reglas de inglés.
 - Añade pruebas para verdaderos positivos, falsos positivos y verdaderos
   negativos.
-- Añade prosa limpia a `jacinto-core/tests/corpus/` al añadir reglas; la puerta
+- Añade prosa limpia a `tests/corpus/` al añadir reglas; la puerta
   del corpus debe seguir en verde.
 - Prefiere Weir para reglas simples de frase o estilo, y Rust cuando se
   requiera morfología o contexto.

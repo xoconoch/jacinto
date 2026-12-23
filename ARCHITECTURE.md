@@ -5,21 +5,24 @@ escrito en Rust; la integración con el editor es Lua y el protocolo LSP estánd
 El conjunto curado registra **103 reglas de español**; las reglas y los datos de
 inglés se han eliminado.
 
-## Crates
+## Estructura
 
-- `jacinto-core` — el motor del corrector: tokenización, documentos, spans,
-  ediciones, diccionarios, ortografía y reglas de lint.
-- `jacinto-ls` — el servidor de lenguaje. Habla LSP por stdio y publica
+Todo el código Rust vive en un único crate `jacinto`:
+
+- `src/` — el motor del corrector: tokenización, documentos, spans, ediciones,
+  diccionarios, ortografía y reglas de lint.
+- `src/parsers/` — analizadores para tipos de archivo de prosa (Markdown, MDX,
+  Org, texto plano, Typst y TeX).
+- `src/pos/` — traits de POS/chunking y primitivas del etiquetador Brill;
+  `src/pos/brill.rs` incrusta los modelos entrenados de `data/brill/`.
+- `src/spell/` — diccionarios y carga/guardado de listas de palabras.
+- `src/bin/jacinto-ls/` — el servidor de lenguaje. Habla LSP por stdio y publica
   diagnósticos y acciones de código.
-- `jacinto-cli` — herramienta de desarrollo para inspeccionar tokens,
+- `src/bin/jacinto-cli/` — herramienta de desarrollo para inspeccionar tokens,
   diccionarios y lints.
-- `jacinto-dictionary-wordlist` — carga y guarda diccionarios de usuario y de
-  espacio de trabajo.
-- `jacinto-typst`, `jacinto-tex` — analizadores para tipos de archivo de prosa.
-- `jacinto-pos-utils` — traits de POS/chunking y modelos heredados de inglés.
-- `jacinto-brill` — primitivas del etiquetador Brill.
+- `data/` — diccionario curado, blobs precompilados, léxicos y modelos.
 - `esmorph` (crates.io) — analizador morfológico y etiquetador POS de español
-  usado por `jacinto-core/src/pos.rs`; los modelos Brill/Burn de inglés ya no se
+  usado por `src/pos/morph.rs`; los modelos Brill/Burn de inglés ya no se
   usan en tiempo de ejecución.
 
 ## Integración con Neovim
@@ -66,7 +69,7 @@ otras, estas opciones:
 público `olea/lemarios` y una lista de frecuencias del español, conserva cada
 lema más las formas superficiales más frecuentes, añade
 `tools/spanish_supplement.txt`, normaliza, deduplica y escribe
-`jacinto-core/dictionary.es.dict`. La lista de frecuencias se usa solo en tiempo
+`data/dictionary.es.dict`. La lista de frecuencias se usa solo en tiempo
 de construcción y no se distribuye.
 
 La ortografía usa el diccionario curado más una alternativa conservadora para
@@ -76,12 +79,12 @@ palabras.
 
 ## Acentuación
 
-`jacinto-core/src/syllables.rs` implementa la silabificación ortográfica, la
+`src/syllables.rs` implementa la silabificación ortográfica, la
 asignación de acento prosódico y la colocación de la tilde escrita en español.
-Se valida contra `jacinto-core/tests/syllables/vectors.json` (570 vectores que
+Se valida contra `tests/syllables/vectors.json` (570 vectores que
 cubren hiatos, diptongos, triptongos, `h`, `ü`, prefijos y formas discutidas).
 
-`jacinto-core/data/spanish_accent_lexicon.tsv` relaciona formas átonas comunes
+`data/spanish_accent_lexicon.tsv` relaciona formas átonas comunes
 con su grafía acentuada estándar. Se genera a partir del diccionario distribuido
 y de la lista de frecuencias de construcción con
 `tools/build_spanish_accent_lexicon.py`; el generador filtra los lemas átonos
@@ -108,13 +111,13 @@ Las reglas de contexto sobre el motor son:
 
 ## Concordancia
 
-`jacinto-core/src/linting/spanish/agreement.rs` contiene los ayudantes
+`src/linting/spanish/agreement.rs` contiene los ayudantes
 compartidos de cláusula: descubrimiento del sujeto (antes y después del verbo),
 sujetos coordinados y relativos, omisión de complementos preposicionales,
 inflexión de género/número y un cambio conservador del número del verbo en
 tercera persona.
 
-Una capa de entidades nombradas vive en `jacinto-core/src/names/`. Agrupa
+Una capa de entidades nombradas vive en `src/names/`. Agrupa
 secuencias de mayúsculas, siglas, tokens con forma de URL y nombres de varias
 palabras como `Real Academia Española` o `Estados Unidos`, y expone spans de
 nombre fiables para `SpellCheck`, `SpanishDemonymCase`, `SpanishTitleCase` y
@@ -122,14 +125,14 @@ nombre fiables para `SpellCheck`, `SpanishDemonymCase`, `SpanishTitleCase` y
 mayúscula inicial como nombre propio y no la reporta; las erratas con mayúscula
 son el coste aceptado de no señalar la clase abierta de nombres españoles.
 
-Una capa de zonas de documento vive en `jacinto-core/src/zones/`. Clasifica las
+Una capa de zonas de documento vive en `src/zones/`. Clasifica las
 oraciones como prosa, encabezado, tabla, referencia, URL o texto extranjero,
 reconoce abreviaturas comunes y tokens simbólicos/IPA, y permite que las reglas
 omitan material que no es prosa española. También detecta material entre
 comillas o paréntesis, reconstrucciones marcadas deliberadamente con asterisco,
 cadenas con guiones y fragmentos de dominio.
 
-Una capa de plausibilidad léxica vive en `jacinto-core/src/lexicon/`. El español
+Una capa de plausibilidad léxica vive en `src/lexicon/`. El español
 tiene inflexión, derivación y clíticos productivos, así que la ausencia en el
 diccionario no es prueba de una errata. La capa acepta inflexión de
 género/número, `-mente`, `-ción`, `-ísimo`, diminutivos, sufijos de agente y
@@ -144,7 +147,7 @@ El lexer también protege las formas con dígitos en plural (`1990s`) para que u
 palabra que empieza por letra y `s` antes de vocal acentuada (`así`, `isótopo`)
 no se divida en dos tokens.
 
-Una capa de sintaxis superficial vive en `jacinto-core/src/syntax/`. Construye
+Una capa de sintaxis superficial vive en `src/syntax/`. Construye
 sintagmas nominales, preposicionales y adjetivales, encuentra sus núcleos,
 segmenta cláusulas, agrupa coordinaciones y expone `subject_of`,
 `modifier_target` y `appositive_head` para las reglas de concordancia. Es
@@ -298,16 +301,16 @@ Las reglas verbales son:
 
 ## Corpus de regresión
 
-- `jacinto-core/tests/corpus/gold/` es la puerta de falsos positivos con cero
+- `tests/corpus/gold/` es la puerta de falsos positivos con cero
   lints y un mínimo de 10 000 palabras.
-- `jacinto-core/tests/corpus/error/cases.tsv` impulsa el corpus de errores.
+- `tests/corpus/error/cases.tsv` impulsa el corpus de errores.
   Cada caso debe ser detectado por la regla indicada, la corrección debe
   coincidir exactamente y la oración corregida no debe producir ningún lint.
 - `just test-corpus` ejecuta ambas puertas.
 
 ## Rendimiento
 
-- El diccionario curado se genera en `jacinto-core/data/spanish_words.bin` y
+- El diccionario curado se genera en `data/spanish_words.bin` y
   `spanish_fst.bin` mediante los ejemplos invocados desde `just dictionary-es`.
   El LSP y la CLI cargan estos blobs precompilados en lugar de analizar y
   expandir el diccionario en texto al arrancar.
@@ -320,7 +323,7 @@ Las reglas verbales son:
   búfer.
 - El perfil de release usa LTO fat, una unidad de codegen y eliminación de
   símbolos.
-- `jacinto-core/examples/bench_startup.rs` es una pequeña ayuda de perfilado
+- `examples/bench_startup.rs` es una pequeña ayuda de perfilado
   para los costes de arranque del diccionario y de `LintGroup`.
 
 ## Restricciones de diseño

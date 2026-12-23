@@ -13,13 +13,18 @@ los cambios dentro de ese alcance.
 
 ## Mapa del repositorio
 
-- `jacinto-core` — motor del corrector (lexing, documentos, ortografía, lints).
-- `jacinto-ls` — servidor LSP por stdio que usa Neovim.
-- `jacinto-cli` — CLI de desarrollo y depuración.
-- `jacinto-dictionary-wordlist` — utilidades de carga y guardado del
-  diccionario.
-- `jacinto-typst`, `jacinto-tex` — analizadores de prosa.
-- `jacinto-brill`, `jacinto-pos-utils` — primitivas POS.
+- `src/` — crate único `jacinto`:
+  - motor del corrector (lexing, documentos, ortografía, lints);
+  - `src/parsers/` — analizadores de prosa (Markdown, MDX, Org, TeX, Typst);
+  - `src/pos/` — etiquetado POS y chunking (`src/pos/brill.rs` incluye los
+    modelos Brill);
+  - `src/spell/` — diccionarios y listas de palabras;
+  - `src/bin/jacinto-ls/` — servidor LSP por stdio que usa Neovim;
+  - `src/bin/jacinto-cli/` — CLI de desarrollo y depuración.
+- `data/` — diccionario curado, blobs precompilados, léxicos y modelos Brill
+  (`data/brill/`).
+- `tests/` — pruebas de integración, corpus y vectores.
+- `examples/` — utilidades de construcción del diccionario y perfilado.
 - `editors/nvim` — plugin Lua `jacinto.nvim` y sus pruebas.
 - `tools` — script de construcción del diccionario de español y suplemento.
 
@@ -54,13 +59,13 @@ de Rust está en verde.
 - Prefiere los ayudantes sin asignación de `char_string.rs` y
   `token_string_ext.rs`.
 - Mantén centralizada la construcción de diccionarios y linters en
-  `jacinto-ls`.
+  `src/bin/jacinto-ls/`.
 
 ## Reglas de español
 
 - Nunca portes ni añadas reglas gramaticales de inglés.
 - Coloca las reglas de español en la ruta de linting de español
-  (`jacinto-core/src/linting/`).
+  (`src/linting/`).
 - Incluye al menos 15 pruebas que cubran verdaderos positivos, falsos positivos
   y verdaderos negativos.
 - Prefiere Weir para reglas simples de frase o estilo; usa Rust cuando se
@@ -69,7 +74,7 @@ de Rust está en verde.
   fuente.
 - Mantén los resultados conservadores: los falsos positivos son peores que los
   lints omitidos.
-- Añade prosa limpia a `jacinto-core/tests/corpus/` al añadir reglas;
+- Añade prosa limpia a `tests/corpus/` al añadir reglas;
   `just test-corpus` debe seguir en verde.
 
 ## Plugin de Neovim

@@ -49,7 +49,7 @@ JSX y las expresiones `{...}` para revisar solo la prosa.
 ## Compilación
 
 ```sh
-nix develop --command cargo build --release -p jacinto-ls
+nix develop --command cargo build --release --bin jacinto-ls
 ```
 
 Pon `target/release/jacinto-ls` en tu `PATH`.
@@ -93,17 +93,65 @@ El entorno de Nix proporciona Rust y el resto de la toolchain:
 nix develop
 ```
 
-## Espacio de trabajo
+## Estructura del repositorio
 
-- `jacinto-core` — motor: lexing, spans, ediciones, diccionarios, lints.
-- `jacinto-ls` — servidor de lenguaje que consume Neovim.
-- `jacinto-cli` — CLI de desarrollo y depuración.
-- `jacinto-dictionary-wordlist` — utilidades de carga y guardado de
-  diccionarios.
-- `jacinto-typst`, `jacinto-tex` — analizadores de prosa.
-- `jacinto-brill`, `jacinto-pos-utils` — primitivas de etiquetado POS.
+Todo el código Rust vive en un único crate `jacinto` en la raíz:
+
+- `src/` — motor: lexing, spans, ediciones, diccionarios, lints, parsers
+  (`src/parsers/`), etiquetado POS y chunking (`src/pos/`) y carga/guardado de
+  listas de palabras (`src/spell/`).
+- `src/bin/jacinto-ls/` — servidor de lenguaje que consume Neovim.
+- `src/bin/jacinto-cli/` — CLI de desarrollo y depuración.
+- `data/` — diccionario curado, blobs precompilados, léxicos y modelos Brill
+  (`data/brill/`).
+- `tests/` — pruebas de integración, corpus y vectores.
+- `examples/` — utilidades de construcción del diccionario y perfilado.
 - `editors/nvim` — el plugin Lua `jacinto.nvim`.
 - `tools` — script de construcción del diccionario y datos suplementarios.
+
+### CLI de desarrollo
+
+`jacinto-cli` sirve para inspeccionar la tokenización, los diccionarios y la
+salida de lints mientras se trabaja en el motor. No es una superficie soportada
+para usuarios finales; esa superficie es Neovim.
+
+```sh
+# Revisar un texto
+cargo run --bin jacinto-cli -- lint "Voy a el mercado."
+
+# Volcar el diccionario curado
+cargo run --bin jacinto-cli -- words
+
+# Analizar tokens, spans o sintaxis superficial
+cargo run --bin jacinto-cli -- parse "Texto de ejemplo."
+cargo run --bin jacinto-cli -- spans "Texto de ejemplo."
+cargo run --bin jacinto-cli -- syntax "Texto de ejemplo."
+```
+
+`lint` acepta archivos o texto, lee de la entrada estándar si no se indica nada,
+y permite filtrar reglas con `--only` / `--ignore`, elegir el dialecto con
+`--dialect` y ajustar `--max-sentence-words`.
+
+### Uso como biblioteca
+
+```rust
+use jacinto::linting::{LintGroup, Linter};
+use jacinto::parsers::PlainEnglish;
+use jacinto::spell::FstDictionary;
+use jacinto::{Dialect, Document};
+
+let text = "Voy a el mercado.";
+let parser = PlainEnglish;
+
+let document = Document::new(text, &parser, &FstDictionary::curated());
+
+let dict = FstDictionary::curated();
+let mut linter = LintGroup::new_curated(dict, Dialect::Spain);
+
+for lint in linter.lint(&document) {
+    println!("{:?}", lint);
+}
+```
 
 ## Datos del diccionario
 

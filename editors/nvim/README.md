@@ -14,7 +14,7 @@ Typst y Org a través de un servidor de lenguaje local. Nada sale de tu máquina
 Compila el servidor desde este repositorio:
 
 ```sh
-cargo build --release -p jacinto-ls
+cargo build --release --bin jacinto-ls
 # después pon target/release/jacinto-ls en tu PATH
 ```
 

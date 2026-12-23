@@ -198,7 +198,7 @@ def main() -> int:
             words.add(word.lower())
 
     ordered = sorted(words)
-    output = ROOT / "jacinto-core" / "dictionary.es.dict"
+    output = ROOT / "data" / "dictionary.es.dict"
     with output.open("w", encoding="utf-8") as f:
         f.write(f"{len(ordered)}\n")
         f.write("# Spanish word list derived from the public-domain olea/lemarios project.\n")

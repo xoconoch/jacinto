@@ -109,7 +109,7 @@ deliberadamente en lugar de ampliarse.
 ## Casos de regresión
 
 Las categorías de falsos positivos anteriores están cubiertas en
-`jacinto-core/src/linting/spanish/subject_verb_agreement.rs`.
+`src/linting/spanish/subject_verb_agreement.rs`.
 
 
 ## Comprobación puntual con FineWeb-2

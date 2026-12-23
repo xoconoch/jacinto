@@ -139,4 +139,4 @@ filas), `sample_rune.dict` (64 896 superficies),
 La canalización ya está integrada de forma parcial: `tools/spanish_nominals.tsv`
 contiene los hechos derivados de kaikki y `just dictionary-es` reconstruye el
 diccionario, el léxico de acentos y los mapas verbales. El análisis esMorph se
-usa en tiempo de ejecución para POS y morfología en `jacinto-core/src/pos.rs`.
+usa en tiempo de ejecución para POS y morfología en `src/pos/morph.rs`.

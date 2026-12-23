@@ -3,9 +3,9 @@
 
 Input: tools/spanish_verbs.tsv.gz (Wiktionary/kaikki-derived morphology).
 Outputs:
-  jacinto-core/data/spanish_subjunctive_map.tsv
-  jacinto-core/data/spanish_conditional_subjunctive.tsv
-  jacinto-core/data/spanish_gerund_map.tsv
+  data/spanish_subjunctive_map.tsv
+  data/spanish_conditional_subjunctive.tsv
+  data/spanish_gerund_map.tsv
 
 The maps are intentionally conservative: a form is only emitted when the
 morphology gives a single standard counterpart. Ambiguous forms are skipped.
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VERBS = ROOT / "tools" / "spanish_verbs.tsv.gz"
-DATA = ROOT / "jacinto-core" / "data"
+DATA = ROOT / "data"
 
 
 def main() -> int:

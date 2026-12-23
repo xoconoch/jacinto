@@ -15,7 +15,7 @@ function M.check()
 		vim.health.ok(binary .. " found")
 	else
 		vim.health.error(binary .. " not found on PATH", {
-			"Build it with `cargo build -p jacinto-ls`.",
+			"Build it with `cargo build --bin jacinto-ls`.",
 			"Or install it from a Jacinto release.",
 		})
 	end

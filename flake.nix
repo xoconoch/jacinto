@@ -41,12 +41,11 @@
             {
               pname,
               version,
-              package,
             }:
             let
               args = commonArgs // {
                 inherit pname version;
-                cargoExtraArgs = "--locked -p ${package}";
+                cargoExtraArgs = "--locked --bin ${pname}";
               };
 
               cargoArtifacts = craneLib.buildDepsOnly (
@@ -63,13 +62,11 @@
             jacinto-ls = mkJacintoPackage {
               pname = "jacinto-ls";
               version = "2.7.1";
-              package = "jacinto-ls";
             };
 
             jacinto-cli = mkJacintoPackage {
               pname = "jacinto-cli";
-              version = "0.1.0";
-              package = "jacinto-cli";
+              version = "2.7.1";
             };
 
             jacinto-nvim = pkgs.stdenvNoCC.mkDerivation {

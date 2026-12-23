@@ -15,7 +15,7 @@ jobs:
       - name: Check
         run: cargo check --workspace
       - name: Build language server
-        run: cargo build -p jacinto-ls
+        run: cargo build --bin jacinto-ls
       - uses: rhysd/action-setup-vim@v1
         with:
           neovim: true

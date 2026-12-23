@@ -1,15 +1,74 @@
-[workspace]
-members = [
-    "jacinto-cli",
-    "jacinto-core",
-    "jacinto-ls",
-    "jacinto-dictionary-wordlist",
-    "jacinto-typst",
-    "jacinto-tex",
-    "jacinto-pos-utils",
-    "jacinto-brill",
-]
-resolver = "2"
+[package]
+name = "jacinto"
+version = "2.7.1"
+edition = "2024"
+description = "Spanish grammar and spelling checker for Neovim."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/xoconoch/jacinto"
+
+[dependencies]
+ammonia = "4.1.2"
+anyhow = "1.0.102"
+ariadne = "0.6.0"
+bincode = { version = "2.0.1", features = ["serde"] }
+bitflags = { version = "2.11.0", features = ["serde"] }
+blanket = "0.4.0"
+burn = { version = "0.19.1", default-features = false, features = ["std"] }
+burn-ndarray = { version = "0.19.0", default-features = false }
+clap = { version = "4.6.0", default-features = false, features = ["derive", "std", "string"] }
+clap_complete = "4.6.3"
+dirs = "6.0.0"
+enum_dispatch = "0.3.13"
+esmorph = "0.7.0"
+foldhash = "0.2.0"
+fst = "0.4.7"
+futures = "0.3.32"
+globset = "0.4.18"
+hashbrown = { version = "0.16.1", features = ["serde"] }
+is-macro = "0.3.7"
+itertools = "0.14.0"
+levenshtein_automata = { version = "0.2.1", features = ["fst_automaton"] }
+lru = "0.18.0"
+open = "5.3.3"
+ordered-float = { version = "5.3.0", features = ["serde"] }
+paste = "1.0.14"
+pulldown-cmark = "0.13.3"
+rand = { version = "0.10.1", optional = true }
+rayon = "1.12.0"
+regex = "1.12.3"
+resolve-path = "0.1.0"
+rs-conllu = "0.3.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+smallvec = { version = "1.15.1", features = ["serde"] }
+strum = "0.28.0"
+strum_macros = "0.28.0"
+thiserror = "2.0.18"
+tokio = { version = "1.52.1", default-features = false, features = ["fs", "io-std", "io-util", "macros", "net", "rt", "rt-multi-thread", "sync"] }
+tower-lsp-server = "0.22.1"
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std"] }
+trie-rs = "0.4.2"
+typst-syntax = "0.14.2"
+unicode-blocks = "0.1.9"
+unicode-script = "0.5.8"
+unicode-width = "0.2.2"
+yansi = "1.0.1"
+zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+criterion = { version = "0.8.2", default-features = false }
+quickcheck = "1.1.0"
+quickcheck_macros = "1.2.0"
+rand = "0.10.1"
+tempfile = "3"
+
+[features]
+default = ["concurrent"]
+concurrent = []
+training = ["dep:rand", "burn/train", "burn/autodiff"]
+threaded = []
 
 [profile.test]
 opt-level = 1

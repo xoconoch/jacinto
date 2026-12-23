@@ -7,7 +7,7 @@ publicado por [kaikki.org](https://kaikki.org/dictionary/Spanish/), disponible
 bajo **CC BY-SA 4.0** (y GFDL). Aquí solo se guardan hechos gramaticales
 derivados (forma superficial, lema, categoría gramatical, género y número). El
 archivo se usa en tiempo de construcción para emitir los flags de Rune en
-`jacinto-core/dictionary.es.dict`.
+`data/dictionary.es.dict`.
 
 Los datos derivados siguen bajo CC BY-SA 4.0 y se mantienen separados del código
 fuente Apache-2.0. Revisa la licencia antes de distribuir binarios que incorporen

@@ -699,40 +699,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33"
 
 [[package]]
-name = "cached"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53b6f5d101f0f6322c8646a45b7c581a673e476329040d97565815c2461dd0c4"
-dependencies = [
- "ahash",
- "cached_proc_macro",
- "cached_proc_macro_types",
- "hashbrown 0.16.1",
- "once_cell",
- "parking_lot",
- "thiserror 2.0.18",
- "web-time",
-]
-
-[[package]]
-name = "cached_proc_macro"
-version = "0.27.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8ebcf9c75f17a17d55d11afc98e46167d4790a263f428891b8705ab2f793eca3"
-dependencies = [
- "darling 0.20.11",
- "proc-macro2",
- "quote",
- "syn",
-]
-
-[[package]]
-name = "cached_proc_macro_types"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ade8366b8bd5ba243f0a58f036cc0ca8a2f069cff1a2351ef1cac6b083e16fc0"
-
-[[package]]
 name = "candle-core"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3110,56 +3076,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
 
 [[package]]
-name = "jacinto-brill"
-version = "2.7.1"
-dependencies = [
- "jacinto-pos-utils",
- "serde_json",
-]
-
-[[package]]
-name = "jacinto-cli"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "ariadne",
- "clap",
- "clap_complete",
- "dirs 6.0.0",
- "enum_dispatch",
- "hashbrown 0.16.1",
- "jacinto-core",
- "jacinto-pos-utils",
- "jacinto-tex",
- "jacinto-typst",
- "rayon",
- "serde",
- "serde_json",
- "strum 0.28.0",
- "strum_macros 0.28.0",
- "tempfile",
- "yansi",
-]
-
-[[package]]
-name = "jacinto-core"
+name = "jacinto"
 version = "2.7.1"
 dependencies = [
  "ammonia",
+ "anyhow",
+ "ariadne",
  "bincode",
  "bitflags 2.11.0",
  "blanket",
- "cached",
+ "burn",
+ "burn-ndarray",
+ "clap",
+ "clap_complete",
  "criterion",
+ "dirs 6.0.0",
+ "enum_dispatch",
  "esmorph",
  "foldhash 0.2.0",
  "fst",
+ "futures",
+ "globset",
  "hashbrown 0.16.1",
  "is-macro",
  "itertools 0.14.0",
- "jacinto-brill",
  "levenshtein_automata",
  "lru",
+ "open",
  "ordered-float 5.3.0",
  "paste",
  "pulldown-cmark",
@@ -3168,86 +3111,26 @@ dependencies = [
  "rand 0.10.1",
  "rayon",
  "regex",
+ "resolve-path",
+ "rs-conllu",
  "serde",
  "serde_json",
  "smallvec",
  "strum 0.28.0",
  "strum_macros 0.28.0",
+ "tempfile",
  "thiserror 2.0.18",
- "trie-rs",
- "unicode-blocks",
- "unicode-script",
- "unicode-width",
- "zip 8.6.0",
-]
-
-[[package]]
-name = "jacinto-dictionary-wordlist"
-version = "2.7.1"
-dependencies = [
- "itertools 0.14.0",
- "jacinto-core",
- "tokio",
-]
-
-[[package]]
-name = "jacinto-ls"
-version = "2.7.1"
-dependencies = [
- "anyhow",
- "clap",
- "dirs 6.0.0",
- "futures",
- "globset",
- "jacinto-core",
- "jacinto-dictionary-wordlist",
- "jacinto-tex",
- "jacinto-typst",
- "open",
- "resolve-path",
- "serde",
- "serde_json",
  "tokio",
  "tower-lsp-server",
  "tracing",
  "tracing-subscriber",
-]
-
-[[package]]
-name = "jacinto-pos-utils"
-version = "2.7.1"
-dependencies = [
- "burn",
- "burn-ndarray",
- "hashbrown 0.16.1",
- "is-macro",
- "lru",
- "rand 0.10.1",
- "rayon",
- "rs-conllu",
- "serde",
- "serde_json",
- "strum 0.28.0",
- "strum_macros 0.28.0",
-]
-
-[[package]]
-name = "jacinto-tex"
-version = "2.7.1"
-dependencies = [
- "jacinto-core",
- "paste",
-]
-
-[[package]]
-name = "jacinto-typst"
-version = "2.7.1"
-dependencies = [
- "itertools 0.14.0",
- "jacinto-core",
- "ordered-float 5.3.0",
- "paste",
+ "trie-rs",
  "typst-syntax",
+ "unicode-blocks",
+ "unicode-script",
+ "unicode-width",
+ "yansi",
+ "zip 8.6.0",
 ]
 
 [[package]]

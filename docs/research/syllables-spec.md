@@ -5,8 +5,8 @@ exclusivo de español. Práctica objetivo: RAE 2010, no transcripción fonética
 Rust puro, sin dependencias de NLP.
 
 > **Estado de implementación (2026-12):** implementado en
-> `jacinto-core/src/syllables.rs`. Pasan los 570 vectores de
-> `jacinto-core/tests/syllables/vectors.json`, y las pruebas exhaustivas de
+> `src/syllables.rs`. Pasan los 570 vectores de
+> `tests/syllables/vectors.json`, y las pruebas exhaustivas de
 > hiato/diptongo/triptongo de ese módulo están en verde. Las reglas de
 > acentuación construidas sobre él son `SpanishStressAccent`,
 > `SpanishCommonAccents`, `SpanishDeTilde`, `SpanishSiTilde`, `SpanishMasTilde`
@@ -159,7 +159,7 @@ del corte, clase de acento, sílaba tónica y carácter de la tilde.
 
 ## 8. API de Rust e integración
 
-Añadir `jacinto-core/src/syllables.rs`, con reexportaciones públicas en
+Añadir `src/syllables.rs`, con reexportaciones públicas en
 `lib.rs`:
 
 ```rust
@@ -194,7 +194,7 @@ Integración:
    `SpanishMiAccent`, `SpanishTeTilde`, `SpanishTuAccent`, `SpanishSinoSiNo`
    y `SpanishPorqueQuestion`.
 5. Añadir pruebas unitarias en `syllables.rs`, pruebas del linter en
-   `stress_accent.rs` y prosa limpia a `jacinto-core/tests/corpus/`. Sin cambios
+   `stress_accent.rs` y prosa limpia a `tests/corpus/`. Sin cambios
    en `jacinto-ls`.
 
 Fuentes: RAE/ASALE *Ortografía* 2010 §§2.2, 3.4; *Libro de estilo* (división

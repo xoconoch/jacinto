@@ -16,11 +16,11 @@ acentuación del español para Jacinto, el fork de Harper centrado solo en espa�
 y con Neovim como primer objetivo. La meta es alcanzar la amplitud de Harper sin
 importar reglas del inglés ni copiar el texto de reglas propietarias.
 
-**Método:** el informe se basa en el motor de reglas actual de `jacinto-core` y en
+**Método:** el informe se basa en el motor de reglas actual del motor y en
 los metadatos del diccionario, en las 32 reglas de español registradas en
-`jacinto-core/src/linting/spanish/`, en la canalización de morfología nominal
+`src/linting/spanish/`, en la canalización de morfología nominal
 (`tools/spanish_nominals.tsv`), en la puerta de corpus limpio de
-`jacinto-core/tests/corpus.rs` y en obras de referencia públicas de la RAE/ASALE
+`tests/corpus.rs` y en obras de referencia públicas de la RAE/ASALE
 y de FundéuRAE. Todos los ejemplos y descripciones que siguen son originales.
 
 ---
@@ -142,7 +142,7 @@ verbal del español, así que los recuentos de abajo cambiarán.
 
 ### 2.2 Capacidades del motor
 
-- **Weir** (`jacinto-core/src/weir/`) admite nodos de palabra, secuencia,
+- **Weir** (`src/weir/`) admite nodos de palabra, secuencia,
   alternancia, filtro, negación, puntuación y UPOS, además de `becomes`,
   `strategy`, `kind`, `scope`, `description`, `message`, `test` y `allows`. No
   tiene grupos de captura, morfología ni concordancia. `MapPhraseLinter` ya
@@ -231,9 +231,9 @@ seguimiento y nombres de pruebas, no necesariamente las claves finales de
 #### Acentuación
 
 > **Estado (2026-12):** P0-ACC-01 a P0-ACC-19 y P1-ACC-01 a P1-ACC-06 están
-> implementadas. El motor general vive en `jacinto-core/src/syllables.rs`; los
+> implementadas. El motor general vive en `src/syllables.rs`; los
 > acentos léxicos provienen del archivo generado
-> `jacinto-core/data/spanish_accent_lexicon.tsv`. `guion`/`guión` se trata como
+> `data/spanish_accent_lexicon.tsv`. `guion`/`guión` se trata como
 > variante aceptada en lugar de error.
 
 | ID | Cat. | Regla | Incorrecto → correcto | Por qué importa / frecuencia | Riesgo de FP | Necesita | Impl. | Estado |
@@ -853,7 +853,7 @@ destino nombrado en el mensaje.
 AGENTS.md exige al menos 15 pruebas por regla nueva: verdaderos positivos,
 falsos positivos y verdaderos negativos. Añadir:
 
-- Una oración limpia por regla a `jacinto-core/tests/corpus/`.
+- Una oración limpia por regla a `tests/corpus/`.
 - Una oración casi coincidente por regla (la construcción que no debe
   activarse).
 - Una muestra de dialecto por regla regional.
@@ -923,11 +923,11 @@ filas `Ampliar` como trabajo.
   administrativa.
 - CORPES XXI / CREA: evidencia de frecuencia y registro para la priorización.
 - ASALE, *Diccionario de americanismos*: variantes regionales.
-- Código fuente de Jacinto: `jacinto-core/src/linting/spanish/`,
-  `jacinto-core/src/linting/lint_group/mod.rs`,
-  `jacinto-core/src/weir/`, `jacinto-core/src/dict_word_metadata.rs`,
+- Código fuente de Jacinto: `src/linting/spanish/`,
+  `src/linting/lint_group/mod.rs`,
+  `src/weir/`, `src/dict_word_metadata.rs`,
   `tools/build_spanish_dictionary.py`, `tools/spanish_morphology.txt`,
-  `jacinto-core/tests/corpus.rs`.
+  `tests/corpus.rs`.
 
 *Todos los ejemplos en español y las descripciones de reglas de este informe son
 originales y se escribieron para este catálogo; no se reprodujo texto de reglas

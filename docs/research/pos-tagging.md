@@ -5,7 +5,7 @@ repositorio. Todos los experimentos se ejecutaron fuera del repositorio, en
 `/tmp/opencode/research/pos/`.
 
 > **Estado de implementación (2026-12):** la recomendación se adoptó. `esMorph`
-> 0.7.0 está integrado en `jacinto-core/src/pos.rs` a través de
+> 0.7.0 está integrado en `src/pos/morph.rs` a través de
 > `MorphInfo`, que expone POS, género, número, persona, modo, tiempo y forma no
 > finita. El etiquetador Brill de inglés ya no se usa para etiquetar español en
 > tiempo de ejecución.
@@ -13,7 +13,7 @@ repositorio. Todos los experimentos se ejecutaron fuera del repositorio, en
 ## Resumen
 
 1. **El pipeline actual está metiendo modelos de inglés en un producto en
-   español.** `jacinto-brill` incorpora un etiquetador/chunker Brill inglés y un
+   español.** `src/pos/brill.rs` incorpora un etiquetador/chunker Brill inglés y un
    chunker Burn BiLSTM inglés. Sobre AnCora en español, el etiquetador
    incorporado obtiene un **17,4% de precisión UPOS** y devuelve `None` para el
    48,8% de los tokens. Cualquier regla que empiece a usar `pos_tag` hoy quedaría
@@ -78,7 +78,7 @@ concordancia del participio.
 
 ### 1.1 Modelo de datos
 
-`jacinto-core/src/dict_word_metadata.rs` ya tiene los enganches correctos:
+`src/dict_word_metadata.rs` ya tiene los enganches correctos:
 
 ```rust
 pub struct DictWordMetadata {
@@ -95,12 +95,12 @@ palabra, y `DictWordMetadata::infer_pos_tag()` deriva un UPOS a partir de
 metadatos de diccionario no ambiguos (p. ej. `noun: Some` + `is_proper: None` →
 `NOUN`).
 
-`jacinto-core/src/patterns/upos_set.rs` ya expone un patrón `UPOSSet` que
+`src/patterns/upos_set.rs` ya expone un patrón `UPOSSet` que
 coincide con `metadata.pos_tag`. Ninguna regla del español lo usa todavía.
 
 ### 1.2 Flujo en runtime
 
-`Document::parse()` en `jacinto-core/src/document.rs` (líneas ~175-212) hace, para
+`Document::parse()` en `src/document.rs` (líneas ~175-212) hace, para
 cada oración:
 
 1. Construir `token_strings` a partir de cada token que no sea espacio en blanco.
@@ -130,7 +130,7 @@ todavía. Ambos son enganches por explotar.
 
 ### 1.3 Crates de modelos
 
-`jacinto-brill/src/lib.rs` incorpora:
+`src/pos/brill.rs` incorpora:
 
 - `trained_tagger_model.json` — etiquetador Brill inglés, 660 KB, 201 parches,
   diccionario de frecuencias de 26.900 palabras.
@@ -180,7 +180,7 @@ como `NOUN`, etc. No solo es inútil: es activamente peor que no tener etiquetad
 El formato del chunker es el mismo, pero `base.counts` es una tabla de
 verosimilitud de SN `UPOS -> isize` y los parches invierten un booleano.
 
-**Plantillas de rasgos** (`jacinto-pos-utils/src/patch_criteria.rs`):
+**Plantillas de rasgos** (`src/pos/patch_criteria.rs`):
 
 | Criterio | Significado | ¿Específico del idioma? |
 |---|---|---|
@@ -220,7 +220,7 @@ inglesas codificadas a mano (`"n't"`, `"'ll"`, ...).
 - `UPOS::from_conllu` descarta `X`; AnCora usa `X` para un puñado de tokens
   (3 en train) y ningún `PART`. Es despreciable, pero merece un comentario/test.
 - Mapeo del tagset: AnCora usa 16 etiquetas UPOS (todas menos `PART`); GSD usa 17
-  (incluidos `PART` y `X`). `UPOS` en `jacinto-pos-utils` no tiene `X`, y
+  (incluidos `PART` y `X`). `UPOS` en `src/pos/` no tiene `X`, y
   `from_conllu(X)` devuelve `None`. Para las reglas del español esto está bien
   (X/PART son raros/extranjeros), pero si añades `X` después, ten en cuenta que
   el chunker Burn codifica a mano un embedding UPOS de 20 filas y debe
@@ -433,7 +433,7 @@ Notas:
 Para esMorph:
 
 ```rust
-// jacinto-core/src/pos/esmorph_tagger.rs (new)
+// src/pos/esmorph_tagger.rs (new)
 static DICT: LazyLock<esmorph::Dictionary> =
     LazyLock::new(|| esmorph::Dictionary::bundled().expect("esMorph dictionary"));
 
@@ -638,7 +638,7 @@ Document::new
    Trata `PROPN` como una especialización de `NOUN` en lugar de un segundo
    candidato. Esto importa en cuanto el léxico empiece a marcar nombres propios.
 
-7. **Exponer un trait de etiquetador estable.** Hoy `jacinto-core` importa
+7. **Exponer un trait de etiquetador estable.** Hoy el motor importa
    `jacinto_brill::{Tagger, brill_tagger}` directamente. Introduce:
    ```rust
    pub trait PosTagger: Send + Sync {
@@ -800,7 +800,7 @@ Elige esto solo si una dependencia nueva es inaceptable. Entonces:
    `se/sé`, `de/dé`, `mas/más`, `si/sí`). No intentes la concordancia sujeto-verbo
    ni la concordancia del participio con un 91% UPOS.
 6. Condiciona el lanzamiento a un corpus revisado a mano: ningún falso positivo
-   nuevo en `jacinto-core/tests/corpus/`.
+   nuevo en `tests/corpus/`.
 
 ### 8.3 Después de v0.1
 
@@ -826,26 +826,26 @@ Elige esto solo si una dependencia nueva es inaceptable. Entonces:
 |---|---|
 | `tools/fetch_ancora.py` (nuevo) | Descargar UD Spanish-AnCora train/dev/test; verificar CC BY 4.0; cachear bajo `.cache/ancora/`; no commitear nunca el conllu. |
 | `tools/prepare_ancora.py` (nuevo) | Fusionar los tokens multipalabra `TokenID::Range`, descartar nodos vacíos, renumerar IDs, reescribir cabezas; emitir `ancora_train_merged.conllu`, `ancora_dev_merged.conllu`, `ancora_test_merged.conllu`. |
-| `tools/build_spanish_pos.py` (nuevo) | Ejecutar `jacinto-cli train-brill-tagger` / `train-brill-chunker`; evaluar en dev/test; escribir `jacinto-brill/trained_tagger_model.es.json` y `trained_chunker_model.es.json`; emitir `tools/spanish_pos_lexicon.tsv`. |
+| `tools/build_spanish_pos.py` (nuevo) | Ejecutar `jacinto-cli train-brill-tagger` / `train-brill-chunker`; evaluar en dev/test; escribir `data/brill/trained_tagger_model.es.json` y `trained_chunker_model.es.json`; emitir `tools/spanish_pos_lexicon.tsv`. |
 | `tools/spanish_pos_lexicon.tsv` (nuevo, generado) | `form<TAB>UPOS<TAB>Gender<TAB>Number<TAB>Person<TAB>Tense<TAB>Mood<TAB>VerbForm<TAB>count` desde AnCora train. Conserva la cabecera de licencia/cita en el archivo. |
 | `tools/spanish_morphology.txt` | Opcional: añadir entradas de alta confianza del léxico para sustantivos/adjetivos; conserva el archivo curado existente como capa editorial. |
 | `justfile` | Añadir recetas `pos-es` (fetch + prepare + train + eval) y `pos-eval`. |
 | `.gitignore` | Ignorar `.cache/ancora/` y los conllu generados. |
 
-### 9.2 `jacinto-pos-utils`
+### 9.2 `src/pos/`
 
 | Archivo | Cambio |
 |---|---|
-| `src/conllu_utils.rs` | Añadir `iter_sentences_normalized` / `NormalizedSentence` que fusione rangos, descarte nodos vacíos y proporcione un mapeo `id -> index`. Conserva el iterador antiguo por compatibilidad. |
-| `src/chunker/np_extraction.rs` | Usar el mapa de IDs en lugar de `i - 1 == of_node`; tomar un conjunto de constituyentes configurable; conjunto español por defecto `det/amod/nummod/compound/fixed/flat` (revisar `acl`/`aux:pass`). |
-| `src/patch_criteria.rs` | `WordIs` con conciencia de Unicode e igualdad de longitud; corregir la inclusividad de `AnyWordIsTaggedWith`; añadir los criterios `WordEndsWith`, `WordStartsWith`, `IsCapitalized`. |
-| `src/tagger/brill_tagger/mod.rs` | Eliminar la lista de contracciones inglesas; usar el iterador normalizado; mantener parches/formato sin cambios. |
-| `src/chunker/brill_chunker/mod.rs` | Lo mismo; opcionalmente añadir una partición `train_with_eval`. |
-| `src/chunker/pos_chunker.rs` (nuevo) | `PosChunker` que implementa `Chunker`: racha nominal-UPOS maximal que contiene una cabeza; configurable. |
+| `src/pos/conllu_utils.rs` | Añadir `iter_sentences_normalized` / `NormalizedSentence` que fusione rangos, descarte nodos vacíos y proporcione un mapeo `id -> index`. Conserva el iterador antiguo por compatibilidad. |
+| `src/pos/chunker/np_extraction.rs` | Usar el mapa de IDs en lugar de `i - 1 == of_node`; tomar un conjunto de constituyentes configurable; conjunto español por defecto `det/amod/nummod/compound/fixed/flat` (revisar `acl`/`aux:pass`). |
+| `src/pos/patch_criteria.rs` | `WordIs` con conciencia de Unicode e igualdad de longitud; corregir la inclusividad de `AnyWordIsTaggedWith`; añadir los criterios `WordEndsWith`, `WordStartsWith`, `IsCapitalized`. |
+| `src/pos/tagger/brill_tagger/mod.rs` | Eliminar la lista de contracciones inglesas; usar el iterador normalizado; mantener parches/formato sin cambios. |
+| `src/pos/chunker/brill_chunker/mod.rs` | Lo mismo; opcionalmente añadir una partición `train_with_eval`. |
+| `src/pos/chunker/pos_chunker.rs` (nuevo) | `PosChunker` que implementa `Chunker`: racha nominal-UPOS maximal que contiene una cabeza; configurable. |
 | `src/lib.rs` | Exportar `PosChunker`, los helpers de `PatchCriteria` si hace falta. |
 | `Cargo.toml` | Ninguna dependencia nueva salvo que se añadan rasgos de sufijo (no se requiere ninguna). |
 
-### 9.3 `jacinto-brill`
+### 9.3 `src/pos/brill.rs`
 
 | Archivo | Cambio |
 |---|---|
@@ -853,9 +853,9 @@ Elige esto solo si una dependencia nueva es inaceptable. Entonces:
 | `trained_tagger_model.json` | Sustituir por el modelo español (o añadir `.es.json` y actualizar el include). |
 | `trained_chunker_model.json` | Sustituir por el chunker Brill español si se conserva; en caso contrario, borrar y usar `PosChunker`. |
 | `finished_chunker/` | Borrar el modelo/vocab Burn inglés (o moverlo tras un feature `english` hasta que se elimine el código). |
-| `Cargo.toml` | Eliminar las dependencias relacionadas con `burn` de `jacinto-pos-utils` si se elimina el chunker Burn; esto es una gran ganancia en tiempo de compilación. |
+| `Cargo.toml` | Eliminar las dependencias relacionadas con `burn` de `src/pos/` si se elimina el chunker Burn; esto es una gran ganancia en tiempo de compilación. |
 
-### 9.4 `jacinto-core`
+### 9.4 Motor (`src/`)
 
 | Archivo | Cambio |
 |---|---|
@@ -887,8 +887,8 @@ Elige esto solo si una dependencia nueva es inaceptable. Entonces:
 | `ARCHITECTURE.md` | Documentar el pipeline POS, la procedencia de los modelos y la costura Brill→esMorph. |
 | `README.md` | Mencionar el modelo POS del español y la atribución CC BY 4.0. |
 | `THIRD_PARTY_LICENSES.md` / `NOTICE` (nuevo) | AnCora CC BY 4.0 + cita de Taulé et al. 2008; esMorph CC BY-SA 4.0 si se usa; GSD CC BY-SA si se usa. |
-| `jacinto-core/tests/corpus/*.md` | Añadir prosa limpia con concordancia, homófonos, perífrasis; mantener `MAX_LINTS = 0`. |
-| `jacinto-core/src/linting/spanish/<rule>.rs` | 15+ tests por regla: verdaderos positivos, falsos positivos, verdaderos negativos. |
+| `tests/corpus/*.md` | Añadir prosa limpia con concordancia, homófonos, perífrasis; mantener `MAX_LINTS = 0`. |
+| `src/linting/spanish/<rule>.rs` | 15+ tests por regla: verdaderos positivos, falsos positivos, verdaderos negativos. |
 | `editors/nvim/tests/smoke.lua` | Actualizar si cambia el comportamiento del LSP o los diagnósticos. |
 
 ### 9.7 Orden de trabajo sugerido
@@ -958,7 +958,7 @@ Elige esto solo si una dependencia nueva es inaceptable. Entonces:
 - Base Brill: `FreqDictBuilder` sobre train, etiqueta más frecuente por forma en
   minúsculas.
 - Entrenamiento Brill: `jacinto-cli` y un crate temporal `train_brill` con los
-  rasgos `training,threaded` de `jacinto-pos-utils`; 1% de muestreo de candidatos;
+  rasgos `training,threaded` de `src/pos/`; 1% de muestreo de candidatos;
   37 s/época en 20 núcleos; 40 épocas, 47.336 parches candidatos inspeccionados por
   época, modelo final de 897 KB.
 - Evaluación: conllu de dev/test convertido a TSV `word|gold`, tokens multipalabra
@@ -987,7 +987,7 @@ curl -O https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCor
 curl -O https://raw.githubusercontent.com/UniversalDependencies/UD_Spanish-AnCora/master/es_ancora-ud-test.conllu
 
 # 2. Build the training CLI
-nix develop --command cargo build --release -p jacinto-cli --features training
+nix develop --command cargo build --release --bin jacinto-cli --features training
 
 # 3. Train a Brill tagger (40 epochs is a quick gate; 100-200 for production)
 ./target/release/jacinto-cli train-brill-tagger \
@@ -1000,7 +1000,7 @@ nix develop --command cargo build --release -p jacinto-cli --features training
   /tmp/spanish_chunker.json 15 /tmp/es_ancora-ud-train.conllu
 
 # 5. The full-train 40-epoch measurement in this report used a temp crate that
-#    enables jacinto-pos-utils features "training,threaded" (rayon candidate
+#    enables jacinto features "training,threaded" (rayon candidate
 #    scoring); the stock CLI is single-threaded and takes ~2.5 h instead of ~25 min.
 ```
 
@@ -1013,17 +1013,17 @@ y cuenta `None` como incorrecto. El repositorio debería incorporar un comando
 
 | Tema | Ubicación |
 |---|---|
-| Campos de metadatos POS/chunk | `jacinto-core/src/dict_word_metadata.rs:73-75` |
-| Parseo/etiquetado/chunk de oración | `jacinto-core/src/document.rs:175-212` |
-| Patrón `UPOSSet` | `jacinto-core/src/patterns/upos_set.rs` |
-| Iterador de sintagmas nominales | `jacinto-core/src/document.rs:308` |
-| Incrustación del modelo Brill | `jacinto-brill/src/lib.rs:9-57` |
-| Entrenamiento Brill | `jacinto-pos-utils/src/tagger/brill_tagger/mod.rs:262` |
-| Plantillas de parches Brill | `jacinto-pos-utils/src/tagger/brill_tagger/patch.rs` |
-| Entrenamiento del chunker Brill | `jacinto-pos-utils/src/chunker/brill_chunker/mod.rs:256` |
-| Chunker Burn | `jacinto-pos-utils/src/chunker/burn_chunker.rs` |
-| Extracción de SN | `jacinto-pos-utils/src/chunker/np_extraction.rs` |
-| Cargador de conllu | `jacinto-pos-utils/src/conllu_utils.rs` |
-| Comandos de entrenamiento de la CLI | `jacinto-cli/src/main.rs:139-183, 540-578` |
-| Reglas del español | `jacinto-core/src/linting/spanish/` |
-| Registro de reglas | `jacinto-core/src/linting/lint_group/mod.rs:278-310` |
+| Campos de metadatos POS/chunk | `src/dict_word_metadata.rs:73-75` |
+| Parseo/etiquetado/chunk de oración | `src/document.rs:175-212` |
+| Patrón `UPOSSet` | `src/patterns/upos_set.rs` |
+| Iterador de sintagmas nominales | `src/document.rs:308` |
+| Incrustación del modelo Brill | `src/pos/brill.rs:9-57` |
+| Entrenamiento Brill | `src/pos/tagger/brill_tagger/mod.rs:262` |
+| Plantillas de parches Brill | `src/pos/tagger/brill_tagger/patch.rs` |
+| Entrenamiento del chunker Brill | `src/pos/chunker/brill_chunker/mod.rs:256` |
+| Chunker Burn | `src/pos/chunker/burn_chunker.rs` |
+| Extracción de SN | `src/pos/chunker/np_extraction.rs` |
+| Cargador de conllu | `src/pos/conllu_utils.rs` |
+| Comandos de entrenamiento de la CLI | `src/bin/jacinto-cli/main.rs:139-183, 540-578` |
+| Reglas del español | `src/linting/spanish/` |
+| Registro de reglas | `src/linting/lint_group/mod.rs:278-310` |

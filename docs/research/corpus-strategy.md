@@ -7,7 +7,7 @@ es aproximadamente **0,1 por 1000 palabras**, así que la puerta ya detecta
 regresiones y empieza a medir precisión. `Dialect` ya tiene `Spain`, `Mexico` y
 `Argentina`; el dialecto cambia el diccionario y las reglas sensibles (voseo,
 leísmo y variantes léxicas). El corpus de errores vive en
-`jacinto-core/tests/corpus/error/cases.tsv` con 98 casos curados.
+`tests/corpus/error/cases.tsv` con 98 casos curados.
 
 ## 1. Fuentes que permiten redistribución
 
