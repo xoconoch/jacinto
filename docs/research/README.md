@@ -18,4 +18,3 @@ documentación para usuarios.
 - `human-corpus-audit-2026-12.md` — auditoría de prosa humana real frente a los
   diagnósticos de Jacinto, con la corrección de precisión de sujeto-verbo que
   motivó.
-- La atribución a `../harper` upstream permanece en `LICENSE` y `README.md`.

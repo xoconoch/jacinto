@@ -1,31 +1,26 @@
 # Jacinto
 
-Jacinto es un corrector ortográfico y gramatical de español para Neovim. Es un
-fork duro de [Harper](https://github.com/automattic/harper), recortado a un solo
-idioma y a un solo editor.
+Jacinto es un corrector ortográfico y gramatical de español para Neovim.
+Funciona completamente sin conexión: nada de lo que escribes sale de tu máquina.
 
-Funciona completamente sin conexión. Nada de lo que escribes sale de tu máquina.
+## Características
+
+- **Solo español**: diccionario curado, morfología, reglas de concordancia,
+  verbos, preposiciones, homófonos, puntuación, mayúsculas, ortografía, estilo
+  y variantes dialectales (`Spain`, `Mexico`, `Argentina`).
+- **LSP propio** con diagnósticos y acciones rápidas, consumido por el plugin
+  `jacinto.nvim`.
+- **Prosa en varios formatos**: Markdown, MDX, texto plano, LaTeX, Typst y Org.
+  En MDX se omiten importaciones, componentes JSX y expresiones `{...}`.
+- **Sin diccionario de inglés ni reglas de otros idiomas**.
 
 ## Estado
 
-Desarrollo activo. Versión actual: **2.7.1**. Funcionan el diccionario de
-español, el tokenizador, la capa de morfología/POS, el LSP, el plugin de Neovim
-y **103 reglas de español**. El motor incluye un silabificador y un motor de
-acentuación, una tabla léxica de acentos generada, las reglas centrales de
-tildes diacríticas, un bloque completo de concordancia, un bloque verbal que
-cubre el modo subjuntivo, la prótasis condicional, las perífrasis, el mal uso
-del gerundio, `ser/estar`, los clíticos, los imperativos, las formas irregulares
-y el `haber` impersonal; además de un bloque de preposiciones y régimen,
-reglas de homófonos, reglas de mayúsculas y ortografía para gentilicios,
-estaciones, títulos, siglas, abreviaturas, unidades, prefijos y expresiones
-fijas, reglas de estilo de puntuación para comillas anidadas, espaciado de
-comillas angulares, rayas y listas complejas, comprobaciones de estilo y
-anglicismos, y manejo de voseo/leísmo según el dialecto. El conjunto de reglas
-de inglés se ha eliminado.
-
-Los documentos Markdown, MDX, texto plano, LaTeX, Typst y Org se comprueban a
-través del servidor local. En MDX se omiten las importaciones, los componentes
-JSX y las expresiones `{...}` para revisar solo la prosa.
+Desarrollo activo. Versión actual: **2.7.1**. El motor incluye un silabificador
+y un motor de acentuación, una tabla léxica de acentos generada, tildes
+diacríticas, concordancia nominal y verbal, modo subjuntivo, prótasis
+condicional, perífrasis, `ser/estar`, clíticos, imperativos, formas irregulares
+y `haber` impersonal. El conjunto actual cubre **103 reglas de español**.
 
 ### Rendimiento
 
@@ -47,6 +42,12 @@ JSX y las expresiones `{...}` para revisar solo la prosa.
 - Una toolchain de Rust, o el entorno de desarrollo de Nix en `flake.nix`.
 
 ## Compilación
+
+```sh
+cargo build --release --bin jacinto-ls
+```
+
+O con el entorno de Nix:
 
 ```sh
 nix develop --command cargo build --release --bin jacinto-ls
@@ -71,19 +72,18 @@ También puedes usar directamente la configuración incluida `lsp/jacinto.lua`
 con Neovim 0.11+.
 
 Comandos: `:JacintoFix`, `:JacintoNext`, `:JacintoPrev`, `:JacintoAddWord`,
-`:JacintoIgnoreLint`, `:JacintoDiagnostics`, `:JacintoInfo`. `:JacintoLanguage`
-está ausente a propósito (Jacinto es solo para español). Consulta
+`:JacintoIgnoreLint`, `:JacintoDiagnostics`, `:JacintoInfo`. Consulta
 `editors/nvim/README.md` para los detalles y las opciones de configuración.
 
 ## Desarrollo
 
 ```sh
-just check        # cargo check --workspace
-just format       # cargo fmt --all
-just lint         # clippy con los avisos como errores
-just test-rust    # toda la suite de Rust
-just test-nvim    # prueba de humo de Neovim sin interfaz
-just build        # binarios de release
+just check         # cargo check --workspace
+just format        # cargo fmt --all
+just lint          # clippy con los avisos como errores
+just test-rust     # toda la suite de Rust
+just test-nvim     # prueba de humo de Neovim sin interfaz
+just build         # binarios de release
 just dictionary-es # regenera el diccionario y los datos derivados
 ```
 
@@ -107,7 +107,7 @@ Todo el código Rust vive en un único crate `jacinto` en la raíz:
 - `tests/` — pruebas de integración, corpus y vectores.
 - `examples/` — utilidades de construcción del diccionario y perfilado.
 - `editors/nvim` — el plugin Lua `jacinto.nvim`.
-- `tools` — script de construcción del diccionario y datos suplementarios.
+- `tools` — generación del diccionario y datos suplementarios.
 
 ### CLI de desarrollo
 
@@ -153,13 +153,12 @@ for lint in linter.lint(&document) {
 }
 ```
 
-## Datos del diccionario
+## Diccionario
 
 La lista de palabras curada se genera a partir del proyecto de dominio público
 [olea/lemarios](https://github.com/olea/lemarios). Consulta
 `tools/build_spanish_dictionary.py`.
 
-## Agradecimientos
+## Licencia
 
-Jacinto se apoya en Harper, de Automattic y sus colaboradores, usado bajo la
-licencia Apache-2.0.
+Jacinto se distribuye bajo la licencia Apache-2.0. Consulta `LICENSE`.

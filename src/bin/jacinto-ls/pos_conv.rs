@@ -176,7 +176,6 @@ mod tests {
 
     /// Ensures that `position_to_index` does not produce an incorrect index of 0 for an input
     /// `Position` of `{ line: 1, character: 0 }`.
-    /// Related to: https://github.com/Automattic/jacinto/issues/1253
     #[test]
     fn pos_to_index_correct_for_l1_c0() {
         let source: Vec<_> = ". one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight twenty-nine thirty thirty-one\n".chars().collect();

@@ -1,6 +1,6 @@
 # Contribuir a Jacinto
 
-Jacinto es un fork personal de Harper, solo para español. Las contribuciones
+Jacinto es un proyecto independiente, solo para español. Las contribuciones
 deben mantener el proyecto centrado: revisión de prosa española en Neovim.
 
 ## Desarrollo

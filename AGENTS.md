@@ -1,7 +1,7 @@
 # Guía para agentes de Jacinto
 
-Jacinto es un fork **solo para español y solo para Neovim** de Harper. Mantén
-los cambios dentro de ese alcance.
+Jacinto es un proyecto independiente **solo para español y solo para Neovim**.
+Mantén los cambios dentro de ese alcance.
 
 ## Lee primero
 

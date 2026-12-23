@@ -338,7 +338,6 @@ pub mod tests {
     /// Use this when you want to verify that *some* suggestion sequence produces the
     /// expected result, without caring which specific suggestions are used.
     ///
-    /// See issue #950: https://github.com/Automattic/jacinto/issues/950
     #[track_caller]
     pub fn assert_suggestion_result(text: &str, mut linter: impl Linter, needle: &str) {
         if search_for_suggestion(DocumentType::PlainEnglish, text, &mut linter, needle, 0) {

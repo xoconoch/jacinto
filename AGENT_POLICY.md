@@ -1,9 +1,7 @@
 # Política para agentes
 
-Jacinto es un fork personal de Harper. Los cambios pueden escribirse con agentes
-de IA. Revisa los cambios generados antes de publicarlos en cualquier sitio, y no
-envíes parches escritos por agentes a Harper upstream sin leer antes el
-`AGENT_POLICY.md` de upstream.
+Jacinto es un proyecto independiente. Los cambios pueden escribirse con agentes
+de IA. Revisa los cambios generados antes de publicarlos en cualquier sitio.
 
 Las reglas importantes de este repositorio:
 

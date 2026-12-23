@@ -12,11 +12,11 @@
 > secciones 2 y 3 son históricas y no reflejan el estado actual del árbol.
 
 **Alcance:** una taxonomía priorizada de reglas de gramática, estilo, ortografía y
-acentuación del español para Jacinto, el fork de Harper centrado solo en español
-y con Neovim como primer objetivo. La meta es alcanzar la amplitud de Harper sin
-importar reglas del inglés ni copiar el texto de reglas propietarias.
+acentuación del español para Jacinto, un corrector centrado solo en español
+y con Neovim como primer objetivo. La meta es alcanzar una cobertura amplia de
+reglas sin importar reglas de otros idiomas ni copiar el texto de reglas propietarias.
 
-**Método:** el informe se basa en el motor de reglas actual del motor y en
+**Método:** el informe se basa en el motor de reglas actual y en
 los metadatos del diccionario, en las 32 reglas de español registradas en
 `src/linting/spanish/`, en la canalización de morfología nominal
 (`tools/spanish_nominals.tsv`), en la puerta de corpus limpio de
@@ -35,7 +35,7 @@ línea base para no proponer trabajo que ya existe.
 El catálogo contiene **173 reglas**: **57 P0**, **57 P1** y **59 P2**. De ellas,
 **145 son totalmente nuevas**, **22 amplían una regla existente** y **6 ya
 existen y se listan solo por completitud**. Es cobertura nueva suficiente para
-llevar a Jacinto de 32 reglas a la amplitud de Harper manteniendo el alcance
+llevar a Jacinto de 32 reglas a una cobertura amplia manteniendo el alcance
 exclusivo del español.
 
 La secuencia de mayor rendimiento es:

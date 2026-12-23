@@ -201,7 +201,6 @@ impl Parser for Markdown {
                         // first character of the `Event` at this point. Instead, we use the
                         // position of the previous token's last character. This ensures the
                         // paragraph break is placed at the end of the content, not its beginning.
-                        // For more info, see: https://github.com/Automattic/jacinto/pull/1239.
                         span: Span::empty(tokens.last().map_or(0, |last| last.span.end)),
                         kind: TokenKind::ParagraphBreak,
                     });
@@ -537,8 +536,7 @@ Paragraph.
     }
 
     /// Helps ensure that ending tokens (like `ParagraphBreak`) don't get erroneously placed at
-    /// the beginning of a sentence. This kind of behavior can cause crashes, as seen in
-    /// [#1181](https://github.com/Automattic/jacinto/issues/1181).
+    /// the beginning of a sentence. This kind of behavior can cause crashes.
     #[test]
     fn no_end_token_incorrectly_ending_at_zero() {
         let source = "Something\n";

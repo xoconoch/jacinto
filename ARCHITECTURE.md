@@ -1,6 +1,6 @@
 # Arquitectura de Jacinto
 
-Jacinto es un fork de Harper solo para español y solo para Neovim. El motor está
+Jacinto es un proyecto independiente solo para español y solo para Neovim. El motor está
 escrito en Rust; la integración con el editor es Lua y el protocolo LSP estándar.
 El conjunto curado registra **103 reglas de español**; las reglas y los datos de
 inglés se han eliminado.
