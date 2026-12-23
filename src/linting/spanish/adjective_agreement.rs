@@ -32,6 +32,38 @@ fn with_suffix(adjective: &[char], suffix: &str) -> Option<Vec<char>> {
     Some(format!("{stem}{suffix}").chars().collect())
 }
 
+/// Masculine singular adjectives that can be used adverbially with a verb:
+/// `procesa las cosas distinto`, `habla claro`, `piensa diferente`.
+static ADVERBIAL_ADJECTIVES: &[&str] = &[
+    "alto",
+    "bajo",
+    "bonito",
+    "claro",
+    "correcto",
+    "diferente",
+    "difícil",
+    "directo",
+    "distinto",
+    "duro",
+    "estupendo",
+    "exacto",
+    "fácil",
+    "feo",
+    "fino",
+    "fuerte",
+    "igual",
+    "justo",
+    "lento",
+    "limpio",
+    "perfecto",
+    "primero",
+    "rápido",
+    "raro",
+    "rico",
+    "seguro",
+    "suave",
+];
+
 static AMBIGUOUS_GENDER_NOUNS: &[&str] = &[
     "app", "apps", "web", "webs", "demo", "demos", "review", "reviews", "sauna", "saunas",
     "selfie", "selfies",
@@ -54,6 +86,15 @@ fn check_pair(
     let adjective_meta = adjective.kind.as_word()?.as_ref()?;
 
     adjective_meta.adjective?;
+
+    // `Cada quien procesa las cosas distinto`: the masculine singular form is
+    // an adverb of manner (“de manera distinta”), not a modifier of `cosas`.
+    if adjective_meta.gender == Some(Gender::Masculine)
+        && adjective_meta.grammatical_number == Some(GrammaticalNumber::Singular)
+        && super::agreement::word_in(adjective, source, ADVERBIAL_ADJECTIVES)
+    {
+        return None;
+    }
 
     if adjective
         .get_ch(source)
@@ -472,5 +513,182 @@ mod tests {
     #[test]
     fn no_lint_for_ambiguous_app_gender() {
         assert_lint_count("La nueva app funciona.", SpanishAdjectiveAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_distinto() {
+        assert_lint_count(
+            "Cada quien procesa las cosas distinto.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_diferente() {
+        assert_lint_count(
+            "Cada quien procesa las cosas diferente.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_igual() {
+        assert_lint_count("Los niños piensan igual.", SpanishAdjectiveAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_claro() {
+        assert_lint_count(
+            "La profesora explica las lecciones claro.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_alto() {
+        assert_lint_count("Los estudiantes hablan alto.", SpanishAdjectiveAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_bajo() {
+        assert_lint_count("Los estudiantes hablan bajo.", SpanishAdjectiveAgreement, 0);
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_rapido() {
+        assert_lint_count(
+            "Los corredores cruzan la meta rápido.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_lento() {
+        assert_lint_count(
+            "Los ciclistas suben la cuesta lento.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_duro() {
+        assert_lint_count(
+            "Los atletas entrenan la resistencia duro.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_fuerte() {
+        assert_lint_count(
+            "Los vecinos reclaman la decisión fuerte.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_perfecto() {
+        assert_lint_count(
+            "El equipo resuelve los problemas perfecto.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_raro() {
+        assert_lint_count(
+            "Las personas actúan las crisis raro.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_bonito() {
+        assert_lint_count(
+            "La cantante interpreta las canciones bonito.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_rico() {
+        assert_lint_count(
+            "La abuela prepara las comidas rico.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_directo() {
+        assert_lint_count(
+            "El gerente plantea las propuestas directo.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_justo() {
+        assert_lint_count(
+            "Los bomberos apagan los incendios justo.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_agreement_with_distintas() {
+        assert_lint_count(
+            "Cada quien procesa las cosas distintas.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_distintamente() {
+        assert_lint_count(
+            "Cada quien procesa las cosas distintamente.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn no_lint_for_phrase_de_manera_distinta() {
+        assert_lint_count(
+            "Cada quien procesa las cosas de manera distinta.",
+            SpanishAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
+    fn corrects_feminine_plural_mismatch_with_distintos() {
+        assert_suggestion_result(
+            "Cada quien procesa las cosas distintos.",
+            SpanishAdjectiveAgreement,
+            "Cada quien procesa las cosas distintas.",
+        );
+    }
+
+    #[test]
+    fn corrects_non_adverbial_masculine_plural() {
+        assert_suggestion_result(
+            "Las casas nuevos son grandes.",
+            SpanishAdjectiveAgreement,
+            "Las casas nuevas son grandes.",
+        );
     }
 }
