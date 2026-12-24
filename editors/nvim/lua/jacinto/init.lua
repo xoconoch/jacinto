@@ -66,7 +66,8 @@ function M.setup(opts)
 			pattern = M.config.filetypes,
 			callback = function()
 				if not jacinto_client(0) then
-					vim.lsp.start(M.config, { name = "jacinto" })
+					local config = vim.tbl_extend("force", {}, M.config, { name = "jacinto" })
+					vim.lsp.start(config)
 				end
 			end,
 		})

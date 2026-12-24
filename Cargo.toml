@@ -1,6 +1,6 @@
 [package]
 name = "jacinto"
-version = "3.0.0"
+version = "3.1.0"
 edition = "2024"
 description = "Spanish grammar and spelling checker for Neovim."
 license = "Apache-2.0"
@@ -20,10 +20,9 @@ clap = { version = "4.6.0", default-features = false, features = ["derive", "std
 clap_complete = "4.6.3"
 dirs = "6.0.0"
 enum_dispatch = "0.3.13"
-esmorph = "0.7.0"
+flate2 = "1.1.5"
 foldhash = "0.2.0"
 fst = "0.4.7"
-futures = "0.3.32"
 globset = "0.4.18"
 hashbrown = { version = "0.16.1", features = ["serde"] }
 is-macro = "0.3.7"
@@ -46,9 +45,6 @@ strum = "0.28.0"
 strum_macros = "0.28.0"
 thiserror = "2.0.18"
 tokio = { version = "1.52.1", default-features = false, features = ["fs", "io-std", "io-util", "macros", "net", "rt", "rt-multi-thread", "sync"] }
-tower-lsp-server = "0.22.1"
-tracing = { version = "0.1.44", default-features = false, features = ["std"] }
-tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std"] }
 trie-rs = "0.4.2"
 typst-syntax = "0.14.2"
 unicode-blocks = "0.1.9"
@@ -59,10 +55,14 @@ zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
 
 [dev-dependencies]
 criterion = { version = "0.8.2", default-features = false }
+esmorph = "0.7.0"
 quickcheck = "1.1.0"
 quickcheck_macros = "1.2.0"
 rand = "0.10.1"
 tempfile = "3"
+
+[build-dependencies]
+zopfli = { version = "0.8.3", default-features = false, features = ["std"] }
 
 [features]
 default = ["concurrent"]
@@ -82,6 +82,9 @@ panic = "abort"
 lto = "fat"
 codegen-units = 1
 strip = true
+
+[profile.release.package."*"]
+opt-level = "s"
 
 # Release profile with debug info.
 # Useful for debugging and profiling.

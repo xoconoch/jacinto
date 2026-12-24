@@ -1,17 +1,12 @@
-use std::str::FromStr;
-use std::sync::LazyLock;
-
 use crate::pos::brill::UPOS;
-use esmorph::Dictionary;
+use crate::spell::{FstDictionary, MorphAnalysis};
 
 use crate::{
     AdjectiveData, ConjunctionData, DeterminerData, DictWordMetadata, Gender, GrammaticalNumber,
     Mood, NonFiniteVerbForm, NounData, Person, PronounData, SpanishVerbData, Tense, VerbData,
 };
 
-static DICTIONARY: LazyLock<Option<Dictionary>> = LazyLock::new(|| Dictionary::bundled().ok());
-
-/// Morphological information for one token, derived from esMorph.
+/// Morphological information for one token, derived from the curated analyses.
 #[derive(Debug, Clone, Default)]
 pub struct MorphInfo {
     pub pos: Option<UPOS>,
@@ -23,57 +18,26 @@ pub struct MorphInfo {
     pub non_finite: Option<NonFiniteVerbForm>,
 }
 
+impl From<MorphAnalysis> for MorphInfo {
+    fn from(analysis: MorphAnalysis) -> Self {
+        Self {
+            pos: analysis.pos,
+            gender: analysis.gender,
+            number: analysis.number,
+            person: analysis.person,
+            mood: analysis.mood,
+            tense: analysis.tense,
+            non_finite: analysis.non_finite,
+        }
+    }
+}
+
 impl MorphInfo {
-    fn from_analysis(dictionary: &Dictionary, analysis: &esmorph::Analysis) -> Option<Self> {
-        let tag = dictionary.ud_tag(analysis.ud)?;
-        let pos = UPOS::from_str(tag.pos()).ok();
-
-        let gender = match tag.feat("Gender") {
-            Some("Masc") => Some(Gender::Masculine),
-            Some("Fem") => Some(Gender::Feminine),
-            _ => None,
-        };
-        let number = match tag.feat("Number") {
-            Some("Sing") => Some(GrammaticalNumber::Singular),
-            Some("Plur") => Some(GrammaticalNumber::Plural),
-            _ => None,
-        };
-        let person = match tag.feat("Person") {
-            Some("1") => Some(Person::First),
-            Some("2") => Some(Person::Second),
-            Some("3") => Some(Person::Third),
-            _ => None,
-        };
-        let mood = match tag.feat("Mood") {
-            Some("Ind") => Some(Mood::Indicative),
-            Some("Sub") => Some(Mood::Subjunctive),
-            Some("Imp") => Some(Mood::Imperative),
-            Some("Cnd") => Some(Mood::Conditional),
-            _ => None,
-        };
-        let tense = match tag.feat("Tense") {
-            Some("Pres") => Some(Tense::Present),
-            Some("Past") => Some(Tense::Preterite),
-            Some("Imp") => Some(Tense::Imperfect),
-            Some("Fut") => Some(Tense::Future),
-            _ => None,
-        };
-        let non_finite = match tag.feat("VerbForm") {
-            Some("Inf") => Some(NonFiniteVerbForm::Infinitive),
-            Some("Ger") => Some(NonFiniteVerbForm::Gerund),
-            Some("Part") => Some(NonFiniteVerbForm::PastParticiple),
-            _ => None,
-        };
-
-        Some(Self {
-            pos,
-            gender,
-            number,
-            person,
-            mood,
-            tense,
-            non_finite,
-        })
+    fn proper_noun() -> Self {
+        Self {
+            pos: Some(UPOS::PROPN),
+            ..Default::default()
+        }
     }
 
     /// Convert the morphological information into dictionary metadata.
@@ -121,21 +85,175 @@ impl MorphInfo {
     }
 }
 
-/// Analyze a sentence with esMorph, returning one optional analysis per token.
-pub fn analyze_sentence(words: &[String]) -> Option<Vec<Option<MorphInfo>>> {
-    let dictionary = DICTIONARY.as_ref()?;
-    let analyses = dictionary.analyze_sentence(words).ok()?;
+fn is_capitalized_word(text: &str) -> bool {
+    text.chars()
+        .find(|c| c.is_alphabetic())
+        .is_some_and(|c| c.is_uppercase())
+        && text.chars().any(|c| c.is_lowercase())
+}
 
-    Some(
-        analyses
-            .iter()
-            .map(|analyses| {
-                analyses
-                    .first()
-                    .and_then(|analysis| MorphInfo::from_analysis(dictionary, analysis))
-            })
-            .collect(),
-    )
+fn remove_accents_and_lower(text: &str) -> String {
+    text.chars()
+        .flat_map(char::to_lowercase)
+        .map(|c| match c {
+            'á' => 'a',
+            'é' => 'e',
+            'í' => 'i',
+            'ó' => 'o',
+            'ú' => 'u',
+            _ => c,
+        })
+        .collect()
+}
+
+fn pick(candidates: &[MorphAnalysis], pos: UPOS) -> Option<MorphInfo> {
+    candidates
+        .iter()
+        .copied()
+        .find(|analysis| analysis.pos == Some(pos))
+        .map(MorphInfo::from)
+}
+
+fn is_hyphen_token(text: &str) -> bool {
+    matches!(text, "-" | "--" | "—" | "–")
+}
+
+/// Analyze a sentence with the curated analyses, returning one optional analysis per token.
+pub fn analyze_sentence(words: &[String]) -> Option<Vec<Option<MorphInfo>>> {
+    let dictionary = FstDictionary::curated();
+    let candidates: Vec<Vec<MorphAnalysis>> = words
+        .iter()
+        .map(|word| {
+            dictionary
+                .word_analyses(word)
+                .map(<[MorphAnalysis]>::to_vec)
+                .unwrap_or_default()
+        })
+        .collect();
+
+    let mut selected: Vec<Option<MorphInfo>> = candidates
+        .iter()
+        .map(|list| list.first().copied().map(MorphInfo::from))
+        .collect();
+
+    let opening = words
+        .iter()
+        .position(|word| word.chars().any(char::is_alphanumeric));
+
+    // A capitalized word away from the sentence opening is a name. This
+    // mirrors the tagger rule that overrides a common lower-case reading.
+    for (index, word) in words.iter().enumerate() {
+        if Some(index) != opening && is_capitalized_word(word) {
+            selected[index] = Some(MorphInfo::proper_noun());
+        }
+    }
+
+    // Resolve the most common ambiguous readings using local context.
+    for index in 0..words.len() {
+        if Some(index) == opening && is_capitalized_word(&words[index]) {
+            continue;
+        }
+        if selected[index]
+            .as_ref()
+            .is_some_and(|info| info.pos == Some(UPOS::PROPN))
+        {
+            continue;
+        }
+        let list = &candidates[index];
+        if list.is_empty() {
+            continue;
+        }
+
+        let next_pos = selected
+            .get(index + 1)
+            .and_then(|v| v.as_ref())
+            .and_then(|v| v.pos);
+        let prev_pos = index
+            .checked_sub(1)
+            .and_then(|i| selected.get(i))
+            .and_then(|v| v.as_ref())
+            .and_then(|v| v.pos);
+        let next_word = words.get(index + 1).map(|w| remove_accents_and_lower(w));
+        let next2_pos = selected
+            .get(index + 2)
+            .and_then(|v| v.as_ref())
+            .and_then(|v| v.pos);
+
+        if list.iter().any(|a| a.pos == Some(UPOS::DET))
+            && matches!(
+                next_pos,
+                Some(UPOS::NOUN | UPOS::ADJ | UPOS::PROPN | UPOS::DET)
+            )
+            && let Some(info) = pick(list, UPOS::DET)
+        {
+            selected[index] = Some(info);
+            continue;
+        }
+
+        if list.iter().any(|a| a.pos == Some(UPOS::VERB))
+            && matches!(
+                next_pos,
+                Some(UPOS::DET | UPOS::PRON | UPOS::PROPN | UPOS::NOUN)
+            )
+            && !(next_word.as_deref() == Some("a") && matches!(prev_pos, Some(UPOS::ADV)))
+            && let Some(info) = pick(list, UPOS::VERB)
+        {
+            selected[index] = Some(info);
+            continue;
+        }
+
+        if list.iter().any(|a| a.pos == Some(UPOS::ADJ))
+            && next_word.as_deref().is_some_and(is_hyphen_token)
+            && next2_pos == Some(UPOS::ADJ)
+            && let Some(info) = pick(list, UPOS::ADJ)
+        {
+            selected[index] = Some(info);
+            continue;
+        }
+
+        let has_participle = list.iter().any(|a| {
+            a.pos == Some(UPOS::VERB) && a.non_finite == Some(NonFiniteVerbForm::PastParticiple)
+        });
+        if list.iter().any(|a| a.pos == Some(UPOS::ADJ))
+            && prev_pos == Some(UPOS::AUX)
+            && has_participle
+            && let Some(info) = pick(list, UPOS::ADJ)
+        {
+            selected[index] = Some(info);
+            continue;
+        }
+
+        if list.iter().any(|a| a.pos == Some(UPOS::NOUN))
+            && matches!(prev_pos, Some(UPOS::DET | UPOS::ADJ))
+            && selected[index].as_ref().and_then(|info| info.pos) != Some(UPOS::NOUN)
+        {
+            let prev_info = index
+                .checked_sub(1)
+                .and_then(|i| selected.get(i))
+                .and_then(|v| v.as_ref());
+            if let Some(info) = list
+                .iter()
+                .copied()
+                .find(|candidate| {
+                    candidate.pos == Some(UPOS::NOUN)
+                        && prev_info.is_none_or(|previous| {
+                            (previous.gender.is_none()
+                                || candidate.gender.is_none()
+                                || previous.gender == candidate.gender)
+                                && (previous.number.is_none()
+                                    || candidate.number.is_none()
+                                    || previous.number == candidate.number)
+                        })
+                })
+                .map(MorphInfo::from)
+            {
+                selected[index] = Some(info);
+                continue;
+            }
+        }
+    }
+
+    Some(selected)
 }
 
 /// Mark maximal nominal runs that contain a noun, proper noun, or pronoun head.

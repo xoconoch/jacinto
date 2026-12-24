@@ -4,6 +4,7 @@
 mod case;
 mod char_ext;
 mod char_string;
+mod compression;
 mod currency;
 mod dict_word_metadata;
 mod dict_word_metadata_orthography;
@@ -43,6 +44,7 @@ use std::collections::{BTreeMap, VecDeque};
 
 pub use case::{Case, CaseIterExt};
 pub use char_string::{CharString, CharStringExt};
+pub use compression::{decompress_bytes, decompress_static_str, decompress_str};
 pub use currency::Currency;
 pub use dict_word_metadata::{
     AdjectiveData, AdverbData, ConjunctionData, Degree, DeterminerData, Dialect, DialectFlags,

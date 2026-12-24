@@ -1,11 +1,12 @@
 use crate::config::{CodeActionConfig, DiagnosticSeverity};
 use crate::diagnostics::{lint_to_code_actions, lints_to_diagnostics};
+use crate::lsp::{Range, Uri};
 use crate::pos_conv::range_to_span;
 use jacinto::linting::{Lint, LintGroup, Linter};
 use jacinto::spell::MergedDictionary;
 use jacinto::{Document, IgnoredLints, TokenKind, remove_overlaps_map};
 use jacinto::{Lrc, Token};
-use tower_lsp_server::lsp_types::{CodeActionOrCommand, Command, Diagnostic, Range, Uri};
+use serde_json::{Value, json};
 
 pub struct DocumentState {
     pub document: Document,
@@ -21,7 +22,7 @@ impl DocumentState {
         self.ignored_lints.ignore_lint(lint, &self.document);
     }
 
-    pub fn generate_diagnostics(&mut self, severity: DiagnosticSeverity) -> Vec<Diagnostic> {
+    pub fn generate_diagnostics(&mut self, severity: DiagnosticSeverity) -> Vec<Value> {
         let temp = self.linter.config.clone();
         self.linter.config.fill_with_curated();
 
@@ -49,7 +50,7 @@ impl DocumentState {
         &mut self,
         range: Range,
         code_action_config: &CodeActionConfig,
-    ) -> Vec<CodeActionOrCommand> {
+    ) -> Vec<Value> {
         let temp = self.linter.config.clone();
         self.linter.config.fill_with_curated();
 
@@ -67,7 +68,7 @@ impl DocumentState {
         // Find lints whole span overlaps with range
         let span = range_to_span(source_chars, range).with_len(1);
 
-        let mut actions: Vec<CodeActionOrCommand> = lints
+        let mut actions: Vec<Value> = lints
             .into_iter()
             .filter(|lint| lint.span.overlaps_with(span))
             .flat_map(|lint| {
@@ -81,11 +82,11 @@ impl DocumentState {
             ..
         }) = self.document.get_token_at_char_index(span.start)
         {
-            actions.push(CodeActionOrCommand::Command(Command::new(
-                "Abrir URL".to_string(),
-                "JacintoOpen".to_string(),
-                Some(vec![self.document.get_span_content_str(span).into()]),
-            )))
+            actions.push(json!({
+                "title": "Abrir URL",
+                "command": "JacintoOpen",
+                "arguments": [self.document.get_span_content_str(span)],
+            }));
         }
 
         actions

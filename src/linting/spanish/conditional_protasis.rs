@@ -38,8 +38,11 @@ static INDIRECT_QUESTION_TRIGGERS: &[&[&str]] = &[
 /// Conditional form -> imperfect subjunctive forms.
 static CONDITIONAL_SUBJUNCTIVE: LazyLock<HashMap<Vec<char>, Vec<&'static str>>> =
     LazyLock::new(|| {
-        include_str!("../../../data/spanish_conditional_subjunctive.tsv")
-            .lines()
+        let data = crate::decompress_static_str(include_bytes!(concat!(
+            env!("OUT_DIR"),
+            "/spanish_conditional_subjunctive.tsv.deflate"
+        )));
+        data.lines()
             .filter(|line| !line.is_empty() && !line.starts_with('#'))
             .filter_map(|line| {
                 let mut parts = line.split('\t');

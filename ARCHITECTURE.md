@@ -21,9 +21,11 @@ Todo el código Rust vive en un único crate `jacinto`:
 - `src/bin/jacinto-cli/` — herramienta de desarrollo para inspeccionar tokens,
   diccionarios y lints.
 - `data/` — diccionario curado, blobs precompilados, léxicos y modelos.
-- `esmorph` (crates.io) — analizador morfológico y etiquetador POS de español
-  usado por `src/pos/morph.rs`; los modelos Brill/Burn de inglés ya no se
-  usan en tiempo de ejecución.
+- `esmorph` (crates.io) — analizador morfológico de español usado solo como
+  dependencia de desarrollo al regenerar el diccionario; sus análisis se
+  incorporan al blob compacto en `data/spanish_words.bin` y no se enlazan en
+  los binarios de release. Los modelos Brill/Burn de inglés ya no se usan en
+  tiempo de ejecución.
 
 ## Integración con Neovim
 
@@ -312,8 +314,12 @@ Las reglas verbales son:
 
 - El diccionario curado se genera en `data/spanish_words.bin` y
   `spanish_fst.bin` mediante los ejemplos invocados desde `just dictionary-es`.
-  El LSP y la CLI cargan estos blobs precompilados en lugar de analizar y
-  expandir el diccionario en texto al arrancar.
+  El blob de palabras usa un formato compacto con prefijos compartidos,
+  metadatos plegados y una paleta de análisis morfológicos; `build.rs` lo
+  comprime junto con el FST, los léxicos y la configuración con DEFLATE
+  (Zopfli) y los binarios lo descomprimen al cargarlo. El LSP y la CLI cargan
+  estos blobs precompilados en lugar de analizar y expandir el diccionario en
+  texto al arrancar.
 - `FstDictionary` guarda un FST de palabras en minúscula más un vector
   indexado de palabra/metadatos. Las consultas exactas usan el FST; las
   difusas usan el mismo mapa con un autómata de Levenshtein.
@@ -321,8 +327,10 @@ Las reglas verbales son:
   abre un documento. En los cambios posteriores reutiliza el diccionario, los
   lints ignorados y el linter del documento, y solo reanaliza y revisa el
   búfer.
-- El perfil de release usa LTO fat, una unidad de codegen y eliminación de
-  símbolos.
+- El perfil de release usa LTO fat, una unidad de codegen, eliminación de
+  símbolos, `opt-level = "s"` en dependencias y un ejecutable no PIE para
+  evitar una tabla de reubicaciones dinámicas grande. `jacinto-ls` implementa
+  el transporte JSON-RPC/LSP directamente sobre stdio o TCP sin `tower-lsp`.
 - `examples/bench_startup.rs` es una pequeña ayuda de perfilado
   para los costes de arranque del diccionario y de `LintGroup`.
 

@@ -22,15 +22,13 @@ pub enum DiagnosticSeverity {
 }
 
 impl DiagnosticSeverity {
-    /// Converts `self` to the equivalent LSP type.
-    pub fn to_lsp(self) -> tower_lsp_server::lsp_types::DiagnosticSeverity {
+    /// Converts `self` to the numeric LSP diagnostic severity.
+    pub fn to_lsp(self) -> u32 {
         match self {
-            DiagnosticSeverity::Error => tower_lsp_server::lsp_types::DiagnosticSeverity::ERROR,
-            DiagnosticSeverity::Warning => tower_lsp_server::lsp_types::DiagnosticSeverity::WARNING,
-            DiagnosticSeverity::Information => {
-                tower_lsp_server::lsp_types::DiagnosticSeverity::INFORMATION
-            }
-            DiagnosticSeverity::Hint => tower_lsp_server::lsp_types::DiagnosticSeverity::HINT,
+            DiagnosticSeverity::Error => 1,
+            DiagnosticSeverity::Warning => 2,
+            DiagnosticSeverity::Information => 3,
+            DiagnosticSeverity::Hint => 4,
         }
     }
 }

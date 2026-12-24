@@ -137,8 +137,11 @@ static PREVERBAL_WORDS: &[&str] = &[
 ];
 
 static SUBJUNCTIVE: LazyLock<HashMap<Vec<char>, &'static str>> = LazyLock::new(|| {
-    include_str!("../../../data/spanish_subjunctive_map.tsv")
-        .lines()
+    let data = crate::decompress_static_str(include_bytes!(concat!(
+        env!("OUT_DIR"),
+        "/spanish_subjunctive_map.tsv.deflate"
+    )));
+    data.lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .filter_map(|line| {
             let (indicative, subjunctive) = line.split_once('\t')?;

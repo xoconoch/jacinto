@@ -477,17 +477,20 @@ fn main() -> anyhow::Result<()> {
 
                 let (word, annot) = line_to_parts(line);
 
-                let curated_word_list = include_str!("../../../data/dictionary.es.dict");
-                let dict_lines = curated_word_list.split('\n');
+                let annotations = jacinto::decompress_str(include_bytes!(concat!(
+                    env!("OUT_DIR"),
+                    "/annotations.es.txt.deflate"
+                )));
+                let dict_lines = annotations.split('\n');
+                let curated = FstDictionary::curated();
 
                 let mut entry_in_dict = None;
 
                 // Check if the word is contained in the list.
-                for dict_line in dict_lines {
-                    let (dict_word, dict_annot) = line_to_parts(dict_line);
-
+                for (dict_word_chars, dict_annot) in curated.words_iter().zip(dict_lines) {
+                    let dict_word: String = dict_word_chars.iter().collect();
                     if dict_word == word {
-                        entry_in_dict = Some((dict_word, dict_annot));
+                        entry_in_dict = Some((dict_word, dict_annot.to_owned()));
                         break;
                     }
                 }

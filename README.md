@@ -16,7 +16,7 @@ Funciona completamente sin conexión: nada de lo que escribes sale de tu máquin
 
 ## Estado
 
-Desarrollo activo. Versión actual: **3.0.0**. El motor incluye un silabificador
+Desarrollo activo. Versión actual: **3.1.0**. El motor incluye un silabificador
 y un motor de acentuación, una tabla léxica de acentos generada, tildes
 diacríticas, concordancia nominal y verbal, modo subjuntivo, prótasis
 condicional, perífrasis, `ser/estar`, clíticos, imperativos, formas irregulares
@@ -29,9 +29,9 @@ y `haber` impersonal. El conjunto actual cubre **103 reglas de español**.
   **30 ms**.
 - Los diagnósticos típicos de `didChange` tardan unos **2,5 ms**.
 - `jacinto-cli lint` sobre un texto corto tarda unos **35 ms** en total.
-- El diccionario curado se distribuye como blobs `bincode`/FST precompilados,
-  así que carga en unos **26 ms** en lugar de analizar y expandir la lista de
-  palabras en texto al arrancar.
+- El diccionario curado se distribuye como blobs compactos y FST precompilados
+  con DEFLATE, así que carga en unos **26 ms** en lugar de analizar y expandir
+  la lista de palabras en texto al arrancar.
 - El LSP aplaza la construcción del diccionario y el linting hasta que se abre
   un documento, y reutiliza diccionarios, lints ignorados y linters entre
   ediciones.

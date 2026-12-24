@@ -31,4 +31,14 @@ impl WordId {
         let chars: CharString = text.as_ref().chars().collect();
         Self::from_word_chars(chars)
     }
+
+    /// Return the raw hash backing this word identifier.
+    pub fn raw_hash(&self) -> u64 {
+        self.hash
+    }
+
+    /// Reconstruct a word identifier from a raw hash.
+    pub fn from_raw_hash(hash: u64) -> Self {
+        Self { hash }
+    }
 }

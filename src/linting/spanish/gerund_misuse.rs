@@ -6,8 +6,11 @@ use super::super::{Lint, LintKind, Linter, Suggestion};
 use crate::{CharStringExt, Document, NonFiniteVerbForm, Token, TokenStringExt};
 
 static SER_ESTAR: LazyLock<HashMap<Vec<char>, &'static str>> = LazyLock::new(|| {
-    include_str!("../../../data/spanish_ser_estar.tsv")
-        .lines()
+    let data = crate::decompress_static_str(include_bytes!(concat!(
+        env!("OUT_DIR"),
+        "/spanish_ser_estar.tsv.deflate"
+    )));
+    data.lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .filter_map(|line| {
             let (ser, estar) = line.split_once('\t')?;

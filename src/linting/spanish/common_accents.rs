@@ -12,8 +12,11 @@ use crate::{CharStringExt, Document, TokenStringExt};
 /// that are not valid unaccented lemmas, so `papa`/`papá` and
 /// `sabana`/`sábana` are not confused.
 static ACCENTS: LazyLock<HashMap<Vec<char>, &'static str>> = LazyLock::new(|| {
-    include_str!("../../../data/spanish_accent_lexicon.tsv")
-        .lines()
+    let data = crate::decompress_static_str(include_bytes!(concat!(
+        env!("OUT_DIR"),
+        "/spanish_accent_lexicon.tsv.deflate"
+    )));
+    data.lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .filter_map(|line| {
             let (plain, accented) = line.split_once('\t')?;
@@ -255,7 +258,11 @@ mod tests {
 
     #[test]
     fn no_lint_for_accented_forms() {
-        for line in include_str!("../../../data/spanish_accent_lexicon.tsv").lines() {
+        let data = crate::decompress_str(include_bytes!(concat!(
+            env!("OUT_DIR"),
+            "/spanish_accent_lexicon.tsv.deflate"
+        )));
+        for line in data.lines() {
             if line.is_empty() || line.starts_with('#') {
                 continue;
             }

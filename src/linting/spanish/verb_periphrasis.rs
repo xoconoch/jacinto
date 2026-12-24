@@ -6,8 +6,11 @@ use super::super::{Lint, LintKind, Linter, Suggestion};
 use crate::{CharStringExt, Document, NonFiniteVerbForm, Token, TokenStringExt};
 
 static AUXILIARY_LEMMAS: LazyLock<HashMap<Vec<char>, Vec<&'static str>>> = LazyLock::new(|| {
-    include_str!("../../../data/spanish_periphrasis.tsv")
-        .lines()
+    let data = crate::decompress_static_str(include_bytes!(concat!(
+        env!("OUT_DIR"),
+        "/spanish_periphrasis.tsv.deflate"
+    )));
+    data.lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .filter_map(|line| {
             let (form, lemmas) = line.split_once('\t')?;
@@ -17,8 +20,11 @@ static AUXILIARY_LEMMAS: LazyLock<HashMap<Vec<char>, Vec<&'static str>>> = LazyL
 });
 
 static GERUNDS: LazyLock<HashMap<Vec<char>, &'static str>> = LazyLock::new(|| {
-    include_str!("../../../data/spanish_gerund_map.tsv")
-        .lines()
+    let data = crate::decompress_static_str(include_bytes!(concat!(
+        env!("OUT_DIR"),
+        "/spanish_gerund_map.tsv.deflate"
+    )));
+    data.lines()
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .filter_map(|line| {
             let (infinitive, gerund) = line.split_once('\t')?;

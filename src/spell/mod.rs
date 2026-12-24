@@ -5,6 +5,7 @@ use itertools::Itertools;
 
 use crate::{CharString, CharStringExt, DictWordMetadata};
 
+pub use self::compact::{MorphAnalysis, decode_word_entries, encode_word_entries};
 pub use self::dictionary::Dictionary;
 pub use self::fst_dictionary::FstDictionary;
 pub use self::merged_dictionary::MergedDictionary;
@@ -13,6 +14,7 @@ pub use self::trie_dictionary::TrieDictionary;
 pub use self::word_id::WordId;
 pub use wordlist::{load_dict, save_dict};
 
+mod compact;
 mod dictionary;
 mod fst_dictionary;
 mod merged_dictionary;

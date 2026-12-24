@@ -1,35 +1,22 @@
-use hashbrown::HashMap;
+use std::fs;
 use std::path::PathBuf;
-use std::sync::Arc;
 
-use crate::config::Config;
-use crate::document_state::DocumentState;
-use crate::ignored_lints_io::{load_ignored_lints, save_ignored_lints};
-use crate::io_utils::fileify_path;
-use anyhow::{Context, Result, anyhow};
+use anyhow::{Context, Result, anyhow, bail};
+use hashbrown::HashMap;
 use jacinto::linting::LintGroup;
 use jacinto::parsers::TeX;
 use jacinto::parsers::Typst;
 use jacinto::parsers::{Markdown, Mdx, OrgMode, Parser, PlainEnglish};
 use jacinto::spell::{Dictionary, FstDictionary, MergedDictionary, MutableDictionary};
-use jacinto::spell::{load_dict, save_dict};
-use jacinto::{DictWordMetadata, Document, IgnoredLints};
+use jacinto::{Dialect, DialectFlags, DictWordMetadata, Document, IgnoredLints};
 use serde_json::{Value, json};
-use tokio::sync::{Mutex, RwLock};
-use tower_lsp_server::jsonrpc::Result as JsonResult;
-use tower_lsp_server::lsp_types::notification::PublishDiagnostics;
-use tower_lsp_server::lsp_types::{
-    CodeActionOrCommand, CodeActionParams, CodeActionProviderCapability, CodeActionResponse,
-    ConfigurationItem, Diagnostic, DidChangeConfigurationParams, DidChangeTextDocumentParams,
-    DidChangeWatchedFilesParams, DidChangeWatchedFilesRegistrationOptions,
-    DidCloseTextDocumentParams, DidOpenTextDocumentParams, ExecuteCommandOptions,
-    ExecuteCommandParams, FileChangeType, FileSystemWatcher, GlobPattern, InitializeParams,
-    InitializeResult, InitializedParams, MessageType, PublishDiagnosticsParams, Range,
-    Registration, ServerCapabilities, ServerInfo, TextDocumentSyncCapability, TextDocumentSyncKind,
-    TextDocumentSyncOptions, TextDocumentSyncSaveOptions, Uri, WatchKind,
-};
-use tower_lsp_server::{Client, LanguageServer, UriExt};
-use tracing::{error, info, warn};
+
+use crate::config::Config;
+use crate::document_state::DocumentState;
+use crate::ignored_lints_io::{load_ignored_lints, save_ignored_lints};
+use crate::io_utils::fileify_path;
+use crate::lsp::{Range, Uri};
+use crate::rpc::Transport;
 
 /// Return jacinto version
 pub fn ls_version() -> &'static str {
@@ -52,707 +39,730 @@ fn parser_for(
     }
 }
 
+fn load_dictionary_sync(path: &std::path::Path, dialect: Dialect) -> Result<MutableDictionary> {
+    let text = fs::read_to_string(path)?;
+    let mut dict = MutableDictionary::new();
+    dict.extend_words(text.lines().map(|line| {
+        (
+            line.chars().collect::<Vec<char>>(),
+            DictWordMetadata {
+                dialects: DialectFlags::from_dialect(dialect),
+                ..Default::default()
+            },
+        )
+    }));
+    Ok(dict)
+}
+
+fn save_dictionary_sync(path: &std::path::Path, dict: &impl Dictionary) -> Result<()> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let mut words: Vec<_> = dict
+        .words_iter()
+        .map(|w| w.iter().collect::<String>())
+        .collect();
+    words.sort();
+    let mut content = words.join("\n");
+    if !content.is_empty() {
+        content.push('\n');
+    }
+    fs::write(path, content)?;
+    Ok(())
+}
+
 pub struct Backend {
-    client: Client,
-    root: RwLock<PathBuf>,
-    config: RwLock<Config>,
-    doc_state: Mutex<HashMap<Uri, DocumentState>>,
+    root: PathBuf,
+    config: Config,
+    doc_state: HashMap<Uri, DocumentState>,
+    next_request_id: i64,
+    pending_config_id: Option<i64>,
+    registered_watchers: bool,
 }
 
 impl Backend {
-    pub fn new(client: Client, config: Config) -> Self {
+    pub fn new(config: Config) -> Self {
         Self {
-            client,
-            root: RwLock::new(".".into()),
-            config: RwLock::new(config),
-            doc_state: Mutex::new(HashMap::new()),
+            root: PathBuf::from("."),
+            config,
+            doc_state: HashMap::new(),
+            next_request_id: 1,
+            pending_config_id: None,
+            registered_watchers: false,
         }
     }
 
-    /// Load a specific file's dictionary
-    async fn load_file_dictionary(&self, uri: &Uri) -> anyhow::Result<MutableDictionary> {
-        // VS Code's unsaved documents have "untitled" scheme
+    pub fn handle_message(&mut self, transport: &mut Transport, message: Value) -> Result<bool> {
+        let Some(method) = message.get("method").and_then(Value::as_str) else {
+            if let Some(id) = message.get("id").and_then(Value::as_i64)
+                && self.pending_config_id == Some(id)
+            {
+                self.pending_config_id = None;
+                let result = message.get("result").cloned().unwrap_or(Value::Null);
+                self.apply_config_result(result)?;
+            }
+            return Ok(false);
+        };
+        let params = message.get("params").cloned().unwrap_or(Value::Null);
+
+        if let Some(id) = message.get("id").cloned() {
+            let result = self.handle_request(transport, method, params);
+            match result {
+                Ok(result) => transport.write_message(&json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "result": result,
+                }))?,
+                Err(err) if err.to_string() == "unknown method" => {
+                    transport.write_message(&json!({
+                        "jsonrpc": "2.0",
+                        "id": id,
+                        "error": { "code": -32601, "message": "Method not found" },
+                    }))?
+                }
+                Err(err) => {
+                    eprintln!("jacinto-ls: request {method} failed: {err:#}");
+                    transport.write_message(&json!({
+                        "jsonrpc": "2.0",
+                        "id": id,
+                        "error": { "code": -32603, "message": err.to_string() },
+                    }))?
+                }
+            }
+        } else {
+            match method {
+                "exit" => return Ok(true),
+                "initialized" => self.initialized(transport)?,
+                "textDocument/didOpen" => self.did_open(transport, params)?,
+                "textDocument/didChange" => self.did_change(transport, params)?,
+                "textDocument/didClose" => self.did_close(transport, params)?,
+                "workspace/didChangeWatchedFiles" => {
+                    self.did_change_watched_files(transport, params)?
+                }
+                "workspace/didChangeConfiguration" => {
+                    self.did_change_configuration(transport, params)?
+                }
+                _ => {}
+            }
+        }
+
+        Ok(false)
+    }
+
+    fn handle_request(
+        &mut self,
+        transport: &mut Transport,
+        method: &str,
+        params: Value,
+    ) -> Result<Value> {
+        match method {
+            "initialize" => self.initialize(params),
+            "shutdown" => self.shutdown(transport),
+            "textDocument/codeAction" => self.code_action(params),
+            "workspace/executeCommand" => self.execute_command(transport, params),
+            _ => bail!("unknown method"),
+        }
+    }
+
+    fn send_notification(
+        &self,
+        transport: &mut Transport,
+        method: &str,
+        params: Value,
+    ) -> Result<()> {
+        transport.write_message(&json!({
+            "jsonrpc": "2.0",
+            "method": method,
+            "params": params,
+        }))?;
+        Ok(())
+    }
+
+    fn send_request(
+        &mut self,
+        transport: &mut Transport,
+        method: &str,
+        params: Value,
+    ) -> Result<Value> {
+        let id = self.next_request_id;
+        self.next_request_id += 1;
+        transport.write_message(&json!({
+            "jsonrpc": "2.0",
+            "id": id,
+            "method": method,
+            "params": params,
+        }))?;
+        Ok(json!(id))
+    }
+
+    fn initialize(&mut self, params: Value) -> Result<Value> {
+        let root = params
+            .get("workspaceFolders")
+            .and_then(Value::as_array)
+            .and_then(|folders| folders.first())
+            .and_then(|folder| folder.get("uri"))
+            .and_then(Value::as_str)
+            .or_else(|| params.get("rootUri").and_then(Value::as_str))
+            .map(Uri::parse)
+            .and_then(|uri| uri.to_file_path())
+            .or_else(|| {
+                params
+                    .get("rootPath")
+                    .and_then(Value::as_str)
+                    .map(PathBuf::from)
+            });
+        if let Some(root) = root {
+            self.root = root;
+        }
+
+        Ok(json!({
+            "serverInfo": {
+                "name": "jacinto",
+                "version": ls_version(),
+            },
+            "capabilities": {
+                "codeActionProvider": true,
+                "executeCommandProvider": {
+                    "commands": [
+                        "JacintoAddToUserDict",
+                        "JacintoAddToWSDict",
+                        "JacintoAddToFileDict",
+                        "JacintoOpen",
+                        "JacintoIgnoreLint",
+                    ],
+                },
+                "textDocumentSync": {
+                    "openClose": true,
+                    "change": 1,
+                    "save": true,
+                },
+            },
+        }))
+    }
+
+    fn initialized(&mut self, transport: &mut Transport) -> Result<()> {
+        self.send_notification(
+            transport,
+            "window/logMessage",
+            json!({ "type": 3, "message": "¡Servidor iniciado!" }),
+        )?;
+
+        let id = self.send_request(
+            transport,
+            "workspace/configuration",
+            json!({ "items": [{}] }),
+        )?;
+        self.pending_config_id = id.as_i64();
+
+        if !self.registered_watchers {
+            self.registered_watchers = true;
+            self.send_request(
+                transport,
+                "client/registerCapability",
+                json!({
+                    "registrations": [{
+                        "id": "workspace/didChangeWatchedFiles",
+                        "method": "workspace/didChangeWatchedFiles",
+                        "registerOptions": {
+                            "watchers": [{ "globPattern": "**/*", "kind": 4 }],
+                        },
+                    }],
+                }),
+            )?;
+        }
+
+        Ok(())
+    }
+
+    fn apply_config_result(&mut self, result: Value) -> Result<()> {
+        let config = match result {
+            Value::Array(mut values) => values.pop().unwrap_or_else(|| json!({ "jacinto": {} })),
+            Value::Object(_) => result,
+            _ => json!({ "jacinto": {} }),
+        };
+        self.update_config_from_obj(config)
+    }
+
+    fn update_config_from_obj(&mut self, value: Value) -> Result<()> {
+        match Config::from_lsp_config(&self.root, value) {
+            Ok(config) => {
+                self.config = config;
+                Ok(())
+            }
+            Err(err) => {
+                eprintln!("jacinto-ls: {err:#}");
+                Ok(())
+            }
+        }
+    }
+
+    fn load_file_dictionary(&self, uri: &Uri) -> Result<MutableDictionary> {
         if uri
             .scheme()
-            .is_some_and(|scheme| scheme.eq_lowercase("untitled"))
+            .is_some_and(|scheme| scheme.eq_ignore_ascii_case("untitled"))
         {
             return Ok(MutableDictionary::new());
         }
-
-        let path = self
-            .get_file_dict_path(uri)
-            .await
-            .context("Unable to get the file path.")?;
-
-        load_dict(path, self.config.read().await.dialect)
-            .await
-            .map_err(|err| info!("{err}"))
-            .or(Ok(MutableDictionary::new()))
+        let path = self.get_file_dict_path(uri)?;
+        load_dictionary_sync(&path, self.config.dialect).or_else(|err| {
+            eprintln!("jacinto-ls: {err:#}");
+            Ok(MutableDictionary::new())
+        })
     }
 
-    /// Compute the location of the ignored lint's store.
-    async fn get_ignored_lints_path(&self, uri: &Uri) -> anyhow::Result<PathBuf> {
-        let config = self.config.read().await;
-
-        Ok(config.ignored_lints_path.join(fileify_path(uri)?))
+    fn get_ignored_lints_path(&self, uri: &Uri) -> Result<PathBuf> {
+        Ok(self.config.ignored_lints_path.join(fileify_path(uri)?))
     }
 
-    async fn save_ignored_lints(&self, uri: &Uri, ignored_lints: &IgnoredLints) -> Result<()> {
-        save_ignored_lints(
-            self.get_ignored_lints_path(uri)
-                .await
-                .context("Unable to get ignored lints path.")?,
-            ignored_lints,
-        )
-        .await
-        .context("Unable to save ignored lints to path.")
+    fn save_ignored_lints(&self, uri: &Uri, ignored_lints: &IgnoredLints) -> Result<()> {
+        save_ignored_lints(self.get_ignored_lints_path(uri)?, ignored_lints)
+            .context("Unable to save ignored lints to path.")
     }
 
-    async fn load_ignored_lints(&self, uri: &Uri) -> Result<IgnoredLints> {
-        // VS Code's unsaved documents have "untitled" scheme
+    fn load_ignored_lints(&self, uri: &Uri) -> Result<IgnoredLints> {
         if uri
             .scheme()
-            .is_some_and(|scheme| scheme.eq_lowercase("untitled"))
+            .is_some_and(|scheme| scheme.eq_ignore_ascii_case("untitled"))
         {
             return Ok(IgnoredLints::new());
         }
+        load_ignored_lints(self.get_ignored_lints_path(uri)?)
+            .context("Unable to load ignored lints from path.")
+    }
 
-        Ok(load_ignored_lints(
-            self.get_ignored_lints_path(uri)
-                .await
-                .context("Unable to get ignored lints path.")?,
+    fn get_file_dict_path(&self, uri: &Uri) -> Result<PathBuf> {
+        Ok(self.config.file_dict_path.join(fileify_path(uri)?))
+    }
+
+    fn save_file_dictionary(&self, uri: &Uri, dict: &impl Dictionary) -> Result<()> {
+        save_dictionary_sync(&self.get_file_dict_path(uri)?, dict)
+            .context("Unable to save the dictionary to path.")
+    }
+
+    fn load_user_dictionary(&self) -> MutableDictionary {
+        load_dictionary_sync(&self.config.user_dict_path, self.config.dialect).unwrap_or_else(
+            |err| {
+                eprintln!("jacinto-ls: {err:#}");
+                MutableDictionary::new()
+            },
         )
-        .await
-        .map_err(|err| info!("{err}"))
-        .unwrap_or(IgnoredLints::new()))
     }
 
-    /// Compute the location of the file's specific dictionary
-    async fn get_file_dict_path(&self, uri: &Uri) -> anyhow::Result<PathBuf> {
-        let config = self.config.read().await;
-
-        Ok(config.file_dict_path.join(fileify_path(uri)?))
-    }
-
-    async fn save_file_dictionary(&self, uri: &Uri, dict: impl Dictionary) -> Result<()> {
-        save_dict(
-            self.get_file_dict_path(uri)
-                .await
-                .context("Unable to get the file path.")?,
-            dict,
-        )
-        .await
-        .context("Unable to save the dictionary to path.")
-    }
-
-    async fn load_user_dictionary(&self) -> MutableDictionary {
-        let config = self.config.read().await;
-
-        load_dict(&config.user_dict_path, self.config.read().await.dialect)
-            .await
-            .map_err(|err| info!("{err}"))
-            .unwrap_or(MutableDictionary::new())
-    }
-
-    async fn save_user_dictionary(&self, dict: impl Dictionary) -> Result<()> {
-        let config = self.config.read().await;
-
-        save_dict(&config.user_dict_path, dict)
-            .await
+    fn save_user_dictionary(&self, dict: &impl Dictionary) -> Result<()> {
+        save_dictionary_sync(&self.config.user_dict_path, dict)
             .map_err(|err| anyhow!("Unable to save the dictionary to file: {err}"))
     }
 
-    async fn load_workspace_dictionary(&self) -> MutableDictionary {
-        let config = self.config.read().await;
-        load_dict(
-            &config.workspace_dict_path,
-            self.config.read().await.dialect,
+    fn load_workspace_dictionary(&self) -> MutableDictionary {
+        load_dictionary_sync(&self.config.workspace_dict_path, self.config.dialect).unwrap_or_else(
+            |err| {
+                eprintln!("jacinto-ls: {err:#}");
+                MutableDictionary::new()
+            },
         )
-        .await
-        .map_err(|err| info!("{err}"))
-        .unwrap_or(MutableDictionary::new())
     }
 
-    async fn save_workspace_dictionary(&self, dict: impl Dictionary) -> Result<()> {
-        let config = self.config.read().await;
-        save_dict(&config.workspace_dict_path, dict)
-            .await
-            .map_err(|err| anyhow!("Unable to save the dictionary to file: {err}"))
+    fn save_workspace_dictionary(&self, dict: &impl Dictionary) -> Result<()> {
+        save_dictionary_sync(&self.config.workspace_dict_path, dict)
+            .context("Unable to save the dictionary to path.")
     }
 
-    async fn generate_global_dictionary(&self) -> Result<MergedDictionary> {
+    fn generate_global_dictionary(&self) -> Result<MergedDictionary> {
         let mut dict = MergedDictionary::new();
         dict.add_dictionary(FstDictionary::curated());
-        let user_dict = self.load_user_dictionary().await;
-        dict.add_dictionary(Arc::new(user_dict));
-        let ws_dict = self.load_workspace_dictionary().await;
-        dict.add_dictionary(Arc::new(ws_dict));
+        dict.add_dictionary(std::sync::Arc::new(self.load_user_dictionary()));
+        dict.add_dictionary(std::sync::Arc::new(self.load_workspace_dictionary()));
         Ok(dict)
     }
 
-    async fn generate_file_dictionary(&self, uri: &Uri) -> Result<MergedDictionary> {
-        let (global_dictionary, file_dictionary) = tokio::join!(
-            self.generate_global_dictionary(),
+    fn generate_file_dictionary(&self, uri: &Uri) -> Result<MergedDictionary> {
+        let mut global_dictionary = self
+            .generate_global_dictionary()
+            .context("Unable to load the user dictionary.")?;
+        global_dictionary.add_dictionary(std::sync::Arc::new(
             self.load_file_dictionary(uri)
-        );
-
-        let mut global_dictionary =
-            global_dictionary.context("Unable to load the user dictionary.")?;
-        global_dictionary.add_dictionary(Arc::new(
-            file_dictionary.context("Unable to load the file dictionary.")?,
+                .context("Unable to load the file dictionary.")?,
         ));
-
         Ok(global_dictionary)
     }
 
-    async fn update_document_from_file(&self, uri: &Uri, language_id: Option<&str>) -> Result<()> {
-        let content = tokio::fs::read_to_string(
+    fn update_document_from_file(&mut self, uri: &Uri, language_id: Option<&str>) -> Result<()> {
+        let content = fs::read_to_string(
             uri.to_file_path()
                 .ok_or_else(|| anyhow!("Unable to convert URL to file path."))?,
         )
-        .await
         .with_context(|| format!("Unable to read from file {uri:?}"))?;
-
-        self.update_document(uri, &content, language_id, true).await
+        self.update_document(uri, &content, language_id, true)
     }
 
-    async fn update_document(
-        &self,
+    fn update_document(
+        &mut self,
         uri: &Uri,
         text: &str,
         language_id: Option<&str>,
         refresh_dictionaries: bool,
     ) -> Result<()> {
-        // Copy necessary configuration to avoid holding lock.
-        let (
-            lint_config,
-            markdown_options,
-            dialect,
-            max_sentence_words,
-            max_file_length,
-            exclude_patterns,
-        ) = {
-            let config = self.config.read().await;
-            (
-                config.lint_config.clone(),
-                config.markdown_options,
-                config.dialect,
-                config.max_sentence_words,
-                config.max_file_length,
-                config.exclude_patterns.clone(),
-            )
-        };
+        let lint_config = self.config.lint_config.clone();
+        let markdown_options = self.config.markdown_options;
+        let dialect = self.config.dialect;
+        let max_sentence_words = self.config.max_sentence_words;
+        let max_file_length = self.config.max_file_length;
 
-        let mut doc_lock = self.doc_state.lock().await;
-        let existing = doc_lock.contains_key(uri);
-
-        if !exclude_patterns.is_empty()
-            && exclude_patterns.is_match(
+        if !self.config.exclude_patterns.is_empty()
+            && self.config.exclude_patterns.is_match(
                 uri.to_file_path()
                     .ok_or_else(|| anyhow!("Unable to convert URI to file path."))?,
             )
         {
-            doc_lock.remove(uri);
+            self.doc_state.remove(uri);
             return Ok(());
         }
 
+        let existing = self.doc_state.contains_key(uri);
         if existing && !refresh_dictionaries {
-            let doc_state = doc_lock.get_mut(uri).unwrap();
-            if let Some(language_id) = language_id {
-                doc_state.language_id = Some(language_id.to_string());
-            }
-            if let Some(language_id) = &doc_state.language_id {
-                if let Some(parser) = parser_for(language_id, markdown_options) {
-                    if text.len() <= max_file_length {
-                        doc_state.document = Document::new(text, &parser, &doc_state.dict);
+            if let Some(doc_state) = self.doc_state.get_mut(uri) {
+                if let Some(language_id) = language_id {
+                    doc_state.language_id = Some(language_id.to_string());
+                }
+                if let Some(language_id) = &doc_state.language_id {
+                    if let Some(parser) = parser_for(language_id, markdown_options) {
+                        if text.len() <= max_file_length {
+                            doc_state.document = Document::new(text, &parser, &doc_state.dict);
+                        } else {
+                            doc_state.document = Document::default();
+                        }
                     } else {
-                        doc_state.document = Document::default();
+                        self.doc_state.remove(uri);
                     }
                 } else {
-                    doc_lock.remove(uri);
+                    self.doc_state.remove(uri);
                 }
-            } else {
-                doc_lock.remove(uri);
             }
             return Ok(());
         }
 
-        let ignored_lints = self.load_ignored_lints(uri).await.unwrap_or_default();
-        let dict = Arc::new(
-            self.generate_file_dictionary(uri)
-                .await
-                .context("Unable to generate the file dictionary.")?,
-        );
+        let ignored_lints = self.load_ignored_lints(uri).unwrap_or_default();
+        let dict = std::sync::Arc::new(self.generate_file_dictionary(uri)?);
 
-        let doc_state = doc_lock.entry(uri.clone()).or_insert_with(|| {
-            info!("Constructing new LintGroup for new document.");
-
-            DocumentState {
-                ignored_lints: ignored_lints.clone(),
-                linter: LintGroup::new_curated(dict.clone(), dialect)
-                    .with_lint_config(lint_config.clone())
-                    .with_max_sentence_words(max_sentence_words),
-                language_id: language_id.map(|v| v.to_string()),
-                dict: dict.clone(),
-                uri: uri.clone(),
-                ..Default::default()
-            }
-        });
-
-        if doc_state.dict != dict {
-            doc_state.dict = dict.clone();
-            doc_state.ignored_lints = ignored_lints;
-            info!("Constructing new linter because of modified dictionary.");
-            doc_state.linter = LintGroup::new_curated(dict.clone(), dialect)
+        let new_linter = || {
+            LintGroup::new_curated(dict.clone(), dialect)
                 .with_lint_config(lint_config.clone())
-                .with_max_sentence_words(max_sentence_words);
+                .with_max_sentence_words(max_sentence_words)
+        };
+        match self.doc_state.get_mut(uri) {
+            Some(doc_state) => {
+                if doc_state.dict != dict {
+                    doc_state.dict = dict.clone();
+                    doc_state.linter = new_linter();
+                }
+                doc_state.ignored_lints = ignored_lints;
+                if let Some(language_id) = language_id {
+                    doc_state.language_id = Some(language_id.to_string());
+                }
+            }
+            None => {
+                let state = DocumentState {
+                    ignored_lints,
+                    linter: new_linter(),
+                    language_id: language_id.map(|v| v.to_string()),
+                    dict: dict.clone(),
+                    uri: uri.clone(),
+                    ..Default::default()
+                };
+                self.doc_state.insert(uri.clone(), state);
+            }
         }
 
+        let Some(doc_state) = self.doc_state.get_mut(uri) else {
+            return Ok(());
+        };
         if let Some(language_id) = &doc_state.language_id {
             if let Some(parser) = parser_for(language_id, markdown_options) {
-                // Don't lint on documents larger than the configured maximum length.
                 if text.len() <= max_file_length {
                     doc_state.document = Document::new(text, &parser, &doc_state.dict);
                 } else {
-                    // Ensures that existing lints are cleared when we stop linting the file.
-                    // Otherwise, prior lints will remain, and they will quickly fall out of sync
-                    // with the document when it is edited.
                     doc_state.document = Document::default();
                 }
             } else {
-                doc_lock.remove(uri);
+                self.doc_state.remove(uri);
             }
         } else {
-            doc_lock.remove(uri);
+            self.doc_state.remove(uri);
         }
 
         Ok(())
     }
 
-    async fn generate_code_actions(
-        &self,
-        uri: &Uri,
-        range: Range,
-    ) -> JsonResult<Vec<CodeActionOrCommand>> {
-        let (config, mut doc_states) = tokio::join!(self.config.read(), self.doc_state.lock());
-        let Some(doc_state) = doc_states.get_mut(uri) else {
-            return Ok(Vec::new());
-        };
-
-        Ok(doc_state.generate_code_actions(range, &config.code_action_config))
-    }
-
-    async fn generate_diagnostics(&self, uri: &Uri) -> Vec<Diagnostic> {
-        // Copy necessary configuration to avoid holding lock.
-        let diagnostic_severity = {
-            let config = self.config.read().await;
-            config.diagnostic_severity
-        };
-
-        let mut doc_states = self.doc_state.lock().await;
-        let Some(doc_state) = doc_states.get_mut(uri) else {
+    fn generate_code_actions(&mut self, uri: &Uri, range: Range) -> Vec<Value> {
+        let Some(doc_state) = self.doc_state.get_mut(uri) else {
             return Vec::new();
         };
-
-        doc_state.generate_diagnostics(diagnostic_severity)
+        doc_state.generate_code_actions(range, &self.config.code_action_config)
     }
 
-    async fn publish_diagnostics(&self, uri: &Uri) {
-        let diagnostics = self.generate_diagnostics(uri).await;
-
-        let result = PublishDiagnosticsParams {
-            uri: uri.clone(),
-            diagnostics,
-            version: None,
-        };
-
-        self.client
-            .send_notification::<PublishDiagnostics>(result)
-            .await;
-    }
-
-    /// Update the configuration of the server and publish document updates that
-    /// match it.
-    async fn update_config_from_obj(&self, json_obj: Value) {
-        if let Ok(new_config) = Config::from_lsp_config(&self.root.read().await, json_obj)
-            .map_err(|err| error!("{err}"))
-        {
-            let mut config = self.config.write().await;
-            *config = new_config;
-        }
-    }
-
-    async fn pull_config(&self) {
-        let mut new_config = self
-            .client
-            .configuration(vec![ConfigurationItem {
-                scope_uri: None,
-                section: None,
-            }])
-            .await
-            .unwrap_or(vec![json!({ "jacinto": {} })]);
-
-        if let Some(first) = new_config.pop() {
-            self.update_config_from_obj(first).await;
-        }
-    }
-}
-
-impl LanguageServer for Backend {
-    async fn initialize(&self, params: InitializeParams) -> JsonResult<InitializeResult> {
-        if let Some(root) = params
-            .workspace_folders
-            .as_ref()
-            // We take the first workspace folder
-            .and_then(|v| v.first())
-            .map(|f| &f.uri)
-            // Or failing that, the root_uri (which is deprecated in favour of workspace_folders)
-            .or(
-                #[allow(deprecated)]
-                params.root_uri.as_ref(),
-            )
-            .and_then(|u| u.to_file_path().map(PathBuf::from))
-            // Or failing that, the root_path (which is deprecated in favour of root_uri)
-            .or(
-                #[allow(deprecated)]
-                params.root_path.as_deref().map(PathBuf::from),
-            )
-        {
-            // Save the workspace root away for use during the configuration step
-            *self.root.write().await = root;
-        }
-
-        Ok(InitializeResult {
-            server_info: Some(ServerInfo {
-                name: "jacinto".to_owned(),
-                version: Some(ls_version().to_owned()),
+    fn publish_diagnostics(&mut self, transport: &mut Transport, uri: &Uri) -> Result<()> {
+        let severity = self.config.diagnostic_severity;
+        let diagnostics = self
+            .doc_state
+            .get_mut(uri)
+            .map(|state| state.generate_diagnostics(severity))
+            .unwrap_or_default();
+        self.send_notification(
+            transport,
+            "textDocument/publishDiagnostics",
+            json!({
+                "uri": uri.to_string(),
+                "diagnostics": diagnostics,
             }),
-            capabilities: ServerCapabilities {
-                code_action_provider: Some(CodeActionProviderCapability::Simple(true)),
-                execute_command_provider: Some(ExecuteCommandOptions {
-                    commands: vec![
-                        "JacintoAddToUserDict".to_owned(),
-                        "JacintoAddToWSDict".to_owned(),
-                        "JacintoAddToFileDict".to_owned(),
-                        "JacintoOpen".to_owned(),
-                        "JacintoIgnoreLint".to_owned(),
-                    ],
-                    ..Default::default()
-                }),
-                text_document_sync: Some(TextDocumentSyncCapability::Options(
-                    TextDocumentSyncOptions {
-                        open_close: Some(true),
-                        change: Some(TextDocumentSyncKind::FULL),
-                        will_save: None,
-                        will_save_wait_until: None,
-                        save: Some(TextDocumentSyncSaveOptions::Supported(true)),
-                    },
-                )),
-                ..Default::default()
-            },
-        })
-    }
-
-    async fn initialized(&self, _: InitializedParams) {
-        self.client
-            .log_message(MessageType::INFO, "¡Servidor iniciado!")
-            .await;
-
-        self.pull_config().await;
-
-        let did_change_watched_files = Registration {
-            id: "workspace/didChangeWatchedFiles".to_owned(),
-            method: "workspace/didChangeWatchedFiles".to_owned(),
-            register_options: Some(
-                serde_json::to_value(DidChangeWatchedFilesRegistrationOptions {
-                    watchers: vec![FileSystemWatcher {
-                        glob_pattern: GlobPattern::String("**/*".to_owned()),
-                        kind: Some(WatchKind::Delete),
-                    }],
-                })
-                .unwrap(),
-            ),
-        };
-        if let Err(err) = self
-            .client
-            .register_capability(vec![did_change_watched_files])
-            .await
-        {
-            warn!("Unable to register watch file capability: {}", err);
-        }
-    }
-
-    async fn did_open(&self, params: DidOpenTextDocumentParams) {
-        self.update_document(
-            &params.text_document.uri,
-            &params.text_document.text,
-            Some(&params.text_document.language_id),
-            true,
         )
-        .await
-        .map_err(|err| error!("{err}"))
-        .err();
-
-        self.publish_diagnostics(&params.text_document.uri).await;
     }
 
-    async fn did_change(&self, params: DidChangeTextDocumentParams) {
-        let Some(last) = params.content_changes.last() else {
-            return;
-        };
-
-        if let Err(err) = self
-            .update_document(&params.text_document.uri, &last.text, None, false)
-            .await
-        {
-            error!("{err}")
+    fn did_open(&mut self, transport: &mut Transport, params: Value) -> Result<()> {
+        let document = params
+            .get("textDocument")
+            .ok_or_else(|| anyhow!("missing textDocument"))?;
+        let uri = Uri::parse(
+            document
+                .get("uri")
+                .and_then(Value::as_str)
+                .ok_or_else(|| anyhow!("missing textDocument.uri"))?,
+        );
+        let text = document
+            .get("text")
+            .and_then(Value::as_str)
+            .ok_or_else(|| anyhow!("missing textDocument.text"))?;
+        let language_id = document.get("languageId").and_then(Value::as_str);
+        if let Err(err) = self.update_document(&uri, text, language_id, true) {
+            eprintln!("jacinto-ls: {err:#}");
         }
-
-        self.publish_diagnostics(&params.text_document.uri).await;
+        self.publish_diagnostics(transport, &uri)
     }
 
-    async fn did_close(&self, _params: DidCloseTextDocumentParams) {
-        let uri = _params.text_document.uri;
-        let mut doc_lock = self.doc_state.lock().await;
-        doc_lock.remove(&uri);
-
-        self.client
-            .send_notification::<PublishDiagnostics>(PublishDiagnosticsParams {
-                uri: uri.clone(),
-                diagnostics: vec![],
-                version: None,
-            })
-            .await;
+    fn did_change(&mut self, transport: &mut Transport, params: Value) -> Result<()> {
+        let uri_text = params
+            .pointer("/textDocument/uri")
+            .and_then(Value::as_str)
+            .ok_or_else(|| anyhow!("missing textDocument.uri"))?;
+        let uri = Uri::parse(uri_text);
+        let Some(text) = params
+            .get("contentChanges")
+            .and_then(Value::as_array)
+            .and_then(|changes| changes.last())
+            .and_then(|change| change.get("text"))
+            .and_then(Value::as_str)
+        else {
+            return Ok(());
+        };
+        if let Err(err) = self.update_document(&uri, text, None, false) {
+            eprintln!("jacinto-ls: {err:#}");
+        }
+        self.publish_diagnostics(transport, &uri)
     }
 
-    async fn did_change_watched_files(&self, params: DidChangeWatchedFilesParams) {
-        let mut doc_lock = self.doc_state.lock().await;
-        let mut uris_to_clear = Vec::new();
+    fn did_close(&mut self, transport: &mut Transport, params: Value) -> Result<()> {
+        let Some(uri) = params
+            .pointer("/textDocument/uri")
+            .and_then(Value::as_str)
+            .map(Uri::parse)
+        else {
+            return Ok(());
+        };
+        self.doc_state.remove(&uri);
+        self.send_notification(
+            transport,
+            "textDocument/publishDiagnostics",
+            json!({ "uri": uri.to_string(), "diagnostics": [] }),
+        )
+    }
 
-        for change in &params.changes {
-            if change.typ != FileChangeType::DELETED {
+    fn did_change_watched_files(&mut self, transport: &mut Transport, params: Value) -> Result<()> {
+        let Some(changes) = params.get("changes").and_then(Value::as_array) else {
+            return Ok(());
+        };
+        let mut cleared = Vec::new();
+        for change in changes {
+            let typ = change.get("type").and_then(Value::as_u64);
+            if typ != Some(3) {
                 continue;
             }
-
-            doc_lock.retain(|uri, _| {
-                // `change.uri` could be a directory so use `starts_with` instead of `==`.
-                let to_remove = uri.as_str().starts_with(change.uri.as_str());
-
-                if to_remove {
-                    uris_to_clear.push(uri.clone());
-                }
-
-                !to_remove
-            });
+            let Some(changed) = change.get("uri").and_then(Value::as_str) else {
+                continue;
+            };
+            let removed: Vec<Uri> = self
+                .doc_state
+                .keys()
+                .filter(|uri| uri.as_str().starts_with(changed))
+                .cloned()
+                .collect();
+            for uri in removed {
+                self.doc_state.remove(&uri);
+                cleared.push(uri);
+            }
         }
-
-        for uri in &uris_to_clear {
-            self.client
-                .send_notification::<PublishDiagnostics>(PublishDiagnosticsParams {
-                    uri: uri.clone(),
-                    diagnostics: vec![],
-                    version: None,
-                })
-                .await;
+        for uri in cleared {
+            self.send_notification(
+                transport,
+                "textDocument/publishDiagnostics",
+                json!({ "uri": uri.to_string(), "diagnostics": [] }),
+            )?;
         }
+        Ok(())
     }
 
-    async fn execute_command(&self, params: ExecuteCommandParams) -> JsonResult<Option<Value>> {
-        let mut string_args = params
-            .arguments
-            .iter()
-            .map(|v| serde_json::from_value::<String>(v.clone()).unwrap());
+    fn did_change_configuration(&mut self, transport: &mut Transport, params: Value) -> Result<()> {
+        if let Some(settings) = params.get("settings") {
+            self.update_config_from_obj(settings.clone())?;
+        }
 
+        let uris: Vec<Uri> = self.doc_state.keys().cloned().collect();
+        let config = self.config.clone();
+        for uri in &uris {
+            if let Some(doc) = self.doc_state.get_mut(uri) {
+                doc.linter = LintGroup::new_curated(doc.dict.clone(), config.dialect)
+                    .with_lint_config(config.lint_config.clone())
+                    .with_max_sentence_words(config.max_sentence_words);
+            }
+        }
+        for uri in uris {
+            if let Err(err) = self.update_document_from_file(&uri, None) {
+                eprintln!("jacinto-ls: {err:#}");
+            }
+            self.publish_diagnostics(transport, &uri)?;
+        }
+        Ok(())
+    }
+
+    fn execute_command(&mut self, transport: &mut Transport, params: Value) -> Result<Value> {
+        let command = params
+            .get("command")
+            .and_then(Value::as_str)
+            .ok_or_else(|| anyhow!("missing command"))?;
+        let arguments = params
+            .get("arguments")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let mut string_args = arguments.iter().filter_map(Value::as_str);
         let Some(first) = string_args.next() else {
-            return Ok(None);
+            return Ok(Value::Null);
         };
 
-        info!("Received command: \"{}\"", params.command.as_str());
-
-        match params.command.as_str() {
-            "JacintoAddToUserDict" => {
-                let word = &first.chars().collect::<Vec<_>>();
-
+        match command {
+            "JacintoAddToUserDict" | "JacintoAddToWSDict" | "JacintoAddToFileDict" => {
                 let Some(second) = string_args.next() else {
-                    return Ok(None);
+                    return Ok(Value::Null);
                 };
-
-                let file_uri = second.parse().unwrap();
-
-                let mut dict = self.load_user_dictionary().await;
-                dict.append_word(word, DictWordMetadata::default());
-                self.save_user_dictionary(dict)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                    .err();
-                self.update_document_from_file(&file_uri, None)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                    .err();
-                self.publish_diagnostics(&file_uri).await;
-            }
-            "JacintoAddToWSDict" => {
-                let word = &first.chars().collect::<Vec<_>>();
-
-                let Some(second) = string_args.next() else {
-                    return Ok(None);
+                let Ok(file_uri) = second.parse::<Uri>() else {
+                    return Ok(Value::Null);
                 };
-
-                let file_uri = second.parse().unwrap();
-
-                let mut dict = self.load_workspace_dictionary().await;
-                dict.append_word(word, DictWordMetadata::default());
-                self.save_workspace_dictionary(dict)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                    .err();
-                self.update_document_from_file(&file_uri, None)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                    .err();
-                self.publish_diagnostics(&file_uri).await;
-            }
-            "JacintoAddToFileDict" => {
-                let word = &first.chars().collect::<Vec<_>>();
-
-                let Some(second) = string_args.next() else {
-                    return Ok(None);
-                };
-
-                let file_uri = second.parse().unwrap();
-
-                let mut dict = match self
-                    .load_file_dictionary(&file_uri)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                {
-                    Ok(dict) => dict,
-                    Err(_) => {
-                        return Ok(None);
+                let word: Vec<char> = first.chars().collect();
+                match command {
+                    "JacintoAddToUserDict" => {
+                        let mut dict = self.load_user_dictionary();
+                        dict.append_word(&word, DictWordMetadata::default());
+                        if let Err(err) = self.save_user_dictionary(&dict) {
+                            eprintln!("jacinto-ls: {err:#}");
+                        }
                     }
-                };
-                dict.append_word(word, DictWordMetadata::default());
-
-                self.save_file_dictionary(&file_uri, dict)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                    .err();
-                self.update_document_from_file(&file_uri, None)
-                    .await
-                    .map_err(|err| error!("{err}"))
-                    .err();
-                self.publish_diagnostics(&file_uri).await;
+                    "JacintoAddToWSDict" => {
+                        let mut dict = self.load_workspace_dictionary();
+                        dict.append_word(&word, DictWordMetadata::default());
+                        if let Err(err) = self.save_workspace_dictionary(&dict) {
+                            eprintln!("jacinto-ls: {err:#}");
+                        }
+                    }
+                    "JacintoAddToFileDict" => {
+                        let Ok(mut dict) = self.load_file_dictionary(&file_uri) else {
+                            return Ok(Value::Null);
+                        };
+                        dict.append_word(&word, DictWordMetadata::default());
+                        if let Err(err) = self.save_file_dictionary(&file_uri, &dict) {
+                            eprintln!("jacinto-ls: {err:#}");
+                        }
+                    }
+                    _ => {}
+                }
+                if let Err(err) = self.update_document_from_file(&file_uri, None) {
+                    eprintln!("jacinto-ls: {err:#}");
+                }
+                self.publish_diagnostics(transport, &file_uri)?;
             }
-            "JacintoOpen" => match open::that(&first) {
+            "JacintoOpen" => match open::that(first) {
                 Ok(()) => {
                     let message = format!(r#"Se abrió "{first}""#);
-
-                    self.client.log_message(MessageType::INFO, &message).await;
-
-                    info!("{}", message);
+                    self.send_notification(
+                        transport,
+                        "window/logMessage",
+                        json!({ "type": 3, "message": message }),
+                    )?;
                 }
                 Err(err) => {
-                    self.client
-                        .log_message(MessageType::ERROR, "No se pudo abrir la URL")
-                        .await;
-                    error!("Unable to open URL: {}", err);
+                    self.send_notification(
+                        transport,
+                        "window/logMessage",
+                        json!({ "type": 1, "message": "No se pudo abrir la URL" }),
+                    )?;
+                    eprintln!("jacinto-ls: Unable to open URL: {err}");
                 }
             },
             "JacintoIgnoreLint" => {
-                let Ok(uri) = first.parse() else {
-                    error!("Unable to parse URL from command: {first}");
-                    return Ok(None);
+                let Ok(uri) = first.parse::<Uri>() else {
+                    eprintln!("jacinto-ls: Unable to parse URL from command: {first}");
+                    return Ok(Value::Null);
                 };
-
-                let Some(second) = params.arguments.into_iter().nth(1) else {
-                    error!("Not enough arguments to JacintoIgnoreLint");
-                    return Ok(None);
+                let Some(lint_value) = arguments.get(1).cloned() else {
+                    eprintln!("jacinto-ls: Not enough arguments to JacintoIgnoreLint");
+                    return Ok(Value::Null);
                 };
-
-                let Ok(lint) = serde_json::from_value(second) else {
-                    error!("Unable to parse lint.");
-                    return Ok(None);
+                let Ok(lint) = serde_json::from_value(lint_value) else {
+                    eprintln!("jacinto-ls: Unable to parse lint.");
+                    return Ok(Value::Null);
                 };
-
-                let mut doc_lock = self.doc_state.lock().await;
-                let Some(doc_state) = doc_lock.get_mut(&uri) else {
-                    error!("Requested document has not been loaded.");
-                    return Ok(None);
+                let ignored = {
+                    let Some(doc_state) = self.doc_state.get_mut(&uri) else {
+                        eprintln!("jacinto-ls: Requested document has not been loaded.");
+                        return Ok(Value::Null);
+                    };
+                    doc_state.ignore_lint(&lint);
+                    doc_state.ignored_lints.clone()
                 };
-
-                doc_state.ignore_lint(&lint);
-                if let Err(_err) = self
-                    .save_ignored_lints(&uri, &doc_state.ignored_lints)
-                    .await
-                {
-                    error!("Unable to save ignored lints.");
-                    return Ok(None);
+                if let Err(err) = self.save_ignored_lints(&uri, &ignored) {
+                    eprintln!("jacinto-ls: Unable to save ignored lints: {err:#}");
+                    return Ok(Value::Null);
                 }
-
-                drop(doc_lock);
-
-                self.publish_diagnostics(&uri).await;
+                self.publish_diagnostics(transport, &uri)?;
             }
-            _ => (),
+            _ => {}
         }
 
-        Ok(None)
+        Ok(Value::Null)
     }
 
-    async fn did_change_configuration(&self, params: DidChangeConfigurationParams) {
-        self.update_config_from_obj(params.settings).await;
+    fn code_action(&mut self, params: Value) -> Result<Value> {
+        let uri_text = params
+            .pointer("/textDocument/uri")
+            .and_then(Value::as_str)
+            .ok_or_else(|| anyhow!("missing textDocument.uri"))?;
+        let uri = Uri::parse(uri_text);
+        let range: Range = serde_json::from_value(
+            params
+                .get("range")
+                .cloned()
+                .ok_or_else(|| anyhow!("missing range"))?,
+        )?;
+        Ok(Value::Array(self.generate_code_actions(&uri, range)))
+    }
 
-        let uris: Vec<Uri> = {
-            let mut doc_lock = self.doc_state.lock().await;
-            let config_lock = self.config.read().await;
-
-            for doc in doc_lock.values_mut() {
-                info!("Constructing new LintGroup for updated configuration.");
-                doc.linter = LintGroup::new_curated(doc.dict.clone(), config_lock.dialect)
-                    .with_lint_config(config_lock.lint_config.clone())
-                    .with_max_sentence_words(config_lock.max_sentence_words);
-            }
-
-            doc_lock.keys().cloned().collect()
-        };
-
+    fn shutdown(&mut self, transport: &mut Transport) -> Result<Value> {
+        let uris: Vec<Uri> = self.doc_state.keys().cloned().collect();
         for uri in uris {
-            self.update_document_from_file(&uri, None)
-                .await
-                .map_err(|err| error!("{err}"))
-                .err();
-            self.publish_diagnostics(&uri).await;
+            self.send_notification(
+                transport,
+                "textDocument/publishDiagnostics",
+                json!({ "uri": uri.to_string(), "diagnostics": [] }),
+            )?;
         }
-    }
-
-    async fn code_action(
-        &self,
-        params: CodeActionParams,
-    ) -> JsonResult<Option<CodeActionResponse>> {
-        let actions = self
-            .generate_code_actions(&params.text_document.uri, params.range)
-            .await?;
-
-        Ok(Some(actions))
-    }
-
-    async fn shutdown(&self) -> JsonResult<()> {
-        let doc_states = self.doc_state.lock().await;
-
-        // Clears the diagnostics for open buffers.
-        for uri in doc_states.keys() {
-            let result = PublishDiagnosticsParams {
-                uri: uri.clone(),
-                diagnostics: vec![],
-                version: None,
-            };
-
-            self.client
-                .send_notification::<PublishDiagnostics>(result)
-                .await;
-        }
-
-        Ok(())
+        Ok(Value::Null)
     }
 }
 

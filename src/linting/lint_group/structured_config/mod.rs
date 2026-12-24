@@ -19,11 +19,11 @@ pub struct StructuredConfig {
 impl StructuredConfig {
     /// Build the curated structured config, including labels.
     pub fn curated() -> Self {
-        let human: HumanReadableStructuredConfig = serde_json::from_str(include_str!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/data/default_config.json"
-        )))
-        .unwrap();
+        let data = crate::decompress_str(include_bytes!(concat!(
+            env!("OUT_DIR"),
+            "/default_config.json.deflate"
+        )));
+        let human: HumanReadableStructuredConfig = serde_json::from_str(&data).unwrap();
 
         human.to_structured_config().unwrap()
     }

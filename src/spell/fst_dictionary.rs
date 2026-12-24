@@ -8,7 +8,7 @@ use fst::{IntoStreamer, Map as FstMap, Streamer, map::StreamWithState};
 use hashbrown::HashMap;
 use levenshtein_automata::{DFA, LevenshteinAutomatonBuilder};
 
-use super::{Dictionary, FuzzyMatchResult, WordId};
+use super::{Dictionary, FuzzyMatchResult, MorphAnalysis, WordId, decode_word_entries};
 use crate::{CharString, CharStringExt, DictWordMetadata};
 
 /// An immutable dictionary allowing for very fast spellchecking.
@@ -21,6 +21,8 @@ pub struct FstDictionary {
     /// Canonical spellings and metadata, indexed by the values in `word_map`.
     /// Sorted by the lowercase form used as the FST key.
     words: Vec<(CharString, DictWordMetadata)>,
+    /// Morphological readings for each curated word, in priority order.
+    analyses: Vec<Vec<MorphAnalysis>>,
     /// Lazily built reverse index for [`Dictionary::get_word_from_id`].
     id_index: OnceLock<HashMap<WordId, usize>>,
 }
@@ -30,8 +32,8 @@ const TRANSPOSITION_COST_ONE: bool = true;
 
 static DICT: LazyLock<Arc<FstDictionary>> = LazyLock::new(|| {
     Arc::new(FstDictionary::precompiled(
-        include_bytes!("../../data/spanish_words.bin"),
-        include_bytes!("../../data/spanish_fst.bin"),
+        include_bytes!(concat!(env!("OUT_DIR"), "/spanish_words.bin.deflate")),
+        include_bytes!(concat!(env!("OUT_DIR"), "/spanish_fst.bin.deflate")),
     ))
 });
 
@@ -59,23 +61,22 @@ impl FstDictionary {
         (*DICT).clone()
     }
 
-    /// Create the curated dictionary from the precompiled word and FST blobs.
+    /// Return the stored morphological readings for a curated word, in priority order.
+    pub fn word_analyses(&self, word: &str) -> Option<&[MorphAnalysis]> {
+        let key = word.to_lowercase().into_bytes();
+        let index = self.word_map.get(key)?;
+        self.analyses.get(index as usize).map(Vec::as_slice)
+    }
+
+    /// Create the curated dictionary from the compressed precompiled word and FST blobs.
     fn precompiled(word_bytes: &[u8], fst_bytes: &[u8]) -> Self {
-        let (words, consumed) = bincode::serde::decode_from_slice::<
-            Vec<(CharString, DictWordMetadata)>,
-            _,
-        >(word_bytes, bincode::config::standard())
-        .expect("Failed to decode curated dictionary words");
-        assert_eq!(
-            consumed,
-            word_bytes.len(),
-            "curated dictionary word blob has trailing data"
-        );
-        let word_map =
-            FstMap::new(fst_bytes.to_vec()).expect("Failed to load curated dictionary FST");
+        let (words, analyses) = decode_word_entries(&crate::decompress_bytes(word_bytes));
+        let word_map = FstMap::new(crate::decompress_bytes(fst_bytes))
+            .expect("Failed to load curated dictionary FST");
         Self {
             word_map,
             words,
+            analyses,
             id_index: OnceLock::new(),
         }
     }
@@ -96,10 +97,12 @@ impl FstDictionary {
 
         let fst_bytes = builder.into_inner().unwrap();
         let word_map = FstMap::new(fst_bytes).expect("Unable to build FST map.");
+        let word_count = words.len();
 
         FstDictionary {
             word_map,
             words,
+            analyses: vec![Vec::new(); word_count],
             id_index: OnceLock::new(),
         }
     }
