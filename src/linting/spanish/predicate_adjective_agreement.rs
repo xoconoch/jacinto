@@ -293,6 +293,15 @@ mod tests {
     }
 
     #[test]
+    fn no_lint_for_subject_after_infinitive_and_possessive() {
+        assert_lint_count(
+            "La barrera de entrada a crear tus propias herramientas es ahora prácticamente inexistente.",
+            SpanishPredicateAdjectiveAgreement,
+            0,
+        );
+    }
+
+    #[test]
     fn no_lint_for_subject_in_prepositional_phrase() {
         assert_lint_count(
             "El padre de los niños es alto.",

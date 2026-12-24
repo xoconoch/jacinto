@@ -89,9 +89,12 @@ fn check_pair(
 
     // `Cada quien procesa las cosas distinto`: the masculine singular form is
     // an adverb of manner (“de manera distinta”), not a modifier of `cosas`.
+    // The same applies to adverb/adjective homographs such as `solo` in
+    // `es solo cuestión`.
     if adjective_meta.gender == Some(Gender::Masculine)
         && adjective_meta.grammatical_number == Some(GrammaticalNumber::Singular)
-        && super::agreement::word_in(adjective, source, ADVERBIAL_ADJECTIVES)
+        && (adjective_meta.adverb.is_some()
+            || super::agreement::word_in(adjective, source, ADVERBIAL_ADJECTIVES))
     {
         return None;
     }
@@ -680,6 +683,15 @@ mod tests {
             "Cada quien procesa las cosas distintos.",
             SpanishAdjectiveAgreement,
             "Cada quien procesa las cosas distintas.",
+        );
+    }
+
+    #[test]
+    fn no_lint_for_adverbial_solo_before_noun() {
+        assert_lint_count(
+            "Es solo cuestión de leer un poco de documentación.",
+            SpanishAdjectiveAgreement,
+            0,
         );
     }
 

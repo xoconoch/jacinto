@@ -758,6 +758,15 @@ mod tests {
     }
 
     #[test]
+    fn no_lint_for_possessive_adjective_after_infinitive() {
+        assert_lint_count(
+            "Para mí es claro que la barrera de entrada a crear tus propias herramientas es ahora prácticamente inexistente.",
+            SpanishSubjectVerbAgreement,
+            0,
+        );
+    }
+
+    #[test]
     fn no_lint_for_exact_importar_sentence() {
         assert_lint_count(
             "No importa cuántas veces te lo diga, no entiendes que la mitad están hechos al 100% con la sal.",

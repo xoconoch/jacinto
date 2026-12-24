@@ -94,7 +94,7 @@ pub(super) fn is_determiner(token: &Token, source: &[char]) -> bool {
             "mucho", "mucha", "muchos", "muchas", "poco", "poca", "pocos", "pocas", "otro", "otra",
             "otros", "otras",
         ],
-    ) || metadata(token).is_some_and(|meta| meta.determiner.is_some())
+    ) || metadata(token).is_some_and(|meta| meta.determiner.is_some() && meta.adjective.is_none())
 }
 
 pub(super) fn is_clitic(token: &Token, source: &[char]) -> bool {
