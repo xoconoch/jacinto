@@ -2,7 +2,7 @@
 
 Jacinto es un proyecto independiente solo para español y solo para Neovim. El motor está
 escrito en Rust; la integración con el editor es Lua y el protocolo LSP estándar.
-El conjunto curado registra **103 reglas de español**; las reglas y los datos de
+El conjunto curado registra **104 reglas de español**; las reglas y los datos de
 inglés se han eliminado.
 
 ## Estructura
@@ -110,6 +110,9 @@ Las reglas de contexto sobre el motor son:
 - `SpanishInterrogativeAccents` y `SpanishIndirectInterrogatives` — tilde de
   `que`, `quien`, `cual`, `donde`, `cuando`, `como`, `cuanto` y `por que` tras
   `¿`/`¡` o en interrogativas indirectas.
+- `SpanishRelativeQuienAccent` — quita la tilde de `quién`/`quiénes` cuando son
+  pronombres relativos (`Ella es Martha, quien mató a José`), distinguiéndolos
+  de interrogativas directas e indirectas.
 
 ## Concordancia
 

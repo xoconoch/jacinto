@@ -89,6 +89,13 @@
 								"state": true,
 								"label": "Interrogativas indirectas"
 							}
+						},
+						{
+							"Bool": {
+								"name": "SpanishRelativeQuienAccent",
+								"state": true,
+								"label": "Relativo quien sin tilde"
+							}
 						}
 					]
 				}

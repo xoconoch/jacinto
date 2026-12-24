@@ -20,7 +20,7 @@ Desarrollo activo. Versión actual: **3.1.0**. El motor incluye un silabificador
 y un motor de acentuación, una tabla léxica de acentos generada, tildes
 diacríticas, concordancia nominal y verbal, modo subjuntivo, prótasis
 condicional, perífrasis, `ser/estar`, clíticos, imperativos, formas irregulares
-y `haber` impersonal. El conjunto actual cubre **103 reglas de español**.
+y `haber` impersonal. El conjunto actual cubre **104 reglas de español**.
 
 ### Rendimiento
 

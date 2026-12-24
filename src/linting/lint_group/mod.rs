@@ -42,10 +42,10 @@ use super::spanish::{
     SpanishPredicateAdjectiveAgreement, SpanishPrefixHyphen, SpanishPrepositionRegime,
     SpanishPrepositionalLocutions, SpanishPreteriteEndings, SpanishPronounOrder,
     SpanishQuantifierAgreement, SpanishQueismo, SpanishQuoteHierarchy, SpanishQuoteStyle,
-    SpanishRedundancy, SpanishRegimeQueismo, SpanishSeQue, SpanishSeasonCase, SpanishSerEstar,
-    SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo, SpanishStressAccent,
-    SpanishSubjectVerbAgreement, SpanishSubjunctiveMood, SpanishTeTilde, SpanishTitleCase,
-    SpanishTuAccent, SpanishTuboTuvo, SpanishUnitSpacing, SpanishVayaVallaBaya,
+    SpanishRedundancy, SpanishRegimeQueismo, SpanishRelativeQuienAccent, SpanishSeQue,
+    SpanishSeasonCase, SpanishSerEstar, SpanishSiMismo, SpanishSiTilde, SpanishSinoSiNo,
+    SpanishStressAccent, SpanishSubjectVerbAgreement, SpanishSubjunctiveMood, SpanishTeTilde,
+    SpanishTitleCase, SpanishTuAccent, SpanishTuboTuvo, SpanishUnitSpacing, SpanishVayaVallaBaya,
     SpanishVerbPeriphrasis, SpanishVocativeComma, SpanishVoseo, SpanishWordiness,
 };
 use super::spell_check::SpellCheck;
@@ -420,6 +420,7 @@ impl LintGroup {
                 SpanishPredicateAdjectiveAgreement,
             );
             out.add("SpanishPorQueFamily", SpanishPorQueFamily);
+            out.add("SpanishRelativeQuienAccent", SpanishRelativeQuienAccent);
             out.add_chunk_expr_linter(
                 "SpanishPrepositionRegime",
                 SpanishPrepositionRegime::default(),
@@ -552,6 +553,7 @@ impl LintGroup {
                 "SpanishQuantifierAgreement",
                 "SpanishQueismo",
                 "SpanishRedundancy",
+                "SpanishRelativeQuienAccent",
                 "SpanishRegimeQueismo",
                 "SpanishSeQue",
                 "SpanishSerEstar",
@@ -751,6 +753,7 @@ mod spanish_tests {
             "SpanishSiTilde",
             "SpanishMasTilde",
             "SpanishPorQueFamily",
+            "SpanishRelativeQuienAccent",
         ] {
             assert!(group.contains_key(name), "{name} is not registered");
             assert!(group.config.is_rule_enabled(name), "{name} is disabled");
